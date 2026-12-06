@@ -1,0 +1,10 @@
+// D3FN 0072A858 SubUVDynamicData ret=r3 unused=f1 depth=2
+// A SubUV emitter's GetDynamicData(bSelected) (particle_dyndata.h).
+#include "d3/particle_dyndata.h"
+
+template <class M> void d3_SubUVDynamicData(ppu_context* ctx)
+{
+    ctx->gpr[3] = w3ad::sprite_data<M>(ctx, (uint32_t)ctx->gpr[3], ctx->gpr[4], true);
+}
+template void d3_SubUVDynamicData<MemDirect>(ppu_context*);
+template void d3_SubUVDynamicData<MemOverlay>(ppu_context*);

@@ -1,0 +1,30 @@
+// D3FN 012B1FF8 LineCheckTree ret=r3 unused=f1,v2 depth=2
+// A line against a static mesh's collision tree: r3 the node (6 bytes), r4 the node in flight, r5 the query
+// (d3/kdop.h). The walk is in d3/kdop_walk.h: both children's boxes at once, a leaf's triangles five at a time.
+// Without the vector instructions, and before the program's tables are ready, the lifted code.
+#include "d3/kdop_walk.h"
+
+void func_012B1FF8_lifted(ppu_context* ctx);
+
+template <class M> void d3_LineCheckTree(ppu_context* ctx)
+{
+#if defined(__AVX2__) && defined(__FMA__)
+    using namespace kdop;
+    const uint32_t check = (uint32_t)ctx->gpr[5], bounds = (uint32_t)ctx->gpr[4];
+    GuestCheck<M> c(check);
+    LineWalk<M, GuestCheck<M>> w(ctx, c);
+    const int hit = w.run(M::r32(check + kTree), (uint32_t)ctx->gpr[3], M::r32(bounds + kBoundsNode), M::r32(bounds + kBoundsFirst),
+                          (int32_t)M::r32(bounds + kBoundsCount), [&] { return six<M>(bounds & ~15u); });
+    if (hit >= 0) {
+        ctx->gpr[3] = (uint32_t)hit;
+        return;
+    }
+#endif
+    if constexpr (M::overlay) dod3_ovl_call(ctx, 0x012B1FF8u);
+    else {
+        func_012B1FF8_lifted(ctx);
+        dod3_drain(ctx);
+    }
+}
+template void d3_LineCheckTree<MemDirect>(ppu_context*);
+template void d3_LineCheckTree<MemOverlay>(ppu_context*);

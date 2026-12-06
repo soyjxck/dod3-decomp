@@ -1,0 +1,5 @@
+__pycache__/
+# made by the tools: the inventory, the lift's index, recordings, replay builds, generated hooks and check copies
+db/
+work/
+src/gen/

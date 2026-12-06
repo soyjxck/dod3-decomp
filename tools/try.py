@@ -1,0 +1,175 @@
+"""try.py <address> [--fuzz n] [--bench n] [--only k] [-v] [--rec file] [--depth n] [--fresh]
+
+Compiles one function's native body (src/fn/*.cpp with its D3FN line) with the lifted body and replays the recorded
+calls against both. No game, no lifted units. Everything goes to $D3_TRY/<address>, so several runs do not meet.
+About 300 MB of memory while it compiles, 50 to 200 MB while it runs; the first run of a function takes some 10 s
+more than the next ones (the lifted part is compiled once; --fresh makes it again).
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config  # noqa: E402
+import guard  # noqa: E402
+import lift as L  # noqa: E402
+
+TRY, REC, GAME = config.TRY, config.REC, config.game()
+CLANG, VCVARS = config.CLANG, config.VCVARS
+FLAGS = ("/nologo /DWIN32 /D_WINDOWS /EHsc /O2 /Ob2 /DNDEBUG /DWIN32_LEAN_AND_MEAN -std:c++20 -MD -w -fno-strict-aliasing -msse4.1 "
+         "/Zc:tlsGuards- -march=x86-64-v3 /clang:-ffp-contract=off /clang:-fno-math-errno /DDOD3_EBOOT=101").split()
+INC = ["-I" + os.path.join(GAME, "src"), "-I" + os.path.join(L.ROOT, "src"), "-I" + L.PRISTINE,
+       "-I" + os.path.join(GAME, "ps3recomp", "runtime", "ppu"), "-I" + os.path.join(GAME, "ps3recomp", "include")]
+
+
+def environment():
+    p = os.path.join(TRY, "env.json")
+    if os.path.exists(p):
+        return json.load(open(p))
+    os.makedirs(TRY, exist_ok=True)
+    bat = os.path.join(TRY, "env_%d.bat" % os.getpid())
+    with open(bat, "w") as f:
+        f.write('@call "%s" >nul\n@set\n' % VCVARS)
+    out = subprocess.run(["cmd", "/c", bat], capture_output=True, text=True).stdout
+    os.remove(bat)
+    env = dict(l.split("=", 1) for l in out.splitlines() if "=" in l)
+    json.dump(env, open(p + ".tmp%d" % os.getpid(), "w"))
+    os.replace(p + ".tmp%d" % os.getpid(), p)
+    return env
+
+
+args = sys.argv[1:]
+if not args:
+    sys.exit(__doc__)
+addr = args[0].upper().zfill(8)
+opt = {"--fuzz": "2000", "--bench": "20", "--only": None, "--rec": None, "--depth": None}
+fresh = verbose = False
+i = 1
+while i < len(args):
+    if args[i] in opt:
+        opt[args[i]] = args[i + 1]
+        i += 2
+    elif args[i] == "--fresh":
+        fresh = True
+        i += 1
+    elif args[i] == "-v":
+        verbose = True
+        i += 1
+    else:
+        sys.exit("what is %s?\n%s" % (args[i], __doc__))
+fn = next((f for f in L.fn_sources() if f["addr"] == addr), None)
+if not fn:
+    sys.exit("no src/fn/*.cpp with `// D3FN %s <name> ret=<...>`" % addr)
+lf = L.Lift()
+back = "\n".join(re.findall(r"^.*\breturn;", lf.body(addr), re.M))
+gives = [r for r, rx in (("r3", r"ctx->gpr\[3\] = "), ("f1", r"ctx->fpr\[1\] = "), ("v2", r"ctx->vr\[2\] = ")) if re.search(rx, back)]
+named = fn["ret"].replace("r3_64", "r3").split(",")
+left_out = [r for r in gives if r not in named and r not in fn["unused"].split(",")]
+if left_out:
+    sys.exit("the lifted body hands back %s, and the D3FN line does not name it: put it in ret=, or, when no caller reads it, in unused= "
+             "(look at every caller first)" % ",".join(left_out))
+guard.slot()      # a place, and memory: several runs at once share the PC
+env = environment()
+d = os.path.join(TRY, addr)
+os.makedirs(d, exist_ok=True)
+depth = int(opt["--depth"] or fn["depth"])
+closure = lf.closure([addr], depth, limit=600)
+also = os.path.join(L.ROOT, "src", "fn", fn["file"])
+for m in re.finditer(r"//\s*D3ALSO\s+([0-9A-Fa-f ]+)", open(also, encoding="utf-8", errors="replace").read()):
+    for a in m.group(1).split():          # functions reached through pointers, named in the source
+        closure = sorted(set(closure) | set(lf.closure([a.upper().zfill(8)], depth, limit=200)))
+auto = os.path.join(d, "also.txt")          # functions the replay found to be called through pointers
+for a in open(auto).read().split() if os.path.exists(auto) else []:
+    closure = sorted(set(closure) | set(lf.closure([a], 1, limit=60)))
+have = set(closure)
+
+pre = lf.preamble().replace('#include "ppu_recomp.h"', '#define PPU_INLINE_VM 1\n#include "cpu/decomp.h"')
+plain = "\n".join(L.plain_copy(lf, a, a == addr) for a in closure)
+over = "\n".join(L.overlay_copy(lf, a, have) for a in closure)
+refs = set(re.findall(r"\bfunc_([0-9A-F]{8})\b", plain))
+src = open(also, encoding="utf-8", errors="replace").read()
+seen, todo = set(), re.findall(r'#include "(d3/[\w.]+)"', src)      # D3_CALL in the headers it includes, too
+while todo:
+    h = todo.pop()
+    hp = os.path.join(L.ROOT, "src", h)
+    if h in seen or not os.path.exists(hp):
+        continue
+    seen.add(h)
+    ht = open(hp, encoding="utf-8", errors="replace").read()
+    src += ht
+    todo += re.findall(r'#include "((?:d3/)?[\w.]+\.h)"', ht)
+    todo = [t if t.startswith("d3/") else "d3/" + t for t in todo]
+refs |= {a.upper() for a in re.findall(r"D3_CALL\(\w+, *\w+, *([0-9A-Fa-f]{8})\)", src)}
+lines = ["/* Generated by tools/try.py: the lifted side of %s. */" % addr, pre,
+         "void d3_plain_missing(uint32_t);", "struct PlainFn { uint32_t addr; void (*fn)(ppu_context*); };"]
+for a in sorted(refs - have):
+    lines.append("void func_%s(ppu_context*) { d3_plain_missing(0x%su); }" % (a, a))
+lines.append(plain)
+lines.append("extern const PlainFn d3_plain[];\nconst PlainFn d3_plain[] = {")
+lines += ["    { 0x%su, func_%s%s }," % (a, a, "_lifted" if a == addr else "") for a in closure] + ["    { 0, 0 },", "};"]
+lines.append(L.OVERLAY_PRE)
+lines += ["void chk_%s(ppu_context* ctx);" % a for a in closure]
+lines.append(over)
+lines.append("void chk_entry(ppu_context* ctx) { t_chk_tramp = 0; chk_%s(ctx); DRAIN_TRAMPOLINE(ctx); }" % addr)
+lines.append("static struct ChkRegister { ChkRegister() {")
+lines += ["    dod3_ovl_register(0x%su, chk_%s);" % (a, a) for a in closure]
+lines.append("} } s_chk_register;")
+lines.append("void func_%s(ppu_context* ctx) { func_%s_lifted(ctx); }" % (addr, addr))
+lines.append("extern const uint32_t d3_labels[];\nconst uint32_t d3_labels[] = { %s0 };" % "".join(
+    "0x%su, " % x for x in re.findall(r"^loc_([0-9A-F]{8}):", lf.body(addr), re.M)))
+lifted_cpp = os.path.join(d, "lifted.cpp")
+changed = L.write_if_changed(lifted_cpp, "\n".join(lines) + "\n")
+case_cpp = os.path.join(d, "case.cpp")
+n = fn["name"]
+L.write_if_changed(case_cpp, '''#include "cpu/decomp.h"
+void func_%s_lifted(ppu_context*);
+void chk_entry(ppu_context*);
+template <class M> void d3_%s(ppu_context*);
+extern template void d3_%s<MemDirect>(ppu_context*);
+extern template void d3_%s<MemOverlay>(ppu_context*);
+extern const DecompFn d3_case;
+const DecompFn d3_case = { 0x%su, "%s", %s, func_%s_lifted, d3_%s<MemDirect>, d3_%s<MemOverlay>, chk_entry };
+''' % (addr, n, n, n, addr, n, " | ".join(L.RET[r] for r in fn["ret"].split(",")), addr, n, n))
+
+
+def cc(cpp, obj, force=False):
+    newest = max([os.path.getmtime(cpp)] + [os.path.getmtime(os.path.join(GAME, "src", "cpu", h)) for h in ("decomp.h", "decomp_overlay.h")])
+    if not force and os.path.exists(obj) and os.path.getmtime(obj) > newest:
+        return
+    r = subprocess.run([CLANG] + FLAGS + INC + ["-c", cpp, "-Fo" + obj], env=env, capture_output=True, text=True)
+    if r.returncode:
+        print((r.stdout + r.stderr)[:2500])
+        sys.exit("%s did not compile" % cpp)
+
+
+t0 = time.time()
+lifted_obj, case_obj = os.path.join(d, "lifted.obj"), os.path.join(d, "case.obj")
+fn_obj, rep_obj = os.path.join(d, "fn.obj"), os.path.join(d, "replay.obj")
+cc(lifted_cpp, lifted_obj, fresh or changed)
+cc(case_cpp, case_obj)
+cc(os.path.join(L.ROOT, "src", "fn", fn["file"]), fn_obj, True)
+cc(os.path.join(L.ROOT, "tools", "replay", "replay.cpp"), rep_obj)
+exe = os.path.join(d, "%s.exe" % addr)
+r = subprocess.run([CLANG, "/nologo", "-MD", "-fuse-ld=lld", lifted_obj, case_obj, fn_obj, rep_obj, "-Fe" + exe, "/link", "/STACK:16777216"],
+                   env=env, capture_output=True, text=True)
+if r.returncode:
+    print((r.stdout + r.stderr)[:2500])
+    sys.exit("the link failed (a function the native body calls: use D3_CALL, or name it in a D3ALSO line)")
+print("%s: %d lifted functions, built in %.1f s" % (addr, len(closure), time.time() - t0), flush=True)
+rec = opt["--rec"] or os.path.join(REC, addr + ".rec")
+if not os.path.exists(rec):
+    sys.exit("no recording %s" % rec)
+cmd = [exe, rec, "--fuzz", opt["--fuzz"], "--bench", opt["--bench"]] + (["--only", opt["--only"]] if opt["--only"] else []) + (["-v"] if verbose else [])
+quick = guard.run([exe, rec, "--fuzz", "0", "--bench", "1"], seconds=900)
+known = set(open(auto).read().split()) if os.path.exists(auto) else set()
+new = {a for a in re.findall(r"^missing-call ([0-9A-F]{8})", quick.stdout, re.M) if a in lf.where and a not in known}
+if new and len(known) < 300:
+    open(auto, "w").write("\n".join(sorted(known | new)) + "\n")
+    print("adding %d function(s) reached through pointers: %s" % (len(new), " ".join(sorted(new))), flush=True)
+    sys.exit(subprocess.run([sys.executable, "-I", os.path.abspath(__file__)] + args).returncode)
+r = guard.run(cmd)
+sys.stdout.write("".join(l + "\n" for l in r.stdout.splitlines() if not l.startswith("missing-call")) + r.stderr)
+sys.exit(r.returncode)
