@@ -427,6 +427,7 @@
 012514E8
 0125E930
 01285FA8
+0128B440  # MovingMeshLight: its body (state=wip) falls back to the lifted one, which has to exist
 0128EE28
 0128F188
 01294EA0
