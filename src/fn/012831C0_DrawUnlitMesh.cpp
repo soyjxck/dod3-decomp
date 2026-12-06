@@ -1,4 +1,4 @@
-// D3FN 012831C0 DrawUnlitMesh ret=none unused=r3,f1 depth=3
+// D3FN 012831C0 DrawUnlitMesh ret=none unused=r3,f1 depth=3 state=wip
 // Draws a mesh in the base pass without a light (moving_mesh.h): (draw, mesh).
 #include "d3/moving_mesh.h"
 

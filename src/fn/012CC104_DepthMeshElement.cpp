@@ -1,4 +1,4 @@
-// D3FN 012CC104 DepthMeshElement ret=r3 depth=6
+// D3FN 012CC104 DepthMeshElement ret=r3 depth=6 state=wip
 // The depth pass's virtual function for a mesh that a scene proxy draws: (self, mesh). Meshes of another depth group are left
 // out; a two-sided material lit on both sides is drawn twice, back faces first. self: +8 view, +C depth group, +10 +14 what is
 // wanted, +18 scene info, +1BC bits (27: never twice, 30: something was drawn).

@@ -1,4 +1,4 @@
-// D3FN 006B08A8 DepthDrawMesh ret=r3 depth=6
+// D3FN 006B08A8 DepthDrawMesh ret=r3 depth=6 state=wip
 // A mesh drawn into the depth buffer at once, not from a list: (view, what is wanted, mesh, back faces?, -, scene info).
 // Answers whether it was drawn (depth_pass.h).
 #include "d3/depth_pass.h"

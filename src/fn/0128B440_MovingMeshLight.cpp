@@ -1,4 +1,4 @@
-// D3FN 0128B440 MovingMeshLight ret=none unused=r3,f1,v2 depth=3
+// D3FN 0128B440 MovingMeshLight ret=none unused=r3,f1,v2 depth=3 state=wip
 // Draws a mesh in the base pass with the light it gets (moving_mesh.h): (mesh, draw). Light maps and the rarer lights go to the
 // lifted body.
 #include "d3/moving_mesh.h"
