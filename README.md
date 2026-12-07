@@ -15,10 +15,17 @@ original machine code. The measure is the same results, bit for bit, in less
 time.
 
 **Status: work in progress.** 267 functions in 240 files under `src/fn`, with
-shared layouts and helpers in `src/d3`: 260 in use, 7 marked `state=wip` and
+shared layouts and helpers in `src/d3`: 250 in use, 17 marked `state=wip` and
 left out of the build. Mostly the script interpreter, animation and skeletal
 meshes, particles, actors and pawns, collision, lights and shadows, and the
 render thread's passes and draw state.
+
+Some bodies are written in x86 AVX2 and FMA intrinsics (the collision trees,
+skinning, shadow fitting). On x86 they need a processor with both, or they
+fall back to the lifted code (the NoAVX2 builds); on arm64 (macOS, Android)
+they run through [SIMDe](https://github.com/simd-everywhere/simde) (MIT,
+vendored in `src/simde`), with its multiply-subtract forms made fused in
+`src/d3/simd.h` so the results match x86's bit for bit.
 
 ## What you need
 
