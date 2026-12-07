@@ -10,10 +10,11 @@
 //   numbers<M>(ctx, addresses)                 where start, end, extent and the axes can be found in guest memory
 //   take<M>(ctx, triangle, material, time, normal, point)
 #pragma once
+#include "d3/simd.h"
 #include "d3/kdop.h"
 #include "d3/sat_box_triangle.h"
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 namespace kdop {
 using d3v::Lanes;
 using d3v::V3;

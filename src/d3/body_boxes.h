@@ -12,6 +12,7 @@
  * something.
  */
 #pragma once
+#include "d3/simd.h"
 #include "d3/v4.h"
 #include "d3/vec3_exact.h"
 
@@ -53,7 +54,7 @@ inline V4 row(V4 a, const M44& m)
 }
 inline M44 rows(V4 a, V4 b, V4 c, V4 d, const M44& m)
 {
-#if defined(__AVX2__) && defined(__FMA__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
     const __m256 m0 = _mm256_broadcast_ps((const __m128*)&m.r[0]), m1 = _mm256_broadcast_ps((const __m128*)&m.r[1]);
     const __m256 m2 = _mm256_broadcast_ps((const __m128*)&m.r[2]), m3 = _mm256_broadcast_ps((const __m128*)&m.r[3]);
     const __m256 p = _mm256_set_m128((__m128)b, (__m128)a), q = _mm256_set_m128((__m128)d, (__m128)c);
@@ -99,7 +100,7 @@ inline float det3(const M44& m)
 inline V4 unit_factor(V4 len, V4 one, V4 tiny, V4 half)
 {
     V4 a, b, g;
-#if defined(__AVX2__) && defined(__FMA__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
     const __m256d l = _mm256_cvtps_pd((__m128)len), e = _mm256_div_pd(_mm256_set1_pd(1.0), _mm256_sqrt_pd(l));
     a = (V4)_mm256_cvtpd_ps(_mm256_mul_pd(l, e));
     b = (V4)_mm256_cvtpd_ps(_mm256_mul_pd(e, _mm256_cvtps_pd((__m128)half)));
@@ -150,7 +151,7 @@ inline V4 vmin(V4 a, V4 b)
 /* 00104450: the box around a turned box. */
 inline Box turned(V4 lo, V4 hi, const M44& m)
 {
-#if defined(__AVX2__) && defined(__FMA__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
     /* Two corners in each: the smaller and the larger x. What the plain minimum gets wrong (a zero's sign, a NaN) is
      * left to the slow form below. */
     const __m256 r0 = _mm256_broadcast_ps((const __m128*)&m.r[0]), r1 = _mm256_broadcast_ps((const __m128*)&m.r[1]);

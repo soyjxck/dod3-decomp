@@ -7,13 +7,14 @@
  * +0x100 heap pointer, +0x110 count, +0x114 room. Arrays on the heap, and NaNs, go to the lifted body.
  */
 #pragma once
+#include "d3/simd.h"
 #include "d3/v4.h"
 #include <math.h>
 
 namespace frustum {
 enum : uint32_t { kFloats = 0x0016B3A8 };       // the shortest squared normal, 0.5, 1: in the code
 
-#if defined(__AVX2__) && defined(__FMA__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
 inline __m128 madd2(__m128 a, __m128 c, __m128 b)
 {
     return _mm256_cvtpd_ps(_mm256_fmadd_pd(_mm256_cvtps_pd(a), _mm256_cvtps_pd(c), _mm256_cvtps_pd(b)));
@@ -73,7 +74,7 @@ template <class M> bool planes(uint32_t vol, uint32_t mat, bool with_near)
     // the planes: near, then the four sides, then far
     V4 p[6];
     int n = 0;
-#if defined(__AVX2__) && defined(__FMA__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
     {
         __m128 side[4], ends[4];
         for (int i = 0; i < 4; i++) {

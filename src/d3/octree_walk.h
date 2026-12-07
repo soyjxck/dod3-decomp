@@ -10,6 +10,7 @@
 // Here the calls to itself are plain calls, the two small filters are inside, and UStaticMeshComponent's check
 // (slot 194, then 2B8) is called directly.
 #pragma once
+#include "d3/simd.h"
 #include "d3/vec3_exact.h"
 
 namespace octree {
@@ -23,12 +24,12 @@ enum : uint32_t {
 
 template <class M> inline void fetch(uint32_t ea)
 {
-#if defined(__AVX2__)
+#if D3_AVX2
     if constexpr (!M::overlay) _mm_prefetch((const char*)MemDirect::at(ea), _MM_HINT_T0);
 #endif
 }
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 using namespace d3v;
 
 template <class M> inline __m128 four(uint32_t ea)      // as lvx
@@ -168,7 +169,7 @@ template <class M, uint32_t HALF, uint32_t FRAME> struct Walk {
 };
 #endif
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 // FIRST: the register of the node; the query and the box follow.
 template <class M, uint32_t HALF, uint32_t FRAME, int FIRST> inline void check(ppu_context* ctx)
 {

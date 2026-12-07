@@ -6,6 +6,7 @@
 // `apart` is for sorting out: it says yes only when one of the 15 axes separates by more than any rounding could turn
 // around. `overlap` gives the original's bits: fmadds rounds twice (v4_madd2). Both want numbers that are finite.
 #pragma once
+#include "d3/simd.h"
 #include "d3/vec3_exact.h"
 #include "d3/bone_matrix.h"
 
@@ -29,7 +30,7 @@ inline void turn3(const V4* a, V4& x, V4& y, V4& z)
 // 1 / sqrt(m): the estimate and three Newton steps, as 0120D2E0 and 00978C48 write them (frsqrte is 1 / sqrt in double).
 inline V4 inverse_length(V4 m, float half, float one)
 {
-#if defined(__FMA__) && defined(__AVX2__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
     const __m256d md = _mm256_cvtps_pd((__m128)m), o = _mm256_set1_pd(one), e = _mm256_div_pd(_mm256_set1_pd(1.0), _mm256_sqrt_pd(md));
     const __m128 b = _mm256_cvtpd_ps(_mm256_mul_pd(_mm256_set1_pd(half), e));
     __m128 a = _mm256_cvtpd_ps(_mm256_mul_pd(md, e));

@@ -1,0 +1,3 @@
+SIMDe (SIMD Everywhere) v0.8.2, https://github.com/simd-everywhere/simde, MIT licence (COPYING).
+Only the headers that x86/avx2.h and x86/fma.h include, unchanged. d3/simd.h uses them on arm64,
+where the AVX2 forms of the native bodies otherwise fall back to the lifted code.

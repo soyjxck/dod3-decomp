@@ -5,6 +5,7 @@
 // stack, +3C the asking actor, +A4 and +B0 the box around it all. Component: 4C owner, 58 tag, 5C middle, 68 half sizes,
 // 12C flags. Actor: B0 flags, 18C tag. Point: x y z and the square of the distance.
 #pragma once
+#include "d3/simd.h"
 #include "d3/vec3_exact.h"
 
 namespace d3oct {
@@ -29,7 +30,7 @@ template <class M, class Filter> struct Radius {
     V3 p, mn, mx;
     float r2, zero;
     bool point_read = false, box_read = false;
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
     __m128 at;
     int usual;
 #endif
@@ -73,12 +74,12 @@ template <class M, class Filter> struct Radius {
             p = d3v::rd3<M>(point);
             r2 = d3_rf<M>(point + 12);
             zero = d3_rf<M>(kZero);
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
             at = _mm_setr_ps(p.x, p.y, p.z, 0.0f);
             usual = zero == 0.0f && __builtin_fabsf(p.x) < 1e30f && __builtin_fabsf(p.y) < 1e30f && __builtin_fabsf(p.z) < 1e30f ? 7 : 0;
 #endif
         }
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
         {
             // the three axes at once, without branches: how far outside along each (a box the wrong way round, or
             // numbers that are not numbers: below)

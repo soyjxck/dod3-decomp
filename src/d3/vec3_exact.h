@@ -6,10 +6,10 @@
 // way between two floats, plus something tiny): 1 line hit in 300 in a test. So the vector forms here are for sorting
 // out, with a margin, and what is stored comes from the scalar ones.
 #pragma once
+#include "d3/simd.h"
 #include "cpu/decomp.h"
 #include <math.h>
-#if defined(__AVX2__) && defined(__FMA__)
-#include <immintrin.h>
+#if D3_AVX2
 #endif
 
 namespace d3v {
@@ -48,7 +48,7 @@ inline void safe_normal(float one, float tiny, float zero, float half, V3& v)
 
 template <class M> inline V3 rd3(uint32_t ea) { return { d3_rf<M>(ea), d3_rf<M>(ea + 4), d3_rf<M>(ea + 8) }; }
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 // Three floats of guest memory, the rest 0.
 template <class M> inline __m128 load3(uint32_t ea)
 {

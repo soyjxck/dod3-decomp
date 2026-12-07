@@ -2,6 +2,7 @@
 // rectangle around the hull, seen along the light, is smallest. Eight edges at a time, each in its own lane, with the
 // lifted code's order of steps (vmaddfp: one rounding), so every lane holds the bits that code would have had.
 #pragma once
+#include "d3/simd.h"
 #include "d3/v4.h"
 
 namespace shadow_fit {
@@ -11,7 +12,7 @@ typedef int32_t I8 __attribute__((vector_size(32)));
 typedef uint32_t U8 __attribute__((vector_size(32)));
 
 static inline V8 all(float f) { return (V8){f, f, f, f, f, f, f, f}; }
-#if defined(__FMA__) && defined(__AVX2__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
 static inline V8 madd(V8 a, V8 c, V8 b) { return (V8)_mm256_fmadd_ps((__m256)a, (__m256)c, (__m256)b); }
 static inline V8 msub(V8 a, V8 c, V8 b) { return (V8)_mm256_fmsub_ps((__m256)a, (__m256)c, (__m256)b); }
 static inline V8 root(V8 a) { return (V8)_mm256_sqrt_ps((__m256)a); }

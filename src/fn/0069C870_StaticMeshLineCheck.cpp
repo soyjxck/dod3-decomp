@@ -4,12 +4,13 @@
 // box, and hands everything on in memory; here once, and in variables (d3/kdop_walk.h has the walks).
 // Left to the lifted code: the simple collision shapes, meshes with several instances, and a component whose matrix
 // does not come from where it usually does.
+#include "d3/simd.h"
 #include "d3/kdop_walk.h"
 
 void func_0069C870_lifted(ppu_context* ctx);
 
 namespace {
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 using namespace kdop;
 using namespace d3v;
 
@@ -286,7 +287,7 @@ template <class M> V3 world_normal(uint32_t m, uint32_t determinant, const V3& n
 // False: the lifted code must do it.
 template <class M> bool line_check(ppu_context* ctx)
 {
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
     const uint32_t self = (uint32_t)ctx->gpr[3], result = (uint32_t)ctx->gpr[4], end = (uint32_t)ctx->gpr[5], start = (uint32_t)ctx->gpr[6];
     const uint32_t extent = (uint32_t)ctx->gpr[7], flags = (uint32_t)ctx->gpr[8], lod = (uint32_t)ctx->gpr[9];
     const uint32_t mesh = M::r32(self + kMesh);

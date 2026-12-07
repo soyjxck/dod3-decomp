@@ -13,10 +13,10 @@
 // Also left to func_00272E58: a number that is not finite, and a path nearly, but not quite, at right angles to an axis
 // with the start just outside the triangle on it (the original may then report a hit at time 0 for touching).
 #pragma once
+#include "d3/simd.h"
 #include "cpu/decomp.h"
 #include "d3/vec3_exact.h"
-#if defined(__AVX2__) && defined(__FMA__)
-#include <immintrin.h>
+#if D3_AVX2
 #endif
 
 #ifndef SAT_NOTE
@@ -36,7 +36,7 @@ struct Query {
     float tiny2_up;                                                      // the smallest float not below tiny2
     V3 x, y, z, ext, start, end;
     bool slow;                                                           // nothing is sorted out
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
     struct Axis { __m256 x, y, z, r, s, rs, inv, neg, move, par, zone; } first[3];   // Y x X, Z x Y, X x Z, one at a time, eight lanes of each
     int zone_bits;
     __m256 px, py, pz;          // the left sides of the first lot's cross products: (E0) X X X Y Y Y Z
@@ -72,7 +72,7 @@ __attribute__((noinline)) bool original(ppu_context* ctx, const Addresses& q, ui
     return true;
 }
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 // ---- several axes at once ----
 inline __m128 add(__m128 a, __m128 b) { return _mm_add_ps(a, b); }
 inline __m256 add(__m256 a, __m256 b) { return _mm256_add_ps(a, b); }
@@ -205,7 +205,7 @@ template <class M> __attribute__((noinline)) void prepare(Query& q, const V3& x,
     for (const V3& a : box) any |= !((double)fma1(a.z, a.z, fma1(a.x, a.x, a.y * a.y)) < q.tiny2);
     q.slow = !any || !finite3(q.x) || !finite3(q.y) || !finite3(q.z) || !finite3(q.ext) || !finite3(q.start) || !finite3(q.end);
     q.parallel = any ? d3_rf<M>(k + 32) : 1e-4f;
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
     const __m128 ax = _mm_setr_ps(box[0].x, box[1].x, box[2].x, box[2].x), ay = _mm_setr_ps(box[0].y, box[1].y, box[2].y, box[2].y),
                  az = _mm_setr_ps(box[0].z, box[1].z, box[2].z, box[2].z);
     auto along = [&](const V3& v) { return fma_twice(az, splat(v.z), fma_twice(ax, splat(v.x), mul(ay, splat(v.y)))); };
@@ -232,7 +232,7 @@ template <class M> __attribute__((noinline)) void prepare(Query& q, const V3& x,
 #endif
 }
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 // The ten axes after the box's own: true if it takes func_00272E58 to tell. t0, t1: entry and exit so far.
 __attribute__((noinline)) static bool sat_rest(const Query& q, __m128 v0, __m128 v1, __m128 v2, float t0, float t1, float best)
 {

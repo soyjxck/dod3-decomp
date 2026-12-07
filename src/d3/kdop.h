@@ -14,10 +14,10 @@
 //
 // A node in flight ("bounds", on the caller's stack): +00 box (min, max), +20 node, +24 first triangle, +28 how many
 #pragma once
+#include "d3/simd.h"
 #include "cpu/decomp.h"
 #include "d3/vec3_exact.h"
-#if defined(__AVX2__) && defined(__FMA__)
-#include <immintrin.h>
+#if D3_AVX2
 #endif
 
 namespace kdop {
@@ -66,7 +66,7 @@ template <class M> inline bool masks_ready(bool line)
            (!line || is(0x1A1B1B0, ~0ull, 0xFFFFFFFF00000000ull));
 }
 
-#if defined(__AVX2__) && defined(__FMA__)
+#if D3_AVX2
 // Constants of the node boxes, from the executable: 127.5, 0.5, -0.5, 1/127, -1/254, -1/127.
 struct Split {
     __m256 middle, up, down, scale, shift, scale2;

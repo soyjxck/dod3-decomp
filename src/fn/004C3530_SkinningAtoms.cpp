@@ -2,6 +2,7 @@
 // The atoms a skeletal mesh is skinned with: for each bone a LOD needs (and a second list of bones, if there is one) the
 // bone's atom in the space of the component times the mesh's inverse reference atom. With a parent component whose bones
 // it uses, the parent's bone by the bone map. A bone that is not there gives the identity.
+#include "d3/simd.h"
 #include "d3/v4.h"
 
 namespace {
@@ -19,7 +20,7 @@ inline V4 quat_mul(const K& k, V4 a, V4 b)
     return v4_madd(v4_madd(V4_SPLAT(a, 2), V4_SHUF(b, b, 1, 0, 3, 2), k.nz), k.sz, r);
 }
 
-#if defined(__AVX2__) && defined(__FMA__) && !defined(V4_PLAIN)
+#if D3_AVX2 && !defined(V4_PLAIN)
 // The same for two bones at once.
 inline __m256 fma2(__m256 a, __m256 c, __m256 b) { return _mm256_fmadd_ps(a, c, b); }
 inline __m256 both(V4 x) { return _mm256_castsi256_ps(_mm256_broadcastsi128_si256((__m128i)x)); }
