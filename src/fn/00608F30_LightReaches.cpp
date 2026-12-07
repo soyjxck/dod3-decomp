@@ -1,4 +1,4 @@
-// D3FN 00608F30 LightReaches ret=r3 unused=f1,v2 depth=2 state=wip
+// D3FN 00608F30 LightReaches ret=r3 unused=f1,v2 depth=2
 // Does a light (r3, its short description) reach an object (r4, its compact info)? The text is in shadow_gather.h, where the
 // walk 00775260 uses it. state=wip: no recordings of its own, only made calls.
 #include "d3/shadow_gather.h"

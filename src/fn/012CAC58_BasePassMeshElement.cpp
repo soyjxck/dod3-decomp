@@ -1,4 +1,4 @@
-// D3FN 012CAC58 BasePassMeshElement ret=r3 unused=f1,v2 depth=3 state=wip
+// D3FN 012CAC58 BasePassMeshElement ret=r3 unused=f1,v2 depth=3
 // The base pass's virtual function for a mesh that a scene proxy draws: (self, mesh), as 012CC104 is the depth pass's. A
 // see-through material, blend mode 6, and those that distort (material's slot 0x48) are left out. self: +8 view, +C depth group,
 // +14 scene info, +18 -, +1BC bits (31: no fog, 27: never twice, 30: something was drawn).

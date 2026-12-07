@@ -1,14 +1,14 @@
-// D3FN 000D3370 ScriptCallFunction ret=none unused=r3 depth=1 state=wip
-// D3FN 000D2E80 ScriptProcessInternal ret=none unused=r3 depth=1 state=wip
+// D3FN 000D3370 ScriptCallFunction ret=none unused=r3 depth=1
+// D3FN 000D2E80 ScriptProcessInternal ret=none unused=r3 depth=1
 // D3FN 000D0160 ScriptProcessEvent ret=none unused=r3 depth=1
 // D3FN 000D439C ScriptLocalVariable ret=none unused=r3 depth=1
 // D3FN 000D4428 ScriptInstanceVariable ret=none unused=r3 depth=1
 // D3FN 000DAB60 ScriptJumpIfNot ret=none unused=r3 depth=1
-// D3FN 000DBE88 ScriptContext ret=none unused=r3 depth=1 state=wip
+// D3FN 000DBE88 ScriptContext ret=none unused=r3 depth=1
 // D3FN 000DD394 ScriptStructMember ret=none unused=r3 depth=1
 // D3FN 000DA1E4 ScriptBoolVariable ret=none unused=r3 depth=1
-// D3FN 000DC3B4 ScriptVirtualFunction ret=none unused=r3 depth=1 state=wip
-// D3FN 000DC46C ScriptFinalFunction ret=none unused=r3 depth=1 state=wip
+// D3FN 000DC3B4 ScriptVirtualFunction ret=none unused=r3 depth=1
+// D3FN 000DC46C ScriptFinalFunction ret=none unused=r3 depth=1
 // D3FN 000DB038 ScriptLet ret=none unused=r3 depth=1
 // D3FN 000DB6C8 ScriptLetBool ret=none unused=r3 depth=1
 // D3FN 000DE4F8 ScriptDynamicCast ret=none unused=r3 depth=1

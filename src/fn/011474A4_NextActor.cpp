@@ -1,4 +1,4 @@
-// D3FN 011474A4 NextActor ret=none unused=r3 depth=1 state=wip
+// D3FN 011474A4 NextActor ret=none unused=r3 depth=1
 // FActorIterator::operator++(this): the next actor of the world's levels, skipping empty places and levels that are
 // hidden. Fetches what the update of the actors after it will need.
 #include "d3/actor_components.h"

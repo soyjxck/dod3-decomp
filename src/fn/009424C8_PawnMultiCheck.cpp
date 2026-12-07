@@ -1,4 +1,4 @@
-// D3FN 009424C8 PawnMultiCheck ret=r3 unused=f1 depth=3 state=wip
+// D3FN 009424C8 PawnMultiCheck ret=r3 unused=f1 depth=3
 // The pawns' own world check along a line (or with a box): the level's first, then the octree's up to where that hit, the
 // hits sorted by time and put on the memory stack as a list. A hit is 76 bytes: +0 the next, +4 the actor, +8 the place,
 // +0x20 the time. The original clears 64 hits on its stack each time; each is overwritten whole before it is read.
