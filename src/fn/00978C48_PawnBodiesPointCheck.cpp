@@ -262,8 +262,8 @@ template <class M> void d3_PawnBodiesPointCheck(ppu_context* ctx)
         if (kept && !ready) {
             ready = true;
             const V3 p = d3v::rd3<M>(c.loc_ea), e = d3v::rd3<M>(c.ext_ea);
-            c.box.at = { p.x, p.y, p.z, 0.0f };
-            c.box.size = { e.x, e.y, e.z, 0.0f };
+            c.box.at = (V4){ p.x, p.y, p.z, 0.0f };
+            c.box.size = (V4){ e.x, e.y, e.z, 0.0f };
             const float near1 = d3_rf<M>(0x00630C40);
             c.box_ok = finite3(c.box.at) && finite3(c.box.size) && finite3((V4){ s.x, s.y, s.z, 0.0f }) && near1 == 1e-4f;
             c.even = !(__builtin_fabsf(s.x - s.y) >= near1) && !(__builtin_fabsf(s.y - s.z) >= near1);
