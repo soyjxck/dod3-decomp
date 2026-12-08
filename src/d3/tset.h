@@ -155,11 +155,11 @@ inline void sparse_empty(ppu_context* ctx, uint32_t s, uint32_t expected, uint32
 // above elements / 2 + 8. With elements above 0 and no hash yet, too small a hash, or (when shrinking is allowed) too
 // large a one: the hash is freed (appRealloc to 0), the new size stored, allocated (inline at 0x30 for one bucket;
 // appRealloc for more), every bucket set to -1, and every allocated element hashed in again in index order
-// (TConstSetBitIterator, as the original reads it). r3 = 1 when it rehashed, else 0. Frame 0xB0.
-template <class M, class H> inline void conditional_rehash(ppu_context* ctx, H&& hash)
+// (TConstSetBitIterator, as the original reads it). r3 = 1 when it rehashed, else 0. The calls are made in a frame of
+// `frame` bytes.
+template <class M, class H>
+inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool shrink, H&& hash, uint32_t frame = 0xB0)
 {
-    const uint32_t s = (uint32_t)ctx->gpr[3], n = (uint32_t)ctx->gpr[4];
-    const bool shrink = (uint32_t)ctx->gpr[5] != 0;
     uint32_t want = 1;
     if (n >= 4) {
         const uint32_t arg = (n >> 1) + 8;
@@ -173,7 +173,7 @@ template <class M, class H> inline void conditional_rehash(ppu_context* ctx, H&&
     if (hs && !(hs < (int32_t)want) && (hs <= (int32_t)want || !shrink)) return;
     const uint64_t entry = ctx->gpr[1];
     const auto realloc_ = [&](uint32_t p, uint32_t bytes) {
-        ctx->gpr[1] = entry - 0xB0;
+        ctx->gpr[1] = entry - frame;
         ctx->gpr[3] = p;
         ctx->gpr[4] = bytes;
         ctx->gpr[5] = 8;

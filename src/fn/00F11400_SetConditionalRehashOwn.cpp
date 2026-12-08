@@ -6,7 +6,8 @@
 
 template <class M> void d3_SetConditionalRehashOwn(ppu_context* ctx)
 {
-    tset::conditional_rehash<M>(ctx, [](uint32_t k) { return k; });
+    tset::conditional_rehash<M>(ctx, (uint32_t)ctx->gpr[3], (uint32_t)ctx->gpr[4], (uint32_t)ctx->gpr[5] != 0,
+                                [](uint32_t k) { return k; });
 }
 template void d3_SetConditionalRehashOwn<MemDirect>(ppu_context*);
 template void d3_SetConditionalRehashOwn<MemOverlay>(ppu_context*);
