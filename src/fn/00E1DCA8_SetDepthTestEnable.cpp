@@ -1,6 +1,6 @@
 // D3FN 00E1DCA8 SetDepthTestEnable ret=none state=wip
-// cellGcmSetDepthTestEnable (context, enable) (5 callers): method 0xA74 with one word. Not enough room before the buffer's end: the
-// lifted body, callback and all.
+// cellGcmSetDepthTestEnable (context, enable) (5 callers): method 0xA74 with one word. Not enough room before the
+// buffer's end: the lifted body, callback and all.
 #include "d3/gcm.h"
 D3_LIFTED_DECL(00E1DCA8);
 
