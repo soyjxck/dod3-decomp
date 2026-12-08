@@ -8,6 +8,7 @@
 //
 // sp is always the guest's r1 as it was at the entry of the original function, so that every call keeps its depth.
 #pragma once
+#include "d3/world_info.h"
 #include "d3/script_vm.h"
 
 namespace d3act {
@@ -133,10 +134,7 @@ template <class M> inline void tick_components(ppu_context* ctx, uint64_t sp, ui
         if (c) do {
             if (!all) {
                 if (!(M::r32(c + 0x50) & 0x40000000u)) break;
-                ctx->gpr[1] = fr;
-                ctx->gpr[3] = M::r32(kWorld);
-                D3_CALL(M, ctx, 00645288);
-                if ((uint32_t)ctx->gpr[3]) break;
+                if (world_begun_play<M>(M::r32(kWorld))) break;   // 00645288, done in place
             }
             if (lists && deferred<M>(ctx, fr, (int32_t)M::r32(M::r32(kWorld) + 0x150), lists + 0xC, c + 0x54, c)) break;
             // 002CDCD0

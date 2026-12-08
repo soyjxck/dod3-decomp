@@ -8,6 +8,7 @@
 // USkeletalMeshComponent::Tick(DeltaTime): was it drawn lately; the animation tree's tick (5405E8, 5404A0); cloth and
 // soft bodies; its transform when the owner moved; then the pose (52D790), the physics bodies (68CFD0), and the render
 // side told. All the work is in what it calls; here are the decisions.
+#include "d3/world_info.h"
 #include "d3/owner_matrix.h"
 
 namespace {
@@ -42,9 +43,7 @@ template <class M> void d3_SkeletalComponentTick(ppu_context* ctx)
 
     const bool lately = drawn_lately<M>(last, one);
     M::w32(comp + 0x3BC, (M::r32(comp + 0x3BC) & ~0x00080000u) | (lately ? 0x00080000u : 0));
-    ctx->gpr[3] = M::r32(kEngine);
-    D3_CALL(M, ctx, 00645288);
-    const uint32_t runs = (uint32_t)ctx->gpr[3];
+    const uint32_t runs = world_begun_play<M>(M::r32(kEngine));   // 00645288, done in place
     if (bit(M::r32(comp + 0x50), 31) && M::r32(comp + 0x1F0) && runs && !M::r32(comp + 0x370)) {
         if (bit(M::r32(comp + 0x3BC), 19) || bit(M::r32(comp + 0x3A8), 24)) {
             call1();

@@ -7,3 +7,13 @@
 #include "cpu/decomp.h"
 
 template <class M> inline uint32_t world_info(uint32_t world) { return M::r32(M::r32(M::r32(world + 0x50) + 0x3C)); }
+
+// 00645288 (world): whether play has begun, the world info's flag 0x00800000 of 0x330; 0 without a persistent level
+// holding actors (0x50 -> 0x40) or without a world info.
+template <class M> inline uint32_t world_begun_play(uint32_t world)
+{
+    const uint32_t l = M::r32(world + 0x50);
+    if (!l || !M::r32(l + 0x40)) return 0;
+    const uint32_t info = world_info<M>(world);
+    return info ? (M::r32(info + 0x330) >> 23 & 1) : 0;
+}
