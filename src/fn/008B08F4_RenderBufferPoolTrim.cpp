@@ -19,6 +19,8 @@ template <class M> void d3_RenderBufferPoolTrim(ppu_context* ctx)
         ctx->gpr[3] = M::r32(0x01AC3E38);
         ctx->gpr[4] = M::r32(cur + 0xFAC);
         ctx->gpr[5] = 0;
+        ctx->gpr[6] = M::r32(cur + 0xFA0);   // as the original leaves r6 and r7 (00E210C4 keeps r6)
+        ctx->gpr[7] = M::r32(cur + 0xFAC);
         D3_CALL(M, ctx, 00E210C4);
         M::w32(cur + 0xFA4, M::r32(M::r32(0x0199E594) + 0x4C) + 1);
     }
