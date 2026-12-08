@@ -156,9 +156,10 @@ inline void sparse_empty(ppu_context* ctx, uint32_t s, uint32_t expected, uint32
 // large a one: the hash is freed (appRealloc to 0), the new size stored, allocated (inline at 0x30 for one bucket;
 // appRealloc for more), every bucket set to -1, and every allocated element hashed in again in index order
 // (TConstSetBitIterator, as the original reads it). r3 = 1 when it rehashed, else 0. The calls are made in a frame of
-// `frame` bytes.
+// `frame` bytes; other element layouts give their size and the next / index offsets.
 template <class M, class H>
-inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool shrink, H&& hash, uint32_t frame = 0xB0)
+inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool shrink, H&& hash, uint32_t frame = 0xB0,
+                               uint32_t elem = 16, uint32_t next_at = 8, uint32_t index_at = 0xC)
 {
     uint32_t want = 1;
     if (n >= 4) {
@@ -222,12 +223,12 @@ inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool sh
         };
         find();
         while (cur < (int32_t)M::r32(s + 0x20)) {
-            const uint32_t e = M::r32(s) + ((uint32_t)cur << 4);
+            const uint32_t e = M::r32(s) + (uint32_t)cur * elem;
             const uint32_t hi = hash(M::r32(e)) & (M::r32(s + 0x38) - 1);
-            M::w32(e + 0xC, hi);
+            M::w32(e + index_at, hi);
             uint32_t heads = M::r32(s + 0x34);
             if (!heads) heads = s + 0x30;
-            M::w32(e + 8, M::r32(heads + ((hi & (M::r32(s + 0x38) - 1)) << 2)));
+            M::w32(e + next_at, M::r32(heads + ((hi & (M::r32(s + 0x38) - 1)) << 2)));
             heads = M::r32(s + 0x34);
             if (!heads) heads = s + 0x30;
             M::w32(heads + ((hi & (M::r32(s + 0x38) - 1)) << 2), (uint32_t)cur);
