@@ -35,7 +35,9 @@ template <class M> inline bool behind(ppu_context* ctx, uint64_t frame, uint32_t
     ctx->gpr[1] = frame;
     ctx->gpr[3] = material;
     d3_icall<M>(ctx, M::r32(M::r32(M::r32(material) + 0xEC)));
-    D3_CALL(M, ctx, 0016CDC4);
+    const uint32_t mode = (uint32_t)ctx->gpr[3];      /* 0016CDC4 inlined: 0 for blend modes 0, 1, 6 and 8, else 1 */
+    ctx->gpr[4] = ctx->gpr[3];
+    ctx->gpr[3] = (mode == 0 || mode == 1 || mode == 6 || mode == 8) ? 0 : 1;
     ctx->gpr[1] = r1;
     return !(uint32_t)ctx->gpr[3];
 }
