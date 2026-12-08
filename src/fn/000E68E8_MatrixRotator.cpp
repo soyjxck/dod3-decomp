@@ -40,10 +40,11 @@ template <class M> void d3_MatrixRotator(ppu_context* ctx)
     const uint32_t tab = 0x019AD65C;
     const double sr = f(tab), cr = f(tab + 0x4000);
     const auto t = [&](int32_t a) { return f(tab + ((uint32_t)((a >> 2) << 2) & 0xFFFCu)); };
-    const double sy = t(yi), cp = t(pi + 16384), sp_ = t(pi), cy = t(yi + 16384);
-    const double a1 = muls(sy, sr), a6 = muls(cr, cp), a4 = muls(cr, sp_);
-    const double a3 = muls(cy, sr);
-    const double a5 = madds(a1, sp_, a6), b1 = msubs(a1, cp, a4);
+    // (the original converts yaw first: its r3 holds yaw, r5 pitch)
+    const double sp_ = t(pi), cy = t(yi + 16384), sy = t(yi), cp = t(pi + 16384);
+    const double a1 = muls(sp_, sr), a6 = muls(cr, cy), a4 = muls(cr, sy);
+    const double a3 = muls(cp, sr);
+    const double a5 = madds(a1, sy, a6), b1 = msubs(a1, cy, a4);
     const double n2 = -muls(a3, zz), n3 = -muls(a3, yz);
     const double d4 = madds(zx, b1, muls(zy, a5)), d5 = madds(yx, b1, muls(yy, a5));
     const double roll = angle(adds(d4, n2), adds(d5, n3));
