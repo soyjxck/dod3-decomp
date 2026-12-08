@@ -6,6 +6,7 @@
  */
 #pragma once
 #include "cpu/decomp.h"
+#include "d3/mem_stack.h"
 
 namespace tset {
 // appFree (realloc_ false) or appRealloc(p, 0, 8); returns r3.
@@ -159,7 +160,7 @@ inline void sparse_empty(ppu_context* ctx, uint32_t s, uint32_t expected, uint32
 // calls are made in a frame of `frame` bytes; other element layouts give their size and the next / index offsets.
 template <class M, class H>
 inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool shrink, H&& hash, uint32_t frame = 0xB0,
-                               uint32_t elem = 16, uint32_t next_at = 8, uint32_t index_at = 0xC)
+                               uint32_t elem = 16, uint32_t next_at = 8, uint32_t index_at = 0xC, uint32_t stack = 0)
 {
     uint32_t want = 1;
     if (n >= 4) {
@@ -182,19 +183,27 @@ inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool sh
         ctx->gpr[1] = entry;
         return (uint32_t)ctx->gpr[3];
     };
-    uint32_t h = M::r32(s + 0x34);
-    M::w32(s + 0x38, want);
     uint32_t size = want;
-    if (h) {
-        h = realloc_(h, 0);
-        size = M::r32(s + 0x38);
-        M::w32(s + 0x34, h);
+    if (stack) {
+        // A memory stack allocator: nothing is freed; more than one bucket takes a fresh block from it.
+        M::w32(s + 0x38, want);
+        if (size > 1) M::w32(s + 0x34, memstack::push_on<M>(ctx, stack, size * 4, frame));
+    } else {
+        uint32_t h = M::r32(s + 0x34);
+        M::w32(s + 0x38, want);
+        if (h) {
+            h = realloc_(h, 0);
+            size = M::r32(s + 0x38);
+            M::w32(s + 0x34, h);
+        }
+        if (size) {
+            if (size <= 1) {
+                if (h) M::w32(s + 0x34, realloc_(h, 0));
+            } else
+                M::w32(s + 0x34, realloc_(h, size * 4));
+        }
     }
     if (size) {
-        if (size <= 1) {
-            if (h) M::w32(s + 0x34, realloc_(h, 0));
-        } else
-            M::w32(s + 0x34, realloc_(h, size * 4));
         for (int32_t i = 0; i < (int32_t)M::r32(s + 0x38); i++) {
             uint32_t heads = M::r32(s + 0x34);
             if (!heads) heads = s + 0x30;
