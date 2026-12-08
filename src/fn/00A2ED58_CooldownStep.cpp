@@ -1,6 +1,6 @@
 // D3FN 00A2ED58 CooldownStep ret=r3 depth=2 state=wip
 // A virtual slot (self): byte 0x420 = byte 0x3B0; the timer 0x3A4 lowered by 0x43C (fsubs); 3 while above 0 (the
-// constant at 0008B6F0). At 0, 0 without flag 0x20000000 of 0x41C; else byte 0x3B0 and the timer cleared and slot
+// constant at 0008B6F0). At 0, 0 without flag 0x40000000 of 0x41C; else byte 0x3B0 and the timer cleared and slot
 // 0x4DC asked for an object: 0 when its 0x5EC's kind (0x114) is 1..7, 285 or 510..517, else 3.
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
@@ -15,7 +15,7 @@ template <class M> void d3_CooldownStep(ppu_context* ctx)
         ctx->gpr[3] = 3;
         return;
     }
-    if (!(M::r32(s + 0x41C) >> 29 & 1)) {
+    if (!(M::r32(s + 0x41C) >> 30 & 1)) {
         ctx->gpr[3] = 0;
         return;
     }

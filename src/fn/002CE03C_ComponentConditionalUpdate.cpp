@@ -20,20 +20,21 @@ template <class M> void d3_ComponentConditionalUpdate(ppu_context* ctx)
         } else ctx->gpr[4] = code;
         d3_icall<M>(ctx, code);
     };
-    const auto update = [&] {
+    const auto update = [&](uint64_t e) {   // 002CDA80 takes a fifth argument: quiet, or 0 after slot 0x134
         ctx->gpr[3] = s;
         ctx->gpr[4] = a;
         ctx->gpr[5] = b;
         ctx->gpr[6] = c;
+        ctx->gpr[7] = e;
         D3_CALL(M, ctx, 002CDA80);
     };
     const uint32_t f = M::r32(s + 0x50);
-    if (!(f >> 31)) update();
+    if (!(f >> 31)) update(quiet);
     else if (f >> 29 & 1) {
         vcall(0x134, true, 1);
         M::w32(s + 0x48, 0);
         M::w32(s + 0x4C, 0);
-        update();
+        update(0);
     } else if (f >> 28 & 1) {
         M::w32(s + 0x50, f & ~0x10000000u);
         vcall(0x128, true, c);

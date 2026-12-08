@@ -1,5 +1,5 @@
 // D3FN 00A54B98 RenderStepAttached ret=none depth=2 state=wip
-// ASqex03GameRender slot 0x3CC: for each 32-byte entry (0x1D4, count 0x1D8) with a pawn (4): unless bit 0x20000000
+// ASqex03GameRender slot 0x3CC: for each 32-byte entry (0x1D4, count 0x1D8) with a pawn (4): unless bit 0x40000000
 // of 0x1C8 -> 0x47C is set, a moving entry (flag 0x80000000 of 0x18) steps the pawn's 0x160 and 0x14C towards its
 // targets (0x14, 0x10) by 1/0x1C of the gap, sets flag 0x40000 of 0x10C and stops once the 0x160 gap is under the
 // double at 00A54B90; a still one goes on only with that flag. Then the pawn's 0x58 -> 0x1B8 gets its slot 0x24 with
@@ -23,7 +23,7 @@ template <class M> void d3_RenderStepAttached(ppu_context* ctx)
         const auto ent = [&] { return M::r32(s + 0x1D4) + (uint32_t)i * 32u; };
         const uint32_t e = ent(), p = M::r32(e + 4);
         if (!p) continue;
-        if (!(M::r32(M::r32(s + 0x1C8) + 0x47C) >> 29 & 1)) {
+        if (!(M::r32(M::r32(s + 0x1C8) + 0x47C) >> 30 & 1)) {
             const double y0 = f(p + 0x160);
             const double dy = subs(f(e + 0x14), y0), dx = subs(f(e + 0x10), f(p + 0x14C));
             if (M::r32(e + 0x18) >> 31) {

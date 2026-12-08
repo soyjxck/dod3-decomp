@@ -1,6 +1,6 @@
 // D3FN 00375428 AudioStartSources ret=none depth=2 state=wip
 // (audio device, wave instances, first, force) (UAudioDevice slot 0x13C's helper): from the first, each wave instance
-// (unless forced: only one whose 8 -> 0x78 has 0x10000000, and none while bit 1 of 01A15C40 is set) already playing
+// (unless forced: only one whose 8 -> 0x78 has 0x20000000, and none while bit 1 of 01A15C40 is set) already playing
 // on a source (the device's map at 0xA0: 16-byte pairs { instance, source, next, - }, its hash at 0xD4 or inline at
 // 0xD0, size 0xD8; UE3's pointer hash is the pointer) has the source's slot 0xC called; any other takes the last free
 // source (0x94, count 0x98, max 0x9C; popped with shrinking: 00010390, APP_REALLOC), whose slot 8 (source, instance)
@@ -41,7 +41,7 @@ template <class M> void d3_AudioStartSources(ppu_context* ctx)
     ctx->gpr[1] = fr;
     for (uint32_t i = first; (int32_t)i < (int32_t)M::r32(list + 4); i++) {
         const uint32_t wi = M::r32(M::r32(list) + i * 4u);
-        if (!force && (!(M::r32(M::r32(wi + 8) + 0x78) >> 28 & 1) || (M::r32(0x01A15C40) & 1))) continue;
+        if (!force && (!(M::r32(M::r32(wi + 8) + 0x78) >> 29 & 1) || (M::r32(0x01A15C40) & 1))) continue;
         uint32_t src = 0;
         const uint32_t size = M::r32(d + 0xD8);
         if (size) {
