@@ -2,8 +2,8 @@
 // UMaterialInstance slot 0x16C (2 classes): while its reentrancy flag (0x20000000 of 0x1E4) is set, the engine's
 // default (01999164 -> 0xE8); else its parent's (0x1D0) slot 0x16C with the flag set around the call, or without a
 // parent the engine's default (0 without an engine). The flags word is written as the original writes it. The
-// parent's slot is this function or UDecalMaterial's (00200160), listed for the check.
-// D3ALSO 00207AD0 00200160
+// parent's slot is this function, UDecalMaterial's (00200160) or UMaterialInterface's (00F7D4D4), listed for the check.
+// D3ALSO 00207AD0 00200160 00F7D4D4
 #include "cpu/decomp.h"
 
 template <class M> void d3_MaterialInstancePhysMaterial(ppu_context* ctx)
