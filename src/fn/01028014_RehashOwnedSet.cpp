@@ -12,7 +12,7 @@ template <class M> void d3_RehashOwnedSet(ppu_context* ctx)
     if (!M::r32(o + 0x24) || !M::r32(o + 0x28)) return;
     const uint32_t s = M::r32(o + 0x20);
     tset::conditional_rehash<M>(ctx, s, M::r32(s + 4) - M::r32(s + 0x2C), true,
-                                [](uint32_t k) { return phash::round1(k); }, 0xA0);
+                                [](uint32_t e) { return phash::round1(M::r32(e)); }, 0xA0);
 }
 template void d3_RehashOwnedSet<MemDirect>(ppu_context*);
 template void d3_RehashOwnedSet<MemOverlay>(ppu_context*);

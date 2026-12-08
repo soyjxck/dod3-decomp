@@ -151,12 +151,12 @@ inline void sparse_empty(ppu_context* ctx, uint32_t s, uint32_t expected, uint32
     call(p ? p : s + 0xC, 0, (uint32_t)words * 4u, true);
 }
 // TSet::ConditionalRehash (set, hashed elements, allow shrinking) for 16-byte elements { key, -, hash next 8, hash
-// index 0xC } with `hash` the key's hash: the bucket count wanted is 1 below 4 elements, else the power of two at or
-// above elements / 2 + 8. With elements above 0 and no hash yet, too small a hash, or (when shrinking is allowed) too
-// large a one: the hash is freed (appRealloc to 0), the new size stored, allocated (inline at 0x30 for one bucket;
-// appRealloc for more), every bucket set to -1, and every allocated element hashed in again in index order
-// (TConstSetBitIterator, as the original reads it). r3 = 1 when it rehashed, else 0. The calls are made in a frame of
-// `frame` bytes; other element layouts give their size and the next / index offsets.
+// index 0xC } with `hash` the hash of the element at the address it is given: the bucket count wanted is 1 below 4
+// elements, else the power of two at or above elements / 2 + 8. With elements above 0 and no hash yet, too small a
+// hash, or (when shrinking is allowed) too large a one: the hash is freed (appRealloc to 0), the new size stored,
+// allocated (inline at 0x30 for one bucket; appRealloc for more), every bucket set to -1, and every allocated element
+// hashed in again in index order (TConstSetBitIterator, as the original reads it). r3 = 1 when it rehashed, else 0. The
+// calls are made in a frame of `frame` bytes; other element layouts give their size and the next / index offsets.
 template <class M, class H>
 inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool shrink, H&& hash, uint32_t frame = 0xB0,
                                uint32_t elem = 16, uint32_t next_at = 8, uint32_t index_at = 0xC)
@@ -224,7 +224,7 @@ inline void conditional_rehash(ppu_context* ctx, uint32_t s, uint32_t n, bool sh
         find();
         while (cur < (int32_t)M::r32(s + 0x20)) {
             const uint32_t e = M::r32(s) + (uint32_t)cur * elem;
-            const uint32_t hi = hash(M::r32(e)) & (M::r32(s + 0x38) - 1);
+            const uint32_t hi = hash(e) & (M::r32(s + 0x38) - 1);
             M::w32(e + index_at, hi);
             uint32_t heads = M::r32(s + 0x34);
             if (!heads) heads = s + 0x30;
