@@ -8,7 +8,7 @@ template <class M> void d3_PawnStepPosition(ppu_context* ctx)
     const uint32_t p = (uint32_t)ctx->gpr[3];
     float d[3];
     for (uint32_t k = 0; k < 3; k++) d[k] = fp::Ppc::sub(d3_rf<M>(p + 0x8F0 + 4 * k), d3_rf<M>(p + 0x858 + 4 * k));
-    for (uint32_t k = 0; k < 3; k++) M::w32(p + 0x858 + 4 * k, M::r32(p + 0x8F0 + 4 * k));
+    M::move(p + 0x858, p + 0x8F0, 12);   // a raw copy: no swaps
     for (uint32_t k = 0; k < 3; k++) d3_wf<M>(p + 0x84C + 4 * k, d[k]);
 }
 template void d3_PawnStepPosition<MemDirect>(ppu_context*);

@@ -15,8 +15,8 @@ template <class M> void d3_ChannelPointTest(ppu_context* ctx)
     if (!(ch & M::r32(a + 0x2C) & 0x7FFFFFFFu)) return;
     const uint64_t entry = ctx->gpr[1];
     const uint32_t sp = (uint32_t)(entry - 0x90);
-    for (uint32_t k = 0; k < 12; k += 4) M::w32(sp + 0x70 + k, M::r32(pt + k));
-    for (uint32_t k = 0; k < 16; k += 4) M::w32(sp + 0x7C + k, M::r32(a + 0x10 + k));
+    M::move(sp + 0x70, pt, 12);   // raw copies: the words keep their byte order, no swaps
+    M::move(sp + 0x7C, a + 0x10, 16);
     const uint32_t code = M::r32(M::r32(M::r32(b) + 0x160));
     ctx->gpr[1] = sp;
     ctx->gpr[3] = b;
