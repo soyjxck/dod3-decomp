@@ -14,8 +14,8 @@ It is not a matching decompilation: nothing here tries to produce the
 original machine code. The measure is the same results, bit for bit, in less
 time.
 
-**Status: work in progress.** 268 functions in 241 files under `src/fn`, with
-shared layouts and helpers in `src/d3`: 262 in use, 6 marked `state=wip` and
+**Status: work in progress.** 269 functions in 242 files under `src/fn`, with
+shared layouts and helpers in `src/d3`: 263 in use, 6 marked `state=wip` and
 left out of the build. Mostly the script interpreter, animation and skeletal
 meshes, particles, actors and pawns, collision, lights and shadows, and the
 render thread's passes and draw state.
