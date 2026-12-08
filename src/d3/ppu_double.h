@@ -47,4 +47,11 @@ inline int32_t f2i32(double v)
     const double t = trunc(v);
     return t >= 2147483647.0 ? INT32_MAX : t <= -2147483648.0 ? INT32_MIN : (int32_t)t;
 }
+// fctidz: truncate, saturate, NaN to INT64_MIN.
+inline int64_t f2i64(double v)
+{
+    if (v != v) return INT64_MIN;
+    const double t = trunc(v);
+    return t >= 9223372036854775807.0 ? INT64_MAX : t <= -9223372036854775808.0 ? INT64_MIN : (int64_t)t;
+}
 }  // namespace ppud
