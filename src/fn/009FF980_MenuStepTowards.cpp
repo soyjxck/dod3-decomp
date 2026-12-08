@@ -1,8 +1,8 @@
 // D3FN 009FF980 MenuStepTowards ret=r3 state=wip
-// USqex03Menu slot 0x140 (menu, f1 = step, f2 = target, f3 = alternate, use alternate): 0x58 + step, held by fsel at the
-// target (stepping up: past the target it becomes the target, or the alternate when asked; stepping down, at or below
-// 0: below the target, or the alternate when asked, it becomes the target), stored back; 1 when the target is reached
-// (not below it going up, not above it going down), else 0. Steps as the lifted code computes them.
+// USqex03Menu slot 0x140 (menu, f1 = step, f2 = target, f3 = alternate, use alternate): 0x58 + step, held by fsel at
+// the target (stepping up: past the target it becomes the target, or the alternate when asked; stepping down, at or
+// below 0: below the target, or the alternate when asked, it becomes the target), stored back; 1 when the target is
+// reached (not below it going up, not above it going down), else 0. Steps as the lifted code computes them.
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
 
