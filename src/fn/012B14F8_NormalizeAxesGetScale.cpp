@@ -4,22 +4,7 @@
 // 011896F0) and its length (fsqrts) written to out; other axes write the constant at 011896E8. The first row's test is
 // "not at most" (a NaN length normalises), the others' "above". Every step as the lifted code computes it.
 #include "cpu/decomp.h"
-#include "d3/ppu_double.h"
-#include <math.h>
-
-namespace {
-// Returns 1/|row| as the original refines it.
-inline double refine(double len2, double h, double one)
-{
-    using namespace ppud;
-    double y = 1.0 / sqrt(len2);
-    for (int k = 0; k < 3; k++) {
-        const double t = fused(muls(len2, y), y, one, true, true);
-        y = madds(t, muls(h, y), y);
-    }
-    return y;
-}
-}  // namespace
+#include "d3/rsqrt_newton.h"
 
 template <class M> void d3_NormalizeAxesGetScale(ppu_context* ctx)
 {
@@ -34,7 +19,7 @@ template <class M> void d3_NormalizeAxesGetScale(ppu_context* ctx)
         const double x = f(row), y = f(row + 4), z = f(row + 8);
         const double len2 = madds(z, z, madds(x, x, muls(y, y)));
         if (r == 0 ? (len2 < tol || len2 == tol) : !(len2 > tol)) continue;
-        const double inv = refine(len2, h, one);
+        const double inv = rsqrt_newton::three(len2, h, one);
         scale[r] = single(sqrt(len2));
         d3_wf<M>(row, (float)muls(x, inv));
         d3_wf<M>(row + 4, (float)muls(y, inv));
