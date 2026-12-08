@@ -1,14 +1,16 @@
 /*
  * A loop the renderer's batching inlines in several places: (list, arg, mask bits); for each index of the list (0,
  * count 4) its record (0xC + index * record size); for each of the record's pairs (0, count 0x10; { word, mask }) whose
- * word of the bits (0x10, or inline at 0) shares a bit with the mask, a call (list, arg, the record's 0xC + j * 24,
- * record, a frame word cleared per record) in the caller's frame. Returns 1 when anything was called, else 0.
+ * word of the bits (0x10, or inline at 0) shares a bit with the mask, a call (list, arg, the record's 0xC + j * item
+ * size (24 unless given), record, a frame word cleared per record) in the caller's frame. Returns 1 when anything was
+ * called, else 0.
  */
 #pragma once
 #include "cpu/decomp.h"
 
 namespace masked_dispatch {
-template <class M, class F> inline uint32_t run(ppu_context* ctx, uint32_t rec_size, uint32_t frame, F&& call)
+template <class M, class F>
+inline uint32_t run(ppu_context* ctx, uint32_t rec_size, uint32_t frame, F&& call, uint32_t item_size = 24)
 {
     const uint32_t l = (uint32_t)ctx->gpr[3], arg = (uint32_t)ctx->gpr[4], bits = (uint32_t)ctx->gpr[5];
     const uint64_t sp = ctx->gpr[1];
@@ -25,7 +27,7 @@ template <class M, class F> inline uint32_t run(ppu_context* ctx, uint32_t rec_s
             ctx->gpr[1] = fr;
             ctx->gpr[3] = l;
             ctx->gpr[4] = arg;
-            ctx->gpr[5] = M::r32(rec + 0xC) + (uint32_t)j * 24u;
+            ctx->gpr[5] = M::r32(rec + 0xC) + (uint32_t)j * item_size;
             ctx->gpr[6] = rec;
             ctx->gpr[7] = fr + 0x70;
             call(ctx);
