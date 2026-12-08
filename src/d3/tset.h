@@ -104,7 +104,8 @@ template <class M> inline void destroy_rest(ppu_context* ctx, uint32_t s, uint32
 // the max 8 differs: max = expected and appRealloc(data, expected * elem, 8) unless both are 0), the free list (0x28,
 // 0x2C) and the bit count (0x20) cleared, and the allocation bits emptied likewise (max 0x24; one word per 32, inline
 // up to 4 words at 0xC) and zeroed (00EA3AD8).
-template <class M> inline void sparse_empty(ppu_context* ctx, uint32_t s, uint32_t expected, uint32_t elem, uint32_t frame)
+template <class M>
+inline void sparse_empty(ppu_context* ctx, uint32_t s, uint32_t expected, uint32_t elem, uint32_t frame)
 {
     const uint64_t entry = ctx->gpr[1];
     const auto call = [&](uint32_t a, uint32_t b, uint32_t c, bool zero) {
