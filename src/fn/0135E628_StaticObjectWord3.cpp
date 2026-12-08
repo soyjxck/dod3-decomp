@@ -1,5 +1,6 @@
 // D3FN 0135E628 StaticObjectWord3 ret=r3 depth=2 state=wip
-// (1 caller): the word at 0x14 of the static object at 01AE2FA8 (vtable 016CFA1C), made on first use (d3/static_object.h).
+// (1 caller): the word at 0x14 of the static object at 01AE2FA8 (vtable 016CFA1C), made on first use
+// (d3/static_object.h).
 // D3ALSO 002684C4
 #include "d3/static_object.h"
 
