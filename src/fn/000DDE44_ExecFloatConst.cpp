@@ -7,7 +7,8 @@ template <class M> void d3_ExecFloatConst(ppu_context* ctx)
 {
     const uint32_t stack = (uint32_t)ctx->gpr[4], result = (uint32_t)ctx->gpr[5];
     const uint32_t code = M::r32(stack + 0x18);
-    const uint32_t v = M::r8(code) << 24 | M::r8(code + 1) << 16 | M::r8(code + 2) << 8 | M::r8(code + 3);
+    const uint32_t v = (uint32_t)M::r8(code) << 24 | (uint32_t)M::r8(code + 1) << 16 | (uint32_t)M::r8(code + 2) << 8 |
+                       M::r8(code + 3);
     M::w32(stack + 0x18, code + 4);
     M::w32(result, v);
 }
