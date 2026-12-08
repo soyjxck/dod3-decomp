@@ -18,6 +18,7 @@ struct Fast {
     static float add(float a, float b) { return a + b; }
     static float sub(float a, float b) { return a - b; }
     static float mul(float a, float c) { return a * c; }
+    static float div(float a, float b) { return a / b; }
     static float madd(float a, float c, float b) { return d3v::fma1(a, c, b); }
     static float msub(float a, float c, float b) { return d3v::fma1(a, c, -b); }
     static float nmsub(float a, float c, float b) { return -d3v::fma1(a, c, -b); }
@@ -59,6 +60,7 @@ struct Ppc {
     static float add(float a, float b) { return bin(a, b, a + b); }
     static float sub(float a, float b) { return bin(a, b, a - b); }
     static float mul(float a, float c) { return bin(a, c, a * c); }
+    static float div(float a, float b) { return bin(a, b, a / b); }
     static float madd(float a, float c, float b) { return fused(a, c, b, d3v::fma1(a, c, b)); }
     static float msub(float a, float c, float b) { return fused(a, c, b, d3v::fma1(a, c, -b)); }
     static float nmsub(float a, float c, float b)
