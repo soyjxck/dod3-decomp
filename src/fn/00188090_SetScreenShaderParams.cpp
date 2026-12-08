@@ -4,7 +4,7 @@
 // both counts are 0. The blocks, built in the frame at 0x70 and 0x80: { v0, k/v1, v2, v4 clamped to [k0, k] },
 // { v3 and v5 at most k, k / the screen width and height (the words at 01A248C8 and 01A248CC) }, k and k0 the
 // constants at 00089B94 and 00089B90. Before the first, 00018EF0 (shader) unless the top bit of its 0x10 is set.
-// D3ALSO 00018EF0 008B4E20
+// D3ALSO 008B4E20
 #include "d3/ppc_fp.h"
 
 template <class M> void d3_SetScreenShaderParams(ppu_context* ctx)
@@ -26,10 +26,7 @@ template <class M> void d3_SetScreenShaderParams(ppu_context* ctx)
     d3_wf<M>(sp + 0x88, fp::Ppc::div(k, w));
     d3_wf<M>(sp + 0x8C, fp::Ppc::div(k, h));
     ctx->gpr[1] = sp;
-    if (!(M::r32(sh + 0x10) >> 31)) {
-        ctx->gpr[3] = sh;
-        D3_CALL(M, ctx, 00018EF0);
-    }
+    // (the original calls 00018EF0 (shader) here unless the top bit of its 0x10 is set: an empty function)
     const uint32_t target = M::r32(sh + 0x2C);
     for (uint32_t b = 0; b < 2; b++) {
         const uint32_t n = M::r16(p + 2 + 4 * b);

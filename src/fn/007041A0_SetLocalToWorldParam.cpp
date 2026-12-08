@@ -1,10 +1,10 @@
 // D3FN 007041A0 SetLocalToWorldParam ret=none depth=2 state=wip
-// (slot 0x14 of vtable 016CFE50) (parameter, shader, object, index, view): the object's 176-byte entry `index` (at 0xB0,
-// or inline at the object), its matrix with the view's origin (0x250) added to the translation (PPC NaN steps), built
-// in the frame at 0x70 and set as a vertex shader parameter through 008B4D64 on the shader's 0x2C (register: the
+// (slot 0x14 of vtable 016CFE50) (parameter, shader, object, index, view): the object's 176-byte entry `index` (at
+// 0xB0, or inline at the object), its matrix with the view's origin (0x250) added to the translation (PPC NaN steps),
+// built in the frame at 0x70 and set as a vertex shader parameter through 008B4D64 on the shader's 0x2C (register: the
 // parameter's halfword 0x14; count: its 0x16, at most 64, nothing when 0). First 00018EF0 (shader) unless the top bit
 // of its 0x10 is set.
-// D3ALSO 00018EF0 008B4D64
+// D3ALSO 008B4D64
 #include "d3/ppc_fp.h"
 
 template <class M> void d3_SetLocalToWorldParam(ppu_context* ctx)
@@ -14,10 +14,7 @@ template <class M> void d3_SetLocalToWorldParam(ppu_context* ctx)
     const uint64_t entry = ctx->gpr[1];
     const uint32_t sp = (uint32_t)(entry - 0xF0);
     ctx->gpr[1] = sp;
-    if (!(M::r32(sh + 0x10) >> 31)) {
-        ctx->gpr[3] = sh;
-        D3_CALL(M, ctx, 00018EF0);
-    }
+    // (the original calls 00018EF0 (shader) here unless the top bit of its 0x10 is set: an empty function)
     uint32_t base = M::r32(o + 0xB0);
     if (!base) base = o;
     const uint32_t e = base + idx * 176u;
