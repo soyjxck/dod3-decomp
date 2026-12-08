@@ -3,6 +3,8 @@
 // slot), the instructions in blocks of eight (0xB80, 32 words each, then one block for the rest), the input mask
 // (0x1FF0, the header's half at 4) and the register count limit (0x1EF8: 0x0020FFFF up to 32 registers, else
 // 0x0030FFFF; the header's byte at 6). Not enough room before the buffer's end: the lifted body, callback and all.
+// The instructions are moved as raw bytes (big-endian words stay as they are): a word-by-word copy with a byte swap
+// each way measured slower than the lifted code on arm64 (1,395 against 1,140 ns a call).
 #include "d3/gcm.h"
 D3_LIFTED_DECL(00E1EC58);
 
@@ -21,11 +23,11 @@ template <class M> void d3_SetVertexProgram(ppu_context* ctx)
     uint32_t from = code;
     for (uint32_t b = 0; b < blocks; b++, from += 128, cur += 132) {
         M::w32(cur, 0x00800B80);
-        for (uint32_t k = 0; k < 128; k += 4) M::w32(cur + 4 + k, M::r32(from + k));
+        M::move(cur + 4, from, 128);
     }
     if (rest) {
         M::w32(cur, rest << 18 | 0xB80);
-        for (uint32_t k = 0; k < rest; k++) M::w32(cur + 4 + 4 * k, M::r32(from + 4 * k));
+        M::move(cur + 4, from, rest * 4);
         cur += 4 + rest * 4;
     }
     M::w32(cur, 0x00041FF0);
