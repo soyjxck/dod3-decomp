@@ -22,6 +22,7 @@ struct Fast {
     static float madd(float a, float c, float b) { return d3v::fma1(a, c, b); }
     static float msub(float a, float c, float b) { return d3v::fma1(a, c, -b); }
     static float nmsub(float a, float c, float b) { return -d3v::fma1(a, c, -b); }
+    static float nmadd(float a, float c, float b) { return -d3v::fma1(a, c, b); }
     static float sqrt(float a) { return sqrtf(a); }
 };
 
@@ -66,6 +67,11 @@ struct Ppc {
     static float nmsub(float a, float c, float b)
     {
         const float r = d3v::fma1(a, c, -b);
+        return nan(r) ? fused(a, c, b, r) : -r;
+    }
+    static float nmadd(float a, float c, float b)
+    {
+        const float r = d3v::fma1(a, c, b);
         return nan(r) ? fused(a, c, b, r) : -r;
     }
     static float sqrt(float a) { return sqrtf(a); }    // the lifted fsqrts is the host's sqrt, NaNs and all
