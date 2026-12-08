@@ -26,7 +26,7 @@ template <class M> void d3_AtanApprox(ppu_context* ctx)
         x = divs(madds(x, s3, -one), adds(x, s3));
         flags |= 1;
     }
-    const double small = d3_rf<M>(M::r32(toc - 0x7F70));
+    const double small = (double)d3_rf<M>(M::r32(toc - 0x7F70));
     if (-small > x || x > small) {
         const double x2 = muls(x, x);
         const double x3 = muls(x, x2);
@@ -34,7 +34,7 @@ template <class M> void d3_AtanApprox(ppu_context* ctx)
         x = divs(madds(x3, k(0x7F6C), x), madds(x2, c, k(0x7F74)));
     }
     if (flags & 2) x = -x;
-    x = adds(x, d3_rf<M>(M::r32(toc - 0x7F60) + ((flags & 7) << 2)));
+    x = adds(x, (double)d3_rf<M>(M::r32(toc - 0x7F60) + ((flags & 7) << 2)));
     if (flags & 8) x = -x;
     ctx->fpr[1] = x;
 }
