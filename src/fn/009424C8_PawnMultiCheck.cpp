@@ -4,6 +4,7 @@
 // +0x20 the time. The original clears 64 hits on its stack each time; each is overwritten whole before it is read.
 // D3ALSO 01163A08
 #include "d3/vec3_exact.h"
+#include "d3/world_info.h"
 #include <math.h>
 
 template <class M> void d3_PawnMultiCheck(ppu_context* ctx)
@@ -33,7 +34,7 @@ template <class M> void d3_PawnMultiCheck(ppu_context* ctx)
         if (!(uint32_t)ctx->gpr[3]) {                   // the level is in the way
             ctx->gpr[3] = M::r32(kWorld);
             ctx->gpr[4] = 0;
-            D3_CALL(M, ctx, 005E54E8);
+            ctx->gpr[3] = world_info<M>((uint32_t)ctx->gpr[3]);   // 005E54E8 (world, 0) inlined
             M::w32(hits + 4, (uint32_t)ctx->gpr[3]);
             const float sx = d3_rf<M>(start), sy = d3_rf<M>(start + 4), sz = d3_rf<M>(start + 8);
             const float dy = d3_rf<M>(hits + 0xC) - sy, dx = d3_rf<M>(hits + 8) - sx, dz = d3_rf<M>(hits + 0x10) - sz;

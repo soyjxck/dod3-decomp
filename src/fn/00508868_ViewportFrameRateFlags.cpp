@@ -5,8 +5,8 @@
 // it. Then two bits of the object 005E54E8 (0199B880's word, 0) finds (0x330: 0x80000 and 0x40000) say whether the rate
 // is below the viewport's 0x40 (and 0x40 less 00508864) clamped to [0050885C, 00508860], while 019BD670 and 019BD764
 // are 0 and the first player's actor (0x4B4 -> [0] -> 0x40) lacks flag 0x4000 of 0x358. Steps as the lifted code.
-// D3ALSO 005E54E8
 #include "cpu/decomp.h"
+#include "d3/world_info.h"
 #include "d3/ppu_double.h"
 #include <string.h>
 
@@ -43,7 +43,7 @@ template <class M> void d3_ViewportFrameRateFlags(ppu_context* ctx)
     ctx->gpr[3] = M::r32(0x0199B880);
     ctx->gpr[4] = 0;
     ctx->fpr[1] = c8;
-    D3_CALL(M, ctx, 005E54E8);
+    ctx->gpr[3] = world_info<M>((uint32_t)ctx->gpr[3]);   // 005E54E8 (world, 0) inlined
     ctx->gpr[1] = sp;
     const uint32_t o = (uint32_t)ctx->gpr[3];
     const auto below = [&](double lim) {

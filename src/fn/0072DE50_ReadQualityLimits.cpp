@@ -4,8 +4,8 @@
 // its 0x5FC held between the constants at 0072DE48 and 0072DE44 (fsel); 0x30 = 8, then (when found again) floor(pct *
 // the constant at 0072DE4C * (8 - 0xC) + 0xC) with the percentage (0x5E4 -> 0x3C) held to [0, 100], by the inlined
 // floorf; 0x34 = 1024 with 4 set, else its 0x5F4 held to [1, 900]. Steps as the lifted code computes them.
-// D3ALSO 005E54E8
 #include "cpu/decomp.h"
+#include "d3/world_info.h"
 #include "d3/ppu_double.h"
 #include <string.h>
 
@@ -20,7 +20,7 @@ template <class M> void d3_ReadQualityLimits(ppu_context* ctx)
     const auto find = [&]() {
         ctx->gpr[3] = M::r32(0x0199B880);
         ctx->gpr[4] = 0;
-        D3_CALL(M, ctx, 005E54E8);
+        ctx->gpr[3] = world_info<M>((uint32_t)ctx->gpr[3]);   // 005E54E8 (world, 0) inlined
         return (uint32_t)ctx->gpr[3];
     };
     const uint32_t o0 = find();
