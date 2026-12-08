@@ -17,6 +17,7 @@
 #include "d3/locked_malloc.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <thread>
 
 namespace d3vm {
 
@@ -392,9 +393,10 @@ template <class M> inline uint32_t find_function(uint32_t self, uint64_t name)
 // None of it changes while the class and the function live, and nothing else can take their place before the garbage
 // collector has destroyed them (0009B230 alone destroys objects). The collector counts what it visits (0 at the start of
 // each collection) and what it destroys (the same): when either number has changed, everything kept is forgotten. Both 0
-// (before the first collection): nothing is kept. Only the main thread runs scripts.
+// (before the first collection): nothing is kept. Only the main thread runs scripts, and looks for functions to call.
 //
-// Over real memory only. DOD3_FOUND_CHECK=1 compares every answer with the lookup and the memory, and says what differs.
+// Over real memory only. DOD3_FOUND_CHECK=1 compares every answer with the lookup and the memory, and says what differs,
+// and whether a second thread looked.
 enum : uint32_t { kGcVisited = 0x019C80EC, kGcDestroyed = 0x019C80F0 };
 struct alignas(64) Kept {
     uint64_t name;
@@ -454,14 +456,60 @@ template <class M> __attribute__((noinline)) void check_kept(const Kept& k, uint
                       (now.vtable != k.vtable || now.remote == k.remote) && now.script == k.script && now.size == k.size &&
                       (!script_function(k.native, k.flags) ||
                        (now.children == k.children && now.first_struct == k.first_struct && now.constructors == k.constructors));
-    if (!same && said++ < 20) fprintf(stderr, "[found] %016llX of %08X: kept %08X, found %08X\n", (unsigned long long)k.name, k.cls, k.f, f);
+    if (!same && said++ < 20) {          // out at once: what follows may be a crash
+        fprintf(stderr, "[found] %016llX of %08X: kept %08X, found %08X\n", (unsigned long long)k.name, k.cls, k.f, f);
+        fflush(stderr);
+    }
     if (!(++looked & 0xFFFFF)) fprintf(stderr, "[found] %u answers compared, %u different\n", looked, said);
 }
-// The place of a key, and whether anything may be kept now.
-inline Kept& kept_place(uint32_t a) { return g_kept.e[(a * 0x9E3779B1u) >> 21]; }
+// The four lines a key may be in (a set), the one used last first. One place for each key, as it was, lost a tenth of the
+// answers in a fight to two keys of the same place, called in turn; and the hash spreads every bit of the key, since
+// keys alike but for the high bits of a class's address fell into the same few sets.
+enum : uint32_t { kWays = 4 };
+inline Kept* kept_set(uint32_t a)
+{
+    a ^= a >> 16;
+    a *= 0x85EBCA6Bu;
+    a ^= a >> 13;
+    a *= 0xC2B2AE35u;
+    a ^= a >> 16;
+    return &g_kept.e[(a & (2048 / kWays - 1)) * kWays];
+}
+// The line of a key found in its set, now the first of them, or none.
+template <class F> inline Kept* kept_find(Kept* s, F same)
+{
+    if (__builtin_expect(same(s[0]), 1)) return &s[0];
+    for (uint32_t w = 1; w < kWays; w++)
+        if (same(s[w])) {
+            const Kept t = s[w];
+            memmove(&s[1], &s[0], w * sizeof(Kept));
+            s[0] = t;
+            return &s[0];
+        }
+    return nullptr;
+}
+// The line for a key not in its set: the first, the others moved down (the last used longest ago is forgotten).
+inline Kept& kept_new(Kept* s)
+{
+    memmove(&s[1], &s[0], (kWays - 1) * sizeof(Kept));
+    return s[0];
+}
+// DOD3_FOUND_CHECK=1: whether only one thread looks (the first to look is the one).
+__attribute__((noinline)) inline void check_kept_thread()
+{
+    static const std::thread::id first = std::this_thread::get_id();
+    static bool said;
+    if (!said && first != std::this_thread::get_id()) {
+        said = true;
+        fprintf(stderr, "[found] looked for on a second thread\n");
+        fflush(stderr);
+    }
+}
+// Whether anything may be kept now.
 template <class M> inline bool may_keep()
 {
     if (!g_keep) return false;
+    if (__builtin_expect(g_kept_check, 0)) check_kept_thread();
     const uint32_t visited = M::r32(kGcVisited), destroyed = M::r32(kGcDestroyed);
     KeptFunctions& t = g_kept;
     if (__builtin_expect(t.visited != visited || t.destroyed != destroyed, 0)) {
@@ -492,13 +540,14 @@ template <class M> inline uint32_t find_function(uint32_t self, uint64_t name, c
     } else {
         if (__builtin_expect(!may_keep<M>(), 0)) return find_function<M>(self, name);
         const uint32_t frame = M::r32(self + oStateFrame), state = frame ? M::r32(frame + 0x28) : 0, cls = M::r32(self + oClass);
-        Kept& k = kept_place(cls ^ state << 3 ^ (uint32_t)(name >> 32) * 0x85EBCA6Bu ^ (uint32_t)name);
-        if (__builtin_expect(k.name == name && k.cls == cls && k.state == state && k.era == g_kept.era, 1)) {
-            if (__builtin_expect(g_kept_check, 0)) check_kept<M>(k, find_function<M>(self, name), self);
-            kept = &k;
-            return k.f;
+        Kept* const set = kept_set(cls ^ state << 3 ^ (uint32_t)(name >> 32) * 0x85EBCA6Bu ^ (uint32_t)name);
+        const uint32_t era = g_kept.era;
+        if (Kept* const k = kept_find(set, [&](const Kept& e) { return e.name == name && e.cls == cls && e.state == state && e.era == era; })) {
+            if (__builtin_expect(g_kept_check, 0)) check_kept<M>(*k, find_function<M>(self, name), self);
+            kept = k;
+            return k->f;
         }
-        return find_and_keep<M>(k, self, name, state, cls, kept);
+        return find_and_keep<M>(kept_new(set), self, name, state, cls, kept);
     }
 }
 // The same for a function known already.
@@ -508,12 +557,14 @@ template <class M> inline const Kept* kept_function(uint32_t self, uint32_t f)
         return nullptr;
     } else {
         if (__builtin_expect(!may_keep<M>(), 0)) return nullptr;
-        Kept& k = kept_place(f);
+        Kept* const set = kept_set(f);
         const uint64_t name = 0xFFFFFFFF00000000ull | f;
-        if (__builtin_expect(k.name == name && k.f == f && k.era == g_kept.era, 1)) {
-            if (__builtin_expect(g_kept_check, 0)) check_kept<M>(k, f, self);
-            return &k;
+        const uint32_t era = g_kept.era;
+        if (Kept* const k = kept_find(set, [&](const Kept& e) { return e.name == name && e.f == f && e.era == era; })) {
+            if (__builtin_expect(g_kept_check, 0)) check_kept<M>(*k, f, self);
+            return k;
         }
+        Kept& k = kept_new(set);
         keep<M>(k, name, 0, 0, f, self);
         return k.era ? &k : nullptr;
     }

@@ -15,7 +15,8 @@ template <class M> void d3_FindFunctionChecked(ppu_context* ctx)
     const uint64_t name = ctx->gpr[4];
     uint32_t f = 0;
     if (!(uint32_t)ctx->gpr[5]) {
-        f = d3vm::find_function<M>(obj, name);
+        const d3vm::Kept* kept;
+        f = d3vm::find_function<M>(obj, name, kept);
     } else if (const uint32_t cls = M::r32(obj + d3vm::oClass)) {
         f = d3vm::find_in<M>(cls, name);
     }

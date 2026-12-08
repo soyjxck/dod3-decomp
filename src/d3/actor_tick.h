@@ -198,7 +198,8 @@ template <class M> inline bool timers_quiet(uint32_t a, double dt)
 template <class M> inline void process_event(ppu_context* ctx, uint64_t r1, uint32_t a, uint32_t name_at, uint32_t parms)
 {
     const uint64_t name = M::r64(name_at);
-    uint32_t f = d3vm::find_function<M>(a, name);
+    const d3vm::Kept* kept;
+    uint32_t f = d3vm::find_function<M>(a, name, kept);
     ctx->gpr[1] = r1;
     if (__builtin_expect(!f, 0)) {
         ctx->gpr[3] = a;
