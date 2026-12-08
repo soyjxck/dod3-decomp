@@ -1,6 +1,7 @@
 // D3FN 002CD564 ComponentAttachToOwner ret=none depth=2 state=wip
-// UActorComponent slot 0x12C (11 classes) (component): its top flag bit of 0x50 set; with an owner (0x4C), the component
-// added to the owner's word array (0x48, count 0x4C, max 0x50; TArray growth through 00010390 and APP_REALLOC).
+// UActorComponent slot 0x12C (11 classes) (component): its top flag bit of 0x50 set; with an owner (0x4C), the
+// component added to the owner's word array (0x48, count 0x4C, max 0x50; TArray growth through 00010390 and
+// APP_REALLOC).
 // D3ALSO 00010390 0001028C
 #include "cpu/decomp.h"
 
