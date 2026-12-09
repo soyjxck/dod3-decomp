@@ -1,4 +1,4 @@
-// D3FN 0135DF28 ForMarkedEntries92 ret=r3 depth=2 state=wip
+// D3FN 0135DF28 ForMarkedEntries92 ret=r3 depth=2
 // (list, a, set): for each index in the list (data at 0, count at 4), the entry at 0xC + index * 92: each of its
 // pairs { word index, mask } (at 0, count at 0x10) that has a bit in the set (the set's words at 0x10, or the set
 // itself when that is 0) calls 0135DC18(list, a, the entry's item (0xC) + 12 * pair, entry, &scratch). The scratch word

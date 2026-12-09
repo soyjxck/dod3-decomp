@@ -1,4 +1,4 @@
-// D3FN 00561C68 PickStageForValue ret=none depth=2 state=wip
+// D3FN 00561C68 PickStageForValue ret=none depth=2
 // (object, other, source, key) (1 caller): fills a buffer through 00607548 (buffer, other, source, key), works out a
 // value = max(other's 0x40 * c1 * 0xA0, other's 0x44 * c1 * 0xB4) * source's 0x18 / max(buffer's 0xC, c0) * c2 (c0..c2
 // at 00561C58), asks its own slot 0x38 for a level, then takes the highest stage (60-byte entries of the table 0x34 ->

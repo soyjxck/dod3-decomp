@@ -1,4 +1,4 @@
-// D3FN 00010CF8 MemCrc ret=r3 state=wip
+// D3FN 00010CF8 MemCrc ret=r3
 // appMemCrc (data, length, crc): the engine's CRC-32 of `length` bytes (the most significant bit first, its table of
 // 256 words at 019C7CE0), started from ~crc and returned inverted. A length of 0 or below gives ~~crc.
 #include "cpu/decomp.h"

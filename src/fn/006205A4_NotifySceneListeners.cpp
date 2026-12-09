@@ -1,4 +1,4 @@
-// D3FN 006205A4 NotifySceneListeners ret=none depth=2 state=wip
+// D3FN 006205A4 NotifySceneListeners ret=none depth=2
 // (context) (2 callers): the float at 0199AE1C set to -1.0 for the duration; for each allocated entry of the sparse
 // array at the context's object (0) + 0x3F38 (d3/tset.h's set-bit walk), the object its entry points at gets its slot
 // 0x8 called with the context; then the float restored.

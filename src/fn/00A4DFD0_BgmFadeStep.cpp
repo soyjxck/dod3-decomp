@@ -1,4 +1,4 @@
-// D3FN 00A4DFD0 BgmFadeStep ret=none state=wip
+// D3FN 00A4DFD0 BgmFadeStep ret=none
 // USqex03GameBGMManager slot 0x148 (manager, f1 = time): nothing while the word at 019A712C is set. By state (byte
 // 0xA5): 0 sets the level (0xBC) to 1.0; 1 and 2 advance the fade time (0xB8 += time * the constant at 009D6B0C,
 // stopping at the length 0xB4, where flag 0x04000000 of 0x70 is cleared) and set the level to time / length (1: fade

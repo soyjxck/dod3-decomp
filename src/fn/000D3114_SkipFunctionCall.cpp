@@ -1,4 +1,4 @@
-// D3FN 000D3114 SkipFunctionCall ret=none depth=2 state=wip
+// D3FN 000D3114 SkipFunctionCall ret=none depth=2
 // (-, stack, result, function): a script call that is not made (a delegate with nothing bound): its parameters are
 // still evaluated, into a zeroed frame of the function's parameter size made on the guest stack (alloca, as the
 // original), each by its opcode's native (GNatives; GPropAddr and GPropObject cleared first; an out parameter gets no

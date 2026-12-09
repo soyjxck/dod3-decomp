@@ -1,4 +1,4 @@
-// D3FN 009929DC PawnModeIsTwo ret=r3 depth=2 state=wip
+// D3FN 009929DC PawnModeIsTwo ret=r3 depth=2
 // ASqex03GamePawn slot 0xCB8 (21 classes): 1 when its slot 0xCAC answers 2, else 0.
 #include "cpu/decomp.h"
 

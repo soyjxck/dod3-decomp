@@ -1,4 +1,4 @@
-// D3FN 008BBCD4 RefForCurrentSlot ret=none state=wip
+// D3FN 008BBCD4 RefForCurrentSlot ret=none
 // (out, table) (4 callers): *out = the table's ref-counted object (words from 0x10) for the current slot (the byte
 // the global at 0199E594 points at), its count at 4 up by one when there is one.
 #include "cpu/decomp.h"

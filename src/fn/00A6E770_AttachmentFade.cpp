@@ -1,4 +1,4 @@
-// D3FN 00A6E770 AttachmentFade ret=none depth=2 state=wip
+// D3FN 00A6E770 AttachmentFade ret=none depth=2
 // ASqex03Attachment slot 0x38C (attachment, f1 = time): while fading (top bit of 0x2F4), the value at 0x2F0 moves by
 // rate (0x2FC) * time * the constant at 00A6AB90 (fused); on reaching the target (0x2F8: from below when the rate is
 // above the constant at 00A6AB94, else from above) it is set to it, the fade bit and the rate cleared. Then its

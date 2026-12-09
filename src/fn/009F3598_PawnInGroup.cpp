@@ -1,4 +1,4 @@
-// D3FN 009F3598 PawnInGroup ret=r3 depth=2 state=wip
+// D3FN 009F3598 PawnInGroup ret=r3 depth=2
 // (self, pawn): does the pawn belong with self? Not when there is no pawn or its name (0xE4) is None. Yes when it is an
 // ASqex03GamePawn whose flag word at 0x520 has bit 9 (for any other the original reads the word at guest 0x520, and so
 // does this). Otherwise yes when one of self's pawns (the array at 0xB4, count 0xB8) has the same name at 0xB8.

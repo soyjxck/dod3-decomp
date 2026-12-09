@@ -1,4 +1,4 @@
-// D3FN 01489AD0 ExecIsEnablePause ret=none depth=2 state=wip
+// D3FN 01489AD0 ExecIsEnablePause ret=none depth=2
 // ASqex03GamePawn::execIsEnablePause (pawn, stack, result): P_FINISH, then *result = its slot 0xDA0.
 #include "cpu/decomp.h"
 

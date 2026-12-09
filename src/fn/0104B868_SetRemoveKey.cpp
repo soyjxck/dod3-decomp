@@ -1,4 +1,4 @@
-// D3FN 0104B868 SetRemoveKey ret=r3 state=wip
+// D3FN 0104B868 SetRemoveKey ret=r3
 // TSet::Remove (set, key) (3 callers): every element (16 bytes { key, -, hash next, hash index } in the sparse array at
 // 0) whose key is `key` is unlinked from its hash chain (heads at 0x34, inline at 0x30, size 0x38) and freed: it
 // becomes the head of the free list (first free 0x28, count 0x2C) and its allocation bit (bits at 0x1C, inline at 0xC)

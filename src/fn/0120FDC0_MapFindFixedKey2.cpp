@@ -1,4 +1,4 @@
-// D3FN 0120FDC0 MapFindFixedKey2 ret=none state=wip
+// D3FN 0120FDC0 MapFindFixedKey2 ret=none
 // (out, map): as 0120EC38 for the key 01A22AEC.
 #include "d3/map_fixed_key.h"
 

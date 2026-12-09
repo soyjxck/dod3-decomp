@@ -1,4 +1,4 @@
-// D3FN 004B9014 ClassFlagsMatch ret=r3 state=wip
+// D3FN 004B9014 ClassFlagsMatch ret=r3
 // (object) (6 callers): 1 when the flags at 0x18 of the object's 0 (with bit 0 set) share a bit with the mask at
 // 01A1E310, else 0.
 #include "cpu/decomp.h"

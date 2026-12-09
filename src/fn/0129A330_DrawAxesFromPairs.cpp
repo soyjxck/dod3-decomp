@@ -1,4 +1,4 @@
-// D3FN 0129A330 DrawAxesFromPairs ret=none depth=2 state=wip
+// D3FN 0129A330 DrawAxesFromPairs ret=none depth=2
 // (object, src) (1 caller): a 3x4 matrix in the frame at 0x70 (rows { 0, 0, 0, 1 }) filled from src's floats: row 0 x,
 // y, w, z from src 0..0xC, row 1 from src 0x10..0x1C, row 2 x, y from src 0x20/0x24 (through the FPU: a signalling NaN
 // comes out quiet); then, with up to 48 of the object's 0x66 (none: nothing), 008B4D64 (object's 0x2C, 0, its 0x64,

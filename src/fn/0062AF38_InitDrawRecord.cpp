@@ -1,4 +1,4 @@
-// D3FN 0062AF38 InitDrawRecord ret=none state=wip
+// D3FN 0062AF38 InitDrawRecord ret=none
 // (record, a, b, c, d, f1..f4, then six stack arguments) (11 callers): a and b to 0xC and 0x10, c's two words to 0x18
 // and 0x1C, d (64 bits) to 0x20, f1..f3 to 0x28..0x30 and f4 to 0x4C, the low words of the caller's argument slots
 // at 0x74, 0x7C, 0x84, 0x8C, 0x94 and 0xA4 to 0x34..0x48, and the first three words zero.

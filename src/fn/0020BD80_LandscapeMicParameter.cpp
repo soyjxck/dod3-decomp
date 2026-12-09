@@ -1,4 +1,4 @@
-// D3FN 0020BD80 LandscapeMicParameter ret=r3 depth=2 state=wip
+// D3FN 0020BD80 LandscapeMicParameter ret=r3 depth=2
 // ULandscapeMaterialInstanceConstant slot 0x144 (instance, name, &out): 0 while the recursion flag 0x20000000 of 0x1E4
 // is set; the value (8) of the 28-byte entry (0x238, count 0x23C) with the name (0, 64 bits), when set: *out = it, 1;
 // else the parent's (0x1D0) answer through its slot 0x144, the flag set around the call; 0 without a parent.

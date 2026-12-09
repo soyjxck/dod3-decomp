@@ -1,4 +1,4 @@
-// D3FN 00BF2580 SetVectorDirty ret=none state=wip
+// D3FN 00BF2580 SetVectorDirty ret=none
 // (object, vector): the vector to 0x68 and 1 to the word at 0x74.
 #include "cpu/decomp.h"
 

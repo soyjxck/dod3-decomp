@@ -1,4 +1,4 @@
-// D3FN 009362E8 PawnSpeedScale ret=f1 state=wip
+// D3FN 009362E8 PawnSpeedScale ret=f1
 // ASqex03GamePawn slot 0x57C: the current state's (index 0x60C into the words at 0x604) float at 0xC4 times the
 // constant at 009362E4; the constant at 009362E0 when there is no state.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 006059A8 ElementResources ret=r3 state=wip
+// D3FN 006059A8 ElementResources ret=r3
 // (mesh, out, fill) (14 callers): out[i] = each element's word at 0x18 (12-byte elements, count 0xD4 read each time);
 // with fill, the rest of out's 16 words zero. Returns how many words were written.
 #include "cpu/decomp.h"

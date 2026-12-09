@@ -1,4 +1,4 @@
-// D3FN 00E671B8 HandleLookup ret=r3 depth=2 state=wip
+// D3FN 00E671B8 HandleLookup ret=r3 depth=2
 // (handle) (36 callers): for a non-negative handle, the slot (handle & 0x1FF) of the table at 01AD2740 (stride
 // 01AD2744) when it belongs to the pool at 01AD2770 (00E93B6C, inlined: the slot's word at the pool's 0xC + 8 is the
 // pool) and the slot's virtual 0x144 (slot, handle) says so, else 0.

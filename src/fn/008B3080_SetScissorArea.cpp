@@ -1,4 +1,4 @@
-// D3FN 008B3080 SetScissorArea ret=none depth=2 state=wip
+// D3FN 008B3080 SetScissorArea ret=none depth=2
 // (on, left, top, right, bottom) (17 callers): the area given, or the full one (01A2A5B4..) when off or while
 // 01A1C7C0 is set, kept at 01A2A5C8.. and sent through 00E1D4D0 (cellGcmSetScissor) on the context at 01AC3E38.
 // D3ALSO 00E1D4D0

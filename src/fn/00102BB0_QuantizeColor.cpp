@@ -1,4 +1,4 @@
-// D3FN 00102BB0 QuantizeColor ret=none state=wip
+// D3FN 00102BB0 QuantizeColor ret=none
 // FLinearColor to FColor without gamma (out, &linear) (2 callers): each channel times the constant at 00102BAC,
 // truncated (fctiwz) and held to [0, 255], packed as a << 24 | r << 16 | g << 8 | b. Steps as the lifted code.
 #include "cpu/decomp.h"

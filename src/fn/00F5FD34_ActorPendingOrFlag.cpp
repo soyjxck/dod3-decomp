@@ -1,4 +1,4 @@
-// D3FN 00F5FD34 ActorPendingOrFlag ret=r3 state=wip
+// D3FN 00F5FD34 ActorPendingOrFlag ret=r3
 // AActor slot 0x30 (225 classes): 1 when the actor's flags at 0xAC have bit 27, or its object flags (64-bit at 8)
 // have bit 61; else 0.
 #include "cpu/decomp.h"

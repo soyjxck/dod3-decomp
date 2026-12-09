@@ -1,4 +1,4 @@
-// D3FN 001872D4 OwnerFlag17NotFlag20 ret=r3 state=wip
+// D3FN 001872D4 OwnerFlag17NotFlag20 ret=r3
 // (slot 0x48 of vtable 0163A2A8): 1 when its owner (0xA8) has bit 17 of 0x628 and not bit 20 of 0x624; else 0.
 #include "cpu/decomp.h"
 

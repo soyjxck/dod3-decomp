@@ -1,4 +1,4 @@
-// D3FN 00090038 ParseLine ret=r3 state=wip
+// D3FN 00090038 ParseLine ret=r3
 // UE3's ParseLine (stream cursor, result, max length, exact) (4 callers) for 16-bit characters: copies the line up to
 // CR, LF or the end (and, outside quotes and unless exact, up to '|'), at most max - 1 characters; from a // outside
 // quotes on (unless exact) the characters are skipped, not copied. Then exactly one CR and one LF are eaten when exact,

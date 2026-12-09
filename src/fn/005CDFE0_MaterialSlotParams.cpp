@@ -1,4 +1,4 @@
-// D3FN 005CDFE0 MaterialSlotParams ret=r3 state=wip
+// D3FN 005CDFE0 MaterialSlotParams ret=r3
 // (proxy, element): the parameters an element (24 bytes each at 4) draws with: its material's (0x34 -> 0xF8, one word
 // per element) at +12, unless the element is set (0x14), of kind 1 (0xC) and names a valid entry (0x10) of the
 // material's 156-byte table (0xD4, count 0xD8) whose count at 0x78 is above 0: then that entry's at +116.

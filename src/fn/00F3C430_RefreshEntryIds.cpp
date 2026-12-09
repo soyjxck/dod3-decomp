@@ -1,4 +1,4 @@
-// D3FN 00F3C430 RefreshEntryIds ret=r3 depth=2 state=wip
+// D3FN 00F3C430 RefreshEntryIds ret=r3 depth=2
 // (list, owner) (2 callers): for each 32-byte entry with a GUID (0x10..0x1C), the first of the owner's objects (0x654,
 // count 0x658, each through 00F1E380) whose GUID (0xDC..0xE8) is set and equal; when its 64-bit id (0xD4) differs
 // from the entry's (0), the entry takes it. 1 when any entry changed, else 0.

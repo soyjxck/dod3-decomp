@@ -1,4 +1,4 @@
-// D3FN 00561EF0 InitFlagsFromSource ret=none state=wip
+// D3FN 00561EF0 InitFlagsFromSource ret=none
 // (object, source) (4 callers): the object's vtable set to 0164D818, and in its flags at 4: the top three bits from the
 // source's byte at 0x60, 0x10000000 cleared, and 0x08000000 from bit 28 of the source's 0x3C (stored twice, as in the
 // original).

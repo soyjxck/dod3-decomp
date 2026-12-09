@@ -1,4 +1,4 @@
-// D3FN 009370CC PawnMoveEntry ret=r3 state=wip
+// D3FN 009370CC PawnMoveEntry ret=r3
 // ASqex03GamePawn (pawn, move): the address of a move's 172-byte entry. Moves 0..99 are in the pawn's class data
 // (0x460 -> 0x39C -> 0x1F4); from 100 on, in the current slot's table (0x730, slot byte 0x102F; its object's 0x200),
 // or the override's (0x73C) when the override byte (0x102D) is set and its object (0x6F4) exists.

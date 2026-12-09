@@ -1,4 +1,4 @@
-// D3FN 00A690B0 CurrentMissionFlag ret=r3 state=wip
+// D3FN 00A690B0 CurrentMissionFlag ret=r3
 // USqex03MissionManager slot 0x158: 1 when the current mission's (index 0x40; 256-byte entries at the table 0x148's
 // 0x218) byte at 2 is set, else 0.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 013B4B60 MeshElementSlot18 ret=none depth=2 state=wip
+// D3FN 013B4B60 MeshElementSlot18 ret=none depth=2
 // vt_016E8EA8 slot 0x14 (self, a, mesh, index, x) (render thread): the mesh's 176-byte element `index` (0xB0, or
 // inline at the mesh when 0) handed to slot 0x18 (self, a, element, x, its 0x98, mesh's 0xF0 -> 0x240 -> 0x40).
 #include "cpu/decomp.h"

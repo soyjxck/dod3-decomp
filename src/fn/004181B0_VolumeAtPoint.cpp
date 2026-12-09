@@ -1,4 +1,4 @@
-// D3FN 004181B0 VolumeAtPoint ret=r3 depth=2 state=wip
+// D3FN 004181B0 VolumeAtPoint ret=r3 depth=2
 // (world, point) (1 caller): the first volume of the world's list (0x394, count 0x398) that holds the point, asked
 // through 004E1F54 (volume, point, extent 0) with point and extent packed in r4..r7 as the original packs them (the
 // fourth words being whatever its frame holds there); 0 when none does. The sibling of 00418390.

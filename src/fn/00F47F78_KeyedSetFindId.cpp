@@ -1,4 +1,4 @@
-// D3FN 00F47F78 KeyedSetFindId ret=none state=wip
+// D3FN 00F47F78 KeyedSetFindId ret=none
 // TSet::FindId (out id, set, key) (4 callers) for 100-byte elements keyed by a structure: the hash is UE3's pointer
 // hash of the key's words at 8 then 4 (d3/pointer_hash.h); a candidate (heads 0x34 or inline 0x30, size 0x38, next at
 // 0x5C) matches on its 0x1C, 0x20, 0x38, 0x3C and 0x30 against the key's 4, 8, 0x20, 0x24 and 0x18, and on flag bits

@@ -1,4 +1,4 @@
-// D3FN 00A54B98 RenderStepAttached ret=none depth=2 state=wip
+// D3FN 00A54B98 RenderStepAttached ret=none depth=2
 // ASqex03GameRender slot 0x3CC: for each 32-byte entry (0x1D4, count 0x1D8) with a pawn (4): unless bit 0x40000000
 // of 0x1C8 -> 0x47C is set, a moving entry (flag 0x80000000 of 0x18) steps the pawn's 0x160 and 0x14C towards its
 // targets (0x14, 0x10) by 1/0x1C of the gap, sets flag 0x40000 of 0x10C and stops once the 0x160 gap is under the

@@ -1,4 +1,4 @@
-// D3FN 00EA47C0 DoubleUnpack ret=r3 state=wip
+// D3FN 00EA47C0 DoubleUnpack ret=r3
 // (out, f1) (6 callers): a double unpacked into { exponent + 15360 (rebiased; 0 at 0), 64-bit mantissa with its
 // leading one at the top (8) }: a denormal or zero is normalised by shifting its highest set bit up, the shift taken
 // off the exponent (52 for zero, whose mantissa is the top bit alone). The sign is not kept. Returns out. (The

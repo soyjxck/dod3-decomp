@@ -1,4 +1,4 @@
-// D3FN 009E1FFC OwnerFlags20or10M ret=r3 state=wip
+// D3FN 009E1FFC OwnerFlags20or10M ret=r3
 // (slot 0x170 of vtable 0173C518): 1 when its 0x4C -> 0x47C has bit 0x20 or 0x10000000, else 0.
 #include "cpu/decomp.h"
 

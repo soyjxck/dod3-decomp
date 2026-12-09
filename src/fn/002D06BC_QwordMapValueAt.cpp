@@ -1,4 +1,4 @@
-// D3FN 002D06BC QwordMapValueAt ret=r3 state=wip
+// D3FN 002D06BC QwordMapValueAt ret=r3
 // (object, 64-bit key) (6 callers): the address of the value (8) of the pair whose key (0) is `key` in the object's map
 // (48-byte pairs at 0x170, next at 0x28; hash heads at 0x1A4 or inline at 0x1A0, size 0x1A8; the hash is the key's
 // high word); 0 when it is missing.

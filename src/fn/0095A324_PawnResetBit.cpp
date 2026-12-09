@@ -1,4 +1,4 @@
-// D3FN 0095A324 PawnResetBit ret=none state=wip
+// D3FN 0095A324 PawnResetBit ret=none
 // ASqex03GamePawn (pawn): the float at 0x13B4 set to 1, and bit 0x00800000 of the flags at 0x12B0 cleared.
 #include "cpu/decomp.h"
 

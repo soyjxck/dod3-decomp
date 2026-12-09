@@ -1,4 +1,4 @@
-// D3FN 006C0D28 InputAccumulateTime ret=none depth=2 state=wip
+// D3FN 006C0D28 InputAccumulateTime ret=none depth=2
 // UPlayerInput slot 0x150 (input, &time, f1 = step): unless the step equals the constant at 006C0D18: its slot 0x15C
 // asked about the name at 0x11C (one 64-bit register, its second word in r5 too); yes sets the top bit of 0x118, no
 // clears it unless the name is the one at 006C0D20. Always: the time gains the step (fadds), 0x11C = 84, 0x120 = 0.

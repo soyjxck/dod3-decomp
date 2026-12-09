@@ -1,4 +1,4 @@
-// D3FN 0016D828 PrimitiveViewAllowed ret=r3 state=wip
+// D3FN 0016D828 PrimitiveViewAllowed ret=r3
 // (primitive's scene info, view): may the primitive be drawn in this view? Not when its flags at 0x74 have the top bit;
 // not when limited to (bit 28) the views listed at 0x78 (count 0x7C) and this view (its key at 0x14) is not one of them,
 // nor when hidden from (bit 27) the listed ones and it is. Otherwise 1. (0016D6E4 without the distance test.)

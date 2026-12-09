@@ -1,4 +1,4 @@
-// D3FN 01128C00 InitTrackState ret=none state=wip
+// D3FN 01128C00 InitTrackState ret=none
 // (state, f1, owner) (5 callers): owner to 0, f1 to 0x20, -1 to 0x24 and 0x44, every other word up to 0x48 zero.
 #include "cpu/decomp.h"
 

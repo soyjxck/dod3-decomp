@@ -1,4 +1,4 @@
-// D3FN 00F4D9A8 DispatchMaskedEntries36 ret=r3 depth=2 state=wip
+// D3FN 00F4D9A8 DispatchMaskedEntries36 ret=r3 depth=2
 // (list, arg, mask bits) (1 caller): d3/masked_dispatch.h with 100-byte records and 36-byte items, calling 00F4C5FC.
 // D3ALSO 00F4C5FC
 #include "d3/masked_dispatch.h"

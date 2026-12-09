@@ -1,4 +1,4 @@
-// D3FN 003498C4 AnimNodeSyncMesh ret=none depth=2 state=wip
+// D3FN 003498C4 AnimNodeSyncMesh ret=none depth=2
 // UAnimNode slot 0x14C (3 classes): when the node's cached value (0x48) differs from its owner's (0x3C -> 0x390), it
 // takes it and the node's virtual 0x148 is called; then the node's tick tag (0xB0) set to the global at 01A185AC.
 #include "cpu/decomp.h"

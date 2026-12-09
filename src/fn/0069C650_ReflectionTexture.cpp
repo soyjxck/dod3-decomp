@@ -1,4 +1,4 @@
-// D3FN 0069C650 ReflectionTexture ret=r3 state=wip
+// D3FN 0069C650 ReflectionTexture ret=r3
 // UImageBasedReflectionComponent slot 0x2B4 (component, index, set): its own texture `index` (0x1D8, count 0x1DC)
 // when set; else from the shared sets (0x1EC: list 0x3C, count 0x40) set `set`'s 64-byte entries (0xE4, count 0xE8)
 // the first whose index (0x2C) is `index`, its word at 0; else 0.

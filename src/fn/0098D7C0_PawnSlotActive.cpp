@@ -1,4 +1,4 @@
-// D3FN 0098D7C0 PawnSlotActive ret=r3 state=wip
+// D3FN 0098D7C0 PawnSlotActive ret=r3
 // ASqex03GamePawn slot 0xC44 (pawn, index): 1 when the 20-byte slot `index` at 0x2288 has the top bit of its first word
 // set; 0 otherwise (and, as the original tests it, when the slot's address is 0).
 #include "cpu/decomp.h"

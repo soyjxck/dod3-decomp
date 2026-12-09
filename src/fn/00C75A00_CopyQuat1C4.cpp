@@ -1,4 +1,4 @@
-// D3FN 00C75A00 CopyQuat1C4 ret=r3 state=wip
+// D3FN 00C75A00 CopyQuat1C4 ret=r3
 // (out, object): the four words at 0x1C4 of the object into out; returns out.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 0023EEC8 PairNotLinked ret=r3 depth=2 state=wip
+// D3FN 0023EEC8 PairNotLinked ret=r3 depth=2
 // (slot 0xC of vtable 01655C90): 1 when both 0x58 and 0xC4 are set and the word at 0199E7C8 is 0 (008BC190 reads only
 // that), else 0.
 #include "cpu/decomp.h"

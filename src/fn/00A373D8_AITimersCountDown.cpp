@@ -1,4 +1,4 @@
-// D3FN 00A373D8 AITimersCountDown ret=none state=wip
+// D3FN 00A373D8 AITimersCountDown ret=none
 // ASqex03AIManager slot 0x3AC (manager, f1 = time step): each 8-byte entry (0x1F4, count 0x1F8, both read each time)
 // without its top bit and with a timer (4) above the constant at 0008B6F0 (0) counts down by the step; reaching 0
 // or below, it is set to 0. PPC NaN steps.

@@ -1,4 +1,4 @@
-// D3FN 002020E8 DecalMaterialWord ret=r3 state=wip
+// D3FN 002020E8 DecalMaterialWord ret=r3
 // UDecalMaterial slot 0x178: the word at 0x1CC.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 00545CEC SkelSetComponentMatrix ret=none depth=2 state=wip
+// D3FN 00545CEC SkelSetComponentMatrix ret=none depth=2
 // USkeletalMeshComponent slot 0x128 (component, matrix): the base class's (001924D4) unless both 0x388 and 0x29C are set.
 // D3ALSO 001924D4
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 0091D4EC InputPressedNow ret=r3 state=wip
+// D3FN 0091D4EC InputPressedNow ret=r3
 // (input, button): 1 when the button (its low byte, 0..23) is down now (byte 0x260 + button is 1) and was not before
 // (byte 0x278 + button is 0); 0 otherwise, and for any other button number. (USqex03GameInput::execIsToggle and six
 // more callers.)

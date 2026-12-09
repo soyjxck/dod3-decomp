@@ -1,4 +1,4 @@
-// D3FN 009E6ACC ClearEntryFlag ret=none state=wip
+// D3FN 009E6ACC ClearEntryFlag ret=none
 // (slot 0x158 of vtable 0173DE30) (object, key): in its 24-byte entries (0xC8, count 0xCC) the first whose key (0) is
 // `key` has the top bit of its word at 0x14 cleared. r3 left as the original leaves it (the entry reached).
 #include "cpu/decomp.h"

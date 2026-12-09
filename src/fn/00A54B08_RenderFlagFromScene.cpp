@@ -1,4 +1,4 @@
-// D3FN 00A54B08 RenderFlagFromScene ret=r3 state=wip
+// D3FN 00A54B08 RenderFlagFromScene ret=r3
 // ASqex03GameRender slot 0x3C4: the global at 01A12DC0 becomes 1 when the word at 0x1EC is set or the top bit of
 // 0x1F0 is, else 0. r3 is left as the original leaves it (that value).
 #include "cpu/decomp.h"

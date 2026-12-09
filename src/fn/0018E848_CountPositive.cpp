@@ -1,4 +1,4 @@
-// D3FN 0018E848 CountPositive ret=r3 state=wip
+// D3FN 0018E848 CountPositive ret=r3
 // (object, other): 1 when the object's count at 0x58 is above 0, else 0. (The original also tests bit 0 of
 // other->0x18 after setting it, a test that always passes; the load has no other effect.)
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 003A6D20 GatherAttachedByKind ret=none depth=2 state=wip
+// D3FN 003A6D20 GatherAttachedByKind ret=none depth=2
 // (owner, lists) (5 callers): each entry of the owner's list (0x13C, count 0x140) that passes 003A6FF4's filter (set;
 // bit 0x4000000 of 0xAC different from the owner's 0x14C; no 0x8000000 of 0xAC; no 0x20000000 of 8) is added to the
 // lists' word array at 0x18, and by its kind byte (0x95): 2 once more there, 3 to the array at 0x30, 4 to the one at

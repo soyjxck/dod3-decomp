@@ -1,4 +1,4 @@
-// D3FN 006A71FC SetLodElementSource ret=none state=wip
+// D3FN 006A71FC SetLodElementSource ret=none
 // (component, lod index, section, -, element, alternate): the LOD (0xA4 -> 0x3C [index]) chosen; the target (the
 // element's 0xB0, or the element itself) gets the source 0x80..0x88 and the element's 0xD8 a 3-bit mode (0x07000000):
 // without the alternate, the section's (64 bytes from the LOD's 0xE4) words 0x1C / 0x20 with the LOD + 136, mode 0;

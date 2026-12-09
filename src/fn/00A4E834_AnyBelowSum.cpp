@@ -1,4 +1,4 @@
-// D3FN 00A4E834 AnyBelowSum ret=r3 state=wip
+// D3FN 00A4E834 AnyBelowSum ret=r3
 // USqex03GameCalcMaterialValue slot 0x124: 1 when any of its 68-byte entries (0x48, count 0x4C) has its value at 0x18
 // below the sum of its values at 0x14 and 0x20 (a NaN counts as below); else 0.
 #include "cpu/decomp.h"

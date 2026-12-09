@@ -1,4 +1,4 @@
-// D3FN 0093A47C PawnCopyMoveTable ret=none state=wip
+// D3FN 0093A47C PawnCopyMoveTable ret=none
 // ASqex03GamePawn slot 0x65C (out, pawn): the 264 bytes (33 word pairs) of the class data's (0x460) 0x3DC -> 0x170
 // copied to out (a raw copy: the words keep their byte order).
 #include "cpu/decomp.h"

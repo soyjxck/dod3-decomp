@@ -1,4 +1,4 @@
-// D3FN 00F3E200 InterpCurveFloatEval ret=f1 state=wip
+// D3FN 00F3E200 InterpCurveFloatEval ret=f1
 // FInterpCurveFloat::Eval (curve, -, &default, &point index or 0, f1 = in) (29 callers): curve { points 0 (20 bytes:
 // in 0, out 4, arrive tangent 8, leave tangent 0xC, mode byte 0x10), count 4, method byte 0xC }. No points: *default
 // (index -1). Before the first point or after the last: that point's out. Otherwise the segment whose end is the first

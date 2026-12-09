@@ -1,4 +1,4 @@
-// D3FN 00195358 SetHiddenFlag ret=none depth=2 state=wip
+// D3FN 00195358 SetHiddenFlag ret=none depth=2
 // UArrowComponent slot 0x254 (60 classes) (component, on): when on differs from bit 0x20000000 of 0x128, the bit is
 // set to it and 0026D238 (component, on, flags, component) is called.
 // D3ALSO 0026D238

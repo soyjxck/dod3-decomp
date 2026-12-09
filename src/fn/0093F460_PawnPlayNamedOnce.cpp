@@ -1,4 +1,4 @@
-// D3FN 0093F460 PawnPlayNamedOnce ret=none depth=2 state=wip
+// D3FN 0093F460 PawnPlayNamedOnce ret=none depth=2
 // ASqex03GamePawn slot 0x6A4: in state 1 (0x4C4), 000C8ED4 (pawn, the name at 01A82A90 as one 64-bit register, 0),
 // then its slot 0x100 (pawn, that result, 0, 0).
 // D3ALSO 000C8ED4

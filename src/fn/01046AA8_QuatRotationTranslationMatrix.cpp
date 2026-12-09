@@ -1,4 +1,4 @@
-// D3FN 01046AA8 QuatRotationTranslationMatrix ret=none state=wip
+// D3FN 01046AA8 QuatRotationTranslationMatrix ret=none
 // FQuatRotationTranslationMatrix (out, &quat, &origin) (3 callers): the rotation of the quaternion (x 0, y 4, z 8,
 // w 0xC) with the origin as the last row, every product, fused step and difference from 1 (the constant at 0008C3F0)
 // as the lifted code computes it.

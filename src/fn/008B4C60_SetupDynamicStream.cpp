@@ -1,4 +1,4 @@
-// D3FN 008B4C60 SetupDynamicStream ret=none depth=2 state=wip
+// D3FN 008B4C60 SetupDynamicStream ret=none depth=2
 // (draw) (9 callers, render thread): vertices = the buffer's (0xE4) 0x88, at most its 0xEC when that is not negative;
 // space for vertices * 4 * the stride (0xE8) taken through 008B0F60 (the device's 0x24C) and kept with the counts at
 // 0199E794..A8 (3 at 0199E7A4); the buffer's slot 0x44 (that space, 0, the 0x9C of the draw's 0xB0 or the draw);

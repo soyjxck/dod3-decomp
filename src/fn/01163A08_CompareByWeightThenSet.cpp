@@ -1,4 +1,4 @@
-// D3FN 01163A08 CompareByWeightThenSet ret=r3 state=wip
+// D3FN 01163A08 CompareByWeightThenSet ret=r3
 // (a, b): a sort's comparison: -1 when a's float at 0x20 is below b's, 1 when above; when neither (equal or NaN), by
 // the words at 0x48: set before unset, -1 / 1, else 0.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 01106468 ExecGetCurrentLODMethod ret=none depth=2 state=wip
+// D3FN 01106468 ExecGetCurrentLODMethod ret=none depth=2
 // UParticleSystem::execGetCurrentLODMethod (system, stack, result): P_FINISH, then the byte *result = its slot 0x124.
 #include "cpu/decomp.h"
 

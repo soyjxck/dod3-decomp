@@ -1,4 +1,4 @@
-// D3FN 0093A18C PawnCanAct2 ret=r3 state=wip
+// D3FN 0093A18C PawnCanAct2 ret=r3
 // ASqex03GamePawn slot 0x63C: 1 when its action's (0x5EC) flags at 0x144 have bit 28 and bit 16 of 0x2ADC is clear;
 // else 0.
 #include "cpu/decomp.h"

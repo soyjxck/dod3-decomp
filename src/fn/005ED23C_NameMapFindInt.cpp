@@ -1,4 +1,4 @@
-// D3FN 005ED23C NameMapFindInt ret=r3 state=wip
+// D3FN 005ED23C NameMapFindInt ret=r3
 // TMap<FName, int>::Find's value (map, name as one 64-bit register) (14 callers): the hash is the name's index (the
 // high word); 20-byte elements at 0x48 (key 0, value 8, next 0xC), heads 0x7C or inline 0x78, size 0x80. The value
 // sign-extended, or -1.

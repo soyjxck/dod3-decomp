@@ -1,4 +1,4 @@
-// D3FN 00606528 ElementResourcesAndRef ret=none depth=2 state=wip
+// D3FN 00606528 ElementResourcesAndRef ret=none depth=2
 // (proxy, ref, out) (6 callers): out[i] = each element's word at 0x18 (the mesh at 4: 12-byte entries, count 0xD4),
 // the rest of out's 16 words zero; then *ref = the mesh's ref-counted object at 0x19C (AddRef: its count at 4 up by
 // one), and the object it held released: count down by one, and at 0 its virtual 4 (the destructor) called.

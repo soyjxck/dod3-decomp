@@ -1,4 +1,4 @@
-// D3FN 00936DC0 PawnTargetInReach ret=r3 depth=2 state=wip
+// D3FN 00936DC0 PawnTargetInReach ret=r3 depth=2
 // ASqex03GamePawn slot 0x5A8 (pawn) (21 classes): 0 without a form (0x5EC), a target (0x460 -> 0x414) or a positive
 // slot 0x5A4; else a factor (the 1 at 00089B94, or for form kinds (0x114) 207 and 213 the form entry's 0x2C (0x460 ->
 // 0x398 -> 0xC8, 196 bytes by byte 0x455) when the target's slot 0xB50 answers for 1 or 2); then 1 when (that + 0xFE8 +

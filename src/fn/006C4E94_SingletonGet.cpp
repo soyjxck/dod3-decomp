@@ -1,4 +1,4 @@
-// D3FN 006C4E94 SingletonGet ret=r3 depth=2 state=wip
+// D3FN 006C4E94 SingletonGet ret=r3 depth=2
 // (4 callers): the object at 0199BE84, made on first use: 64 bytes from 000107DC (64, 8) with ten words cleared,
 // stored there, and its 0x3C cleared (at 0x3C itself when the allocation failed, as the original does).
 // D3ALSO 000107DC

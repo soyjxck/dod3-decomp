@@ -1,4 +1,4 @@
-// D3FN 00A8BCCC SoundTan ret=f1 depth=2 state=wip
+// D3FN 00A8BCCC SoundTan ret=f1 depth=2
 // The sound library's tangent (f1) (21 callers): outside the range the TOC's doubles at -0x7F08 / -0x7F00 give, the
 // argument is first reduced by 00A8BE24 (f1, f2 = the TOC's float at -0x7EF8). Then n = x * (2/pi) rounded half away
 // from zero (+-0.5 and fctiwz), r = x + n * c1 + n * c2 (fused), and: r itself (or -1/r for odd n) when |r| is below

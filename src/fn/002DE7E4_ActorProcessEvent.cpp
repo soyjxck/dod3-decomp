@@ -1,4 +1,4 @@
-// D3FN 002DE7E4 ActorProcessEvent ret=none depth=2 state=wip
+// D3FN 002DE7E4 ActorProcessEvent ret=none depth=2
 // AActor::ProcessEvent (slot 0x100 of AActor and 224 more classes) (actor, function, parms, result): passed on to
 // UObject's (000D0160) when the world (0199B880) has begun play (00645288, done in place) or the actor is a class
 // default object (0x200 of its flags at 8), and not while garbage is collected (019AD638).

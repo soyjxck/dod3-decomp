@@ -1,4 +1,4 @@
-// D3FN 002D05DC QwordMapFind ret=r3 state=wip
+// D3FN 002D05DC QwordMapFind ret=r3
 // (object, 64-bit key) (2 callers): the value (8) of the pair whose key (0) is `key` in the object's map (20-byte pairs
 // at 0xF8, next at 0xC; hash heads at 0x12C or inline at 0x128, size 0x130; the hash is the key's high word); 0 when
 // it is missing.

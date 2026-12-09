@@ -1,4 +1,4 @@
-// D3FN 00953DE8 PawnMoveRate ret=none depth=2 state=wip
+// D3FN 00953DE8 PawnMoveRate ret=none depth=2
 // ASqex03GamePawn slot 0x7B4 (pawn): with a form (0x5EC) whose kind byte (0x12B) is below 18: 0x1228 = slot 0x834; a
 // pending speed (0x1268) above 0 is taken into 0x5A4 (and cleared) unless the form entry (009370CC (pawn, form's
 // 0x11C)) 0x14 is above slot 0x5BC; the kind's handler from the table at 01611F94 ({ function, this adjust }, an odd

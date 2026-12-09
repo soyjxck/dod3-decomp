@@ -1,4 +1,4 @@
-// D3FN 001873A0 OwnerFlag20000 ret=r3 state=wip
+// D3FN 001873A0 OwnerFlag20000 ret=r3
 // (slot 0xE4 of vtable 0163A2A8): 0 when its owner's (0xA8) mode byte (0x3CC) is 0, 1, 6 or 8; else bit 0x20000 of the
 // owner's 0x624.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 00E244D8 NormalizeSafe ret=none state=wip
+// D3FN 00E244D8 NormalizeSafe ret=none
 // (-, vector) (2 callers): the vector divided by its length (fsqrts of y*y, then x*x, then z*z added), or set to the
 // constant at 0197F11C (0) when the length equals it; y and z read again after each store. Steps as the lifted code.
 #include "cpu/decomp.h"

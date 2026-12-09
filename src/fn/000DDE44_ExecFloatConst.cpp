@@ -1,4 +1,4 @@
-// D3FN 000DDE44 ExecFloatConst ret=none state=wip
+// D3FN 000DDE44 ExecFloatConst ret=none
 // UObject::execFloatConst (opcode 0x1E) (object, stack, result): the four bytes after the opcode (unaligned) are the
 // float, written to the result; the stack's code (0x18) moves past them.
 #include "cpu/decomp.h"

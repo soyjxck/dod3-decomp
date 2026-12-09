@@ -1,4 +1,4 @@
-// D3FN 00E99C54 ShuffledRand ret=r3 state=wip
+// D3FN 00E99C54 ShuffledRand ret=r3
 // (76 callers) A random number from the thread's own generator (thread-local, r13): a linear congruential step
 // (x * 1664525 + 1013904223) through a 32-entry shuffle table (Bays-Durham). The first call warms the seed up by 8
 // steps and fills the table. Returns the low 30 bits of the drawn entry.

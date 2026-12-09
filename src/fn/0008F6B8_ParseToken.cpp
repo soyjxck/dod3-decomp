@@ -1,4 +1,4 @@
-// D3FN 0008F6B8 ParseToken ret=r3 state=wip
+// D3FN 0008F6B8 ParseToken ret=r3
 // ParseToken (&text, result, max length, use escapes) (9 callers): spaces and tabs skipped; a quoted token is copied
 // up to the closing quote (a backslash with escapes on takes the next character, even past a NUL, as the original
 // does), its closing quote skipped; else characters up to a space or tab outside quotes, quotes toggling, a backslash

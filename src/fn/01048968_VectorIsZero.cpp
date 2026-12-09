@@ -1,4 +1,4 @@
-// D3FN 01048968 VectorIsZero ret=r3 state=wip
+// D3FN 01048968 VectorIsZero ret=r3
 // (vector): 1 when all three floats equal the constant at 0008B6F0 (0), else 0 (a NaN is not equal).
 #include "cpu/decomp.h"
 

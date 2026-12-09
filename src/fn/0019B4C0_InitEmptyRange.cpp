@@ -1,4 +1,4 @@
-// D3FN 0019B4C0 InitEmptyRange ret=none state=wip
+// D3FN 0019B4C0 InitEmptyRange ret=none
 // (record) (16 callers): six words zero, the seventh (0x18) 0x80000000.
 #include "cpu/decomp.h"
 

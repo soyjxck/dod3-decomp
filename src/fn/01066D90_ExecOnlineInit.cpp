@@ -1,4 +1,4 @@
-// D3FN 01066D90 ExecOnlineInit ret=none depth=2 state=wip
+// D3FN 01066D90 ExecOnlineInit ret=none depth=2
 // UOnlineSubsystem::execInit (subsystem, stack, result): P_FINISH, then *result = its slot 0x124.
 #include "cpu/decomp.h"
 

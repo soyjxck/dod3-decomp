@@ -1,4 +1,4 @@
-// D3FN 003FDCC8 ControllerTick ret=r3 depth=2 state=wip
+// D3FN 003FDCC8 ControllerTick ret=r3 depth=2
 // AController::Tick (slot 0x194) (controller, f1 = time, tick type): flag 0x04000000 of 0xAC = bit 0 of the world's
 // (0199B880) 0x14C; type 1 ends there. With a role (byte 0x92) slot 0x1D4 (time); for role 3 and type 2 the timer 0x30C
 // below the constant c0 at 003FDCBC is renewed (0031D3F4 when 0x14 is 0 or has 0x80000 at 0x2C; then 0x30C += 0x310

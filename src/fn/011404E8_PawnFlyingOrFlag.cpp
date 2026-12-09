@@ -1,4 +1,4 @@
-// D3FN 011404E8 PawnFlyingOrFlag ret=r3 state=wip
+// D3FN 011404E8 PawnFlyingOrFlag ret=r3
 // (actor) (2 callers): 0 unless bit 3 of 0xB0 is set; then 1 when its physics byte (0x90) is 7 or 10, or bit 26 of
 // 0xB4 is set; else 0.
 #include "cpu/decomp.h"

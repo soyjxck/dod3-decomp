@@ -1,4 +1,4 @@
-// D3FN 00F5E33C CopyLocalToWorld ret=none state=wip
+// D3FN 00F5E33C CopyLocalToWorld ret=none
 // UArrowComponent slot 0x204 (59 classes) (out, component): the component's matrix at 0x90 to out, as four aligned
 // quadwords, all read before any is written.
 #include "cpu/decomp.h"

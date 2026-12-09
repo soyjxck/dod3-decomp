@@ -1,4 +1,4 @@
-// D3FN 0031E1A0 ControllerViewTarget ret=none state=wip
+// D3FN 0031E1A0 ControllerViewTarget ret=none
 // AController slot 0x410 (out, controller): out = the three floats at the controller's 0x1CC -> 0x134.
 #include "cpu/decomp.h"
 

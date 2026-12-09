@@ -1,4 +1,4 @@
-// D3FN 0042E110 FirstElementOrNull ret=r3 state=wip
+// D3FN 0042E110 FirstElementOrNull ret=r3
 // (array holder) (4 callers): the first word of the array at 0xA0 when its count (0xA4) is set, else 0.
 #include "cpu/decomp.h"
 

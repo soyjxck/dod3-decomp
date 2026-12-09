@@ -1,4 +1,4 @@
-// D3FN 0129E740 RefPtrSparseEmpty ret=none depth=2 state=wip
+// D3FN 0129E740 RefPtrSparseEmpty ret=none depth=2
 // TSparseArray::Empty (array, expected) (9 callers) for 24-byte elements holding a ref-counted pointer at 0xC: each
 // allocated element (d3/tset.h's set-bit walk) releases it (count at 4 down by one; at 0 the object's slot 0x4), then
 // the array is emptied as tset::sparse_empty does, in this function's 0xC0 frame.

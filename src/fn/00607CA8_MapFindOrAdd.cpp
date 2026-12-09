@@ -1,4 +1,4 @@
-// D3FN 00607CA8 MapFindOrAdd ret=r3 depth=2 state=wip
+// D3FN 00607CA8 MapFindOrAdd ret=r3 depth=2
 // (object, key) (5 callers): the address of the value for `key` in the object's map (48-byte pairs at 0x4204 { key,
 // value 4.., next 0x28 }, hash heads 0x4238 or inline 0x4234, size 0x423C; the hash d3/pointer_hash.h). When it is
 // missing, the pair is added as the original does: a default value built in the frame (two empty arrays at 0x7C and

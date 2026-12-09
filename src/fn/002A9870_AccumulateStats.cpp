@@ -1,4 +1,4 @@
-// D3FN 002A9870 AccumulateStats ret=none state=wip
+// D3FN 002A9870 AccumulateStats ret=none
 // (totals, sample) (3 callers): the totals' words 0x1D8..0x214 gain the sample's 0x24..0x60, except 0x1E8, which is
 // set to the sum of the words at 01A15D04 and 01A15D0C.
 #include "cpu/decomp.h"

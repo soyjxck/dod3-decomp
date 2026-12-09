@@ -1,4 +1,4 @@
-// D3FN 01105738 CopyViewInfo ret=r3 depth=2 state=wip
+// D3FN 01105738 CopyViewInfo ret=r3 depth=2
 // (slot 0x18 of vtable 01679804) (object, out): with a target (0x110): out gets its six words from 0xA4, then the
 // last one replaced by bit 0x400000 of 0x330 of what 005E54E8 (0199B880's word, 0) finds. Returns the target.
 #include "cpu/decomp.h"

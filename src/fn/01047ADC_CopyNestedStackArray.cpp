@@ -1,4 +1,4 @@
-// D3FN 01047ADC CopyNestedStackArray ret=none depth=2 state=wip
+// D3FN 01047ADC CopyNestedStackArray ret=none depth=2
 // The copy constructor of a TArray of TArrays of 12-byte elements on the memory stack (dst, src) (2 callers,
 // UAnimNodeBlendBase slot 0x1E8 among them): d3/nested_stack_array.h, the source's array at 0 (count 4).
 // D3ALSO 0013D9C0

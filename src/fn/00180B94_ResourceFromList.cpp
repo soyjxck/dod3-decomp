@@ -1,4 +1,4 @@
-// D3FN 00180B94 ResourceFromList ret=none state=wip
+// D3FN 00180B94 ResourceFromList ret=none
 // (slot 0x24 of vtable 0163A090) (object, -, list, out, use own): *out = the object's own resource (0x14) when asked
 // for and set; else the list's entry at the object's index (8; list data 4, count 8), or 0 when the index is out of
 // range (the once-only flag at 019911E4 set then).

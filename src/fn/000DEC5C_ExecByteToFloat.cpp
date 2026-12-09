@@ -1,4 +1,4 @@
-// D3FN 000DEC5C ExecByteToFloat ret=none depth=2 state=wip
+// D3FN 000DEC5C ExecByteToFloat ret=none depth=2
 // UObject::execByteToFloat (-, stack, result): the byte expression evaluated as the original does it, through GNatives
 // (019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's object)
 // into a byte in the frame at 0x70, then *result = that byte as a float.

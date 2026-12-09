@@ -1,4 +1,4 @@
-// D3FN 006455FC LookupWord450 ret=r3 depth=2 state=wip
+// D3FN 006455FC LookupWord450 ret=r3 depth=2
 // (x) (20 callers): the word at 0x450 of what 005E54E8 (x, 0) returns.
 #include "cpu/decomp.h"
 #include "d3/world_info.h"

@@ -1,4 +1,4 @@
-// D3FN 000DA5C8 ExecEmptyParmValue ret=none state=wip
+// D3FN 000DA5C8 ExecEmptyParmValue ret=none
 // UObject::execEmptyParmValue (script opcode 0x4A): the three words of the script VM's last property (0197FFD8,
 // 0197FFD4, 0197FFB4) cleared and flag 2 set in its flags at 019AD608.
 #include "cpu/decomp.h"

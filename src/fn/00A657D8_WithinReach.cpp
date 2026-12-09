@@ -1,4 +1,4 @@
-// D3FN 00A657D8 WithinReach ret=r3 state=wip
+// D3FN 00A657D8 WithinReach ret=r3
 // vt_017628C8 slot 0xE10 (self, &other): 1 when the squared distance from the other's location (0x54) raised by its
 // 0x388 -> 0x1D8 in z to the own location is below the constant at 00A657D4 (or not a number), else 0. The steps
 // (fmuls, then two fmadds) as the lifted code computes them.

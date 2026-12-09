@@ -1,4 +1,4 @@
-// D3FN 003247C0 PlayerIsLocal ret=r3 depth=2 state=wip
+// D3FN 003247C0 PlayerIsLocal ret=r3 depth=2
 // APlayerController slot 0x388: 1 when its player (0x34C) is a ULocalPlayer (the class at 0199B028, filled on first use
 // by 004B4210 ('Engine') and 004B4068; d3/cast.h), else 0; 0 without a player.
 // D3ALSO 004B4210 004B4068

@@ -1,4 +1,4 @@
-// D3FN 002BE33C TakeFlag10000000 ret=r3 state=wip
+// D3FN 002BE33C TakeFlag10000000 ret=r3
 // (slot 0x1C of vtable 0165E800): returns bit 0x10000000 of its 0x68 and clears it.
 #include "cpu/decomp.h"
 

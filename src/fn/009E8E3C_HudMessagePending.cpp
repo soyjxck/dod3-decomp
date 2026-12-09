@@ -1,4 +1,4 @@
-// D3FN 009E8E3C HudMessagePending ret=r3 state=wip
+// D3FN 009E8E3C HudMessagePending ret=r3
 // USqex03GameHUDComplicationMessage slot 0x154: 1 when its count at 0xB8 is above 0 or its byte at 0x121 is 1.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 00A8B824 AtanApprox ret=f1 state=wip
+// D3FN 00A8B824 AtanApprox ret=f1
 // (x, octant flags): the arctangent kernel of the sound library: above tan 15 degrees x becomes (x*sqrt3 - 1) /
 // (x + sqrt3) (and flag 1 is set); outside +-the small threshold (the word the TOC points at -0x7F70) the rational
 // (x + x^3*a) / (x^2*(x^2*b + c) + 1); then flag 2 negates, the table at the TOC's -0x7F60 adds the octant's angle

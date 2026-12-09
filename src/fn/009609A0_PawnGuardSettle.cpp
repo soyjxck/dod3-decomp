@@ -1,4 +1,4 @@
-// D3FN 009609A0 PawnGuardSettle ret=none state=wip
+// D3FN 009609A0 PawnGuardSettle ret=none
 // (pawn, out) (1 caller): with flag 0x400000 of 0x844: when the byte at 0x840 is set, out's 0x88..0x90 take the pawn's
 // 0x870..0x878, 0x8A4 its attack entry's (as 0095E080) 0x38, out's 0x98 the pawn's 0x8A0, and the timer (0x8B8) is
 // cleared, the constant at 00960990 standing in for it; then the flag is cleared once the timer is below the constant

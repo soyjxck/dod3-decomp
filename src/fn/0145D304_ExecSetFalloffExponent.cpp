@@ -1,4 +1,4 @@
-// D3FN 0145D304 ExecSetFalloffExponent ret=none depth=2 state=wip
+// D3FN 0145D304 ExecSetFalloffExponent ret=none depth=2
 // ASqex03RadialBlurActor::execSetDistanceFalloffExponent (actor, stack, -): the float parameter evaluated through
 // GNatives (019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's
 // object) into the frame at 0x70, P_FINISH, then slot 0x38C (actor, f1 = it).

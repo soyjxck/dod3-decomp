@@ -1,4 +1,4 @@
-// D3FN 000D2D1C FindFlaggedOuter ret=r3 depth=2 state=wip
+// D3FN 000D2D1C FindFlaggedOuter ret=r3 depth=2
 // (object) (2 callers): along the object's chain (0x44, then each one's 0x3C) the first whose 0x34 -> 0xC0 has
 // 0x8000, going on through the object's slot 0x130 (the next object, whose 0x44 starts a new chain) when a chain
 // ends; a found one with 0x400 of its flags (0x4C) is the answer, one without 0x80 there ends with 0, any other

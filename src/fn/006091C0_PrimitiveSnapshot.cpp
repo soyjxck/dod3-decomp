@@ -1,4 +1,4 @@
-// D3FN 006091C0 PrimitiveSnapshot ret=none depth=2 state=wip
+// D3FN 006091C0 PrimitiveSnapshot ret=none depth=2
 // (out, primitive component): the render thread's copy of a primitive's state: itself, its words at 0x148, 0xD0,
 // 0xA0..0xA8, a fade value (vtable slot 0x14, asked again when the first answer is above the constant at 0016D1F8, else
 // the constant at 0016D1FC), its four floats at 0xC0, and six flag bits of its word at 0x144 moved into the top bits of

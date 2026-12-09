@@ -1,4 +1,4 @@
-// D3FN 00258428 SetKeyedFloatOnTargets ret=r3 depth=2 state=wip
+// D3FN 00258428 SetKeyedFloatOnTargets ret=r3 depth=2
 // (slot 0x8 of vtable 0165AAF4) (command { -, owner 4, key 8/0xC, value 0x10 }): for the owner's three targets
 // (0x1F8, always there; 0x1FC and 0x200 when set), the 12-byte entry of the target's array (0x80, count 0x84, max 0x88)
 // with the 64-bit key gets the value, or a new entry is added (TArray growth through 00010390 and APP_REALLOC).

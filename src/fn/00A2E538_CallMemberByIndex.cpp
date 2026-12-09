@@ -1,4 +1,4 @@
-// D3FN 00A2E538 CallMemberByIndex ret=r3 depth=2 state=wip
+// D3FN 00A2E538 CallMemberByIndex ret=r3 depth=2
 // (object, index): the member function pointer at 016124B4 + index * 8 ({ function, this adjust }; an odd function
 // value is a virtual slot + 1) called on the adjusted object; its r3 passed back.
 #include "cpu/decomp.h"

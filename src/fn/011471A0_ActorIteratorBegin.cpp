@@ -1,4 +1,4 @@
-// D3FN 011471A0 ActorIteratorBegin ret=none state=wip
+// D3FN 011471A0 ActorIteratorBegin ret=none
 // An actor iterator's constructor (iterator) (1 caller): { actor index 0, level index 4, ended 8, steps 0xC, actor
 // 0x10 } set to the world's (0199B880) first actor that is not null, over its levels (0x44, count 0x48: actors at
 // 0x2A8, count 0x2AC), skipping a level whose word at 0x388 is set while the global at 019BD6EC is 0. Every actor slot

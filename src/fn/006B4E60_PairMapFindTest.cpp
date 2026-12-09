@@ -1,4 +1,4 @@
-// D3FN 006B4E60 PairMapFindTest ret=r3 depth=2 state=wip
+// D3FN 006B4E60 PairMapFindTest ret=r3 depth=2
 // (object, a, b, c) (2 callers): looks up the key (a, b, c) in the object's map (24-byte pairs at 0x24 { a, b, c,
 // value, next, - }, hash heads at 0x58 or inline at 0x54, hash size 0x5C; the hash is the original's two rounds of
 // Bob Jenkins' mix over a and b, c is only compared). Not found: 0. Found: 008B6CB8 (value, &out, 1, 0) with out = 0

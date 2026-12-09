@@ -1,4 +1,4 @@
-// D3FN 00E979D0 Memmove ret=r3 state=wip
+// D3FN 00E979D0 Memmove ret=r3
 // memmove (dst, src, n) (741 callers): the C library's overlap-safe copy (the original copies backwards in 32-, 8-, 4-
 // and 1-byte steps when the destination starts inside the source, forwards otherwise, and nothing when they are the
 // same); the bytes it leaves are those of any correct memmove, so M::move does it. Returns dst (as 32 bits).

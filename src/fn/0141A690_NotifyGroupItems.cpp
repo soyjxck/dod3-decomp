@@ -1,4 +1,4 @@
-// D3FN 0141A690 NotifyGroupItems ret=none depth=2 state=wip
+// D3FN 0141A690 NotifyGroupItems ret=none depth=2
 // (slot 0x8 of vtable 016FBF40) (object, group): each item of the group's 72-byte record (items at 0x40, while the
 // index is below 8 less 0x30, both read again each time) gets its slot 0x8 called with (item, group).
 #include "cpu/decomp.h"

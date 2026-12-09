@@ -1,4 +1,4 @@
-// D3FN 00645288 WorldHasBegunPlay ret=r3 state=wip
+// D3FN 00645288 WorldHasBegunPlay ret=r3
 // (world) (67 callers): with a persistent level (0x50) holding actors (0x40) and a world info (005E54E8 (world, 0),
 // inlined: d3/world_info.h), its flag 0x00800000 of 0x330 (bBegunPlay), else 0.
 #include "cpu/decomp.h"

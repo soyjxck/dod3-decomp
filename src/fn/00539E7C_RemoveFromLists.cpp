@@ -1,4 +1,4 @@
-// D3FN 00539E7C RemoveFromLists ret=none depth=3 state=wip
+// D3FN 00539E7C RemoveFromLists ret=none depth=3
 // (-, object): takes the object out of every list it is in. The object holds those lists' addresses (TArray at 0x130:
 // data, count, room); each list is a TArray of object addresses. An entry equal to the object gets the list's last
 // entry in its place (RemoveSwap), and the list's room shrinks as TArray's does: (count / 4) * 4 + 4, or 0 when the

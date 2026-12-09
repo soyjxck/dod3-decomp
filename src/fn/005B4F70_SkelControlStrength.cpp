@@ -1,4 +1,4 @@
-// D3FN 005B4F70 SkelControlStrength ret=f1 state=wip
+// D3FN 005B4F70 SkelControlStrength ret=f1
 // USkelControlBase slot 0x160 (17 classes): the strength at 0x48, times the blend at 0x7C (or the constant at
 // 0008C3F0, 1, minus it when bit 27 of the flags at 0x58 is set) when bit 28 is set. NaNs as the PPC makes them.
 #include "d3/ppc_fp.h"

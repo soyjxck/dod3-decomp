@@ -1,4 +1,4 @@
-// D3FN 009222C8 TrackPostureActive ret=r3 state=wip
+// D3FN 009222C8 TrackPostureActive ret=r3
 // USqex03MatineeInterpTrack_RtpeBasePosture slot 0x3DC: 1 when bit 30 of its flags at 0x47C is set, or its actor
 // (0x414) has the top bit of 0xF70; else 0.
 #include "cpu/decomp.h"

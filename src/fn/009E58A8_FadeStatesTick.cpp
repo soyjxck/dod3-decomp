@@ -1,4 +1,4 @@
-// D3FN 009E58A8 FadeStatesTick ret=none depth=2 state=wip
+// D3FN 009E58A8 FadeStatesTick ret=none depth=2
 // vt_0173DCC8 slot 0x154 (self, f1 = time): with a pawn (0x4C -> 0x414): its count at 0x10E0, when set, kept at 0xBC
 // and above 1 raising flag 0x80000000 of 0x11C; with that flag, slot 0x130 (self, time), then each 24-byte entry of the
 // array at 0x124 (count 0x128) waits out its delay (0x14), else steps by its state byte: 1 raises 0x4 by time * c0 * c1

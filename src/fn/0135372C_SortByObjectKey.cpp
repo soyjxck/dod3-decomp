@@ -1,4 +1,4 @@
-// D3FN 0135372C SortByObjectKey ret=none state=wip
+// D3FN 0135372C SortByObjectKey ret=none
 // (array, count): sorts 12-byte entries { key2, object, - } in place by (the object's word at 0xF0, key2), unsigned.
 // The original's own quicksort, kept move for move (its order of equal entries is the result): ranges of more than 8
 // entries are split around their middle entry (swapped to the front first), the larger part kept on a stack of 32 and

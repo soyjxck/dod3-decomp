@@ -1,4 +1,4 @@
-// D3FN 0036FFFC EmptyInnerArrays ret=none depth=2 state=wip
+// D3FN 0036FFFC EmptyInnerArrays ret=none depth=2
 // (object) (1 caller): each of its 36-byte entries (0xD0, count 0xD4 read once) has its array at 0 emptied: count (4)
 // cleared, and when the max (8) was set, the max cleared and the data freed (appRealloc to 0) when set.
 // D3ALSO 0001028C

@@ -1,4 +1,4 @@
-// D3FN 001B3844 LightReachesBounds ret=r3 state=wip
+// D3FN 001B3844 LightReachesBounds ret=r3
 // UDominantPointLightComponent slot 0x160 (light, bounds): 1 when the squared distance from the light (0xD0) to the
 // bounds' origin is at most (light radius 0x16C + bounds radius 0x18) squared, else 0 (NaN gives 0).
 #include "d3/vec3_exact.h"

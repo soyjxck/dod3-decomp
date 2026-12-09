@@ -1,4 +1,4 @@
-// D3FN 011FD68C InteractionSetNamed ret=none depth=2 state=wip
+// D3FN 011FD68C InteractionSetNamed ret=none depth=2
 // UInteraction slot 0x128 (interaction, f1 = value): unless its 0x14 is set without flag 0x20000 of that one's 0x2C:
 // 000C8ED4 (it, the name at 01A16C14 as one 64-bit register, 0), then its slot 0x100 (it, that, &value in the frame,
 // 0).

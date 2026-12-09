@@ -1,4 +1,4 @@
-// D3FN 0129EAC4 SetConditionalRehashPair ret=r3 depth=2 state=wip
+// D3FN 0129EAC4 SetConditionalRehashPair ret=r3 depth=2
 // TSet::ConditionalRehash (set, hashed elements, allow shrinking) (4 callers) for 24-byte elements keyed by two words
 // (UE3's pointer hash of words 0 then 4; hash next 0x10, hash index 0x14): d3/tset.h's conditional_rehash in a 0xB0
 // frame.

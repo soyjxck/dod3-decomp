@@ -1,4 +1,4 @@
-// D3FN 006C286C FindViewIndex ret=r3 state=wip
+// D3FN 006C286C FindViewIndex ret=r3
 // (key) (6 callers): the index of the first entry of the engine's list (01999164: 0x4B4, count 0x4B8) whose object's
 // word at 0x64 is `key`; -1 when there is none.
 #include "cpu/decomp.h"

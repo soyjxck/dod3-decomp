@@ -1,4 +1,4 @@
-// D3FN 00A87314 SoundSourceSync ret=none depth=2 state=wip
+// D3FN 00A87314 SoundSourceSync ret=none depth=2
 // vt_01767DC8 slot 0xC (source): with a wave instance (8) and neither 0x10 nor 0x44 set, the voice at 0x34 gets
 // 00E68318 (volume: the instance's 0xC times 0x10, fmuls), 00E68818 (pitch: its 0x64), each with a cleared word in
 // the frame at 0x80, and 00E685D4 (its location 0x74..0x7C and 1 as a 4-float vector in the frame at 0x70).

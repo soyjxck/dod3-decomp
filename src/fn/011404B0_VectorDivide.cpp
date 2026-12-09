@@ -1,4 +1,4 @@
-// D3FN 011404B0 VectorDivide ret=none state=wip
+// D3FN 011404B0 VectorDivide ret=none
 // (out, vector, f1) (5 callers): out = vector * (the constant at 0008C3F0 / f1), the quotient rounded to single once.
 #include "cpu/decomp.h"
 

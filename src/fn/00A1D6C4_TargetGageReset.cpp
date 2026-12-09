@@ -1,4 +1,4 @@
-// D3FN 00A1D6C4 TargetGageReset ret=r3 depth=2 state=wip
+// D3FN 00A1D6C4 TargetGageReset ret=r3 depth=2
 // USqex03Kismet_TargetGage slot 0x174 (node): with entries in its index list (0xD4, count 0xD8, max 0xDC), each
 // indexed 44-byte element of the array at 0x78 gets flag 0x40000000 of 0x18 cleared and 0x80000000 set; then the
 // list emptied (TArray::Empty: slack through 00010390, APP_REALLOC). Returns 0.

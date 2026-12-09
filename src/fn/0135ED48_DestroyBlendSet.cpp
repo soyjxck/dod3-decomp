@@ -1,4 +1,4 @@
-// D3FN 0135ED48 DestroyBlendSet ret=none depth=2 state=wip
+// D3FN 0135ED48 DestroyBlendSet ret=none depth=2
 // The destructor at slot 0 of vtable 016D2FB8 (object): its own vtable written back, six words cleared, then each of
 // its 288-byte entries (0x50C, count 0x510 read once) empties two arrays (data 0x100 and 0x60), then nine arrays of
 // its own; an array is emptied as the original does: its two count words cleared, its data freed (appFree, 00010230)

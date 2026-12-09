@@ -1,4 +1,4 @@
-// D3FN 00969240 PawnFormEntryAlt ret=r3 state=wip
+// D3FN 00969240 PawnFormEntryAlt ret=r3
 // (pawn, alternate) (13 callers): the address of a 212-byte entry in the class data's (0x460) table 0x3E8 -> 0x50,
 // indexed by the current form's entry (0x460 -> 0x398 -> 0xC8, 196 bytes by the byte 0x455) word 0xB0 when the
 // alternate is 0 and flag 0x8000 of 0x844 is set, else its word 0xAC.

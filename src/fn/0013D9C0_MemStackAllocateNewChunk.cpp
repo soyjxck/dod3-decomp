@@ -1,4 +1,4 @@
-// D3FN 0013D9C0 MemStackAllocateNewChunk ret=r3 depth=2 state=wip
+// D3FN 0013D9C0 MemStackAllocateNewChunk ret=r3 depth=2
 // FMemStack::AllocateNewChunk (stack, min size) (92 callers): the first unused chunk (list at 0x14) whose data size (4)
 // is at least min size is taken off that list; failing that a new one is allocated, min size + 12 rounded up to the
 // default chunk size (8) (unsigned division), through GMalloc (0197FFA0, created first by 008EBD40 when null) slot 8

@@ -1,4 +1,4 @@
-// D3FN 00994358 PawnBroadcastEvent ret=none depth=2 state=wip
+// D3FN 00994358 PawnBroadcastEvent ret=none depth=2
 // ASqex03GamePawn slot 0xD0C (pawn) (21 classes): each actor of the list at 0x2B80 (count 0x2B84) gets the event
 // named at 01A838C8 (000C8ED4 (actor, name, 0), then ProcessEvent: slot 0x100 (function, no parameters)).
 // D3ALSO 000C8ED4

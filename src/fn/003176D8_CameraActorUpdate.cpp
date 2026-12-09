@@ -1,4 +1,4 @@
-// D3FN 003176D8 CameraActorUpdate ret=none depth=2 state=wip
+// D3FN 003176D8 CameraActorUpdate ret=none depth=2
 // UCameraActor slot 0x330 (3 classes): AActor's (002E3748), then its camera component (0x32C), when it has one, takes
 // the field of view (0x1D0 -> 0x1DC), near and far planes 10 and 1000 (0x1E4, 0x1E8) and the aspect ratio (0x1CC ->
 // 0x1E0), the component read again before each store as the original does.

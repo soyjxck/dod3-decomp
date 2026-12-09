@@ -1,4 +1,4 @@
-// D3FN 00728F74 EmitterSpawnAllowed ret=r3 state=wip
+// D3FN 00728F74 EmitterSpawnAllowed ret=r3
 // (instance): 1 with no component (4); 0 when the template's count (0x10 -> 0x44 -> 0x5C) is 0, or when the time at
 // 0xE0 is below the rate at 0x128 times that count (NaN too); else 1 unless the active count at 0xD4 is above 0.
 #include "cpu/decomp.h"

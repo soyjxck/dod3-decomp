@@ -1,4 +1,4 @@
-// D3FN 009D6AEC HudModeIs ret=r3 state=wip
+// D3FN 009D6AEC HudModeIs ret=r3
 // USqex03GameHUDBase slot 0x12C (hud, mode): 1 when the byte at 0xB0 is the given mode (its low byte), else 0.
 #include "cpu/decomp.h"
 

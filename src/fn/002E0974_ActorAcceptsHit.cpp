@@ -1,4 +1,4 @@
-// D3FN 002E0974 ActorAcceptsHit ret=r3 depth=2 state=wip
+// D3FN 002E0974 ActorAcceptsHit ret=r3 depth=2
 // AActor slot 0x1B4 (165 classes) (actor, other, instigator, flags): with bit 23 of the actor's 0xAC set, flags 0x80
 // decides. Else 0 without flags 0x10; with 0x20, 1 when the top bit of 0xB4 is set, or bit 0 of 0xB0 and bit 26 of the
 // other's 0x12C are; else 1 without 0x40, 0 without an instigator, otherwise 002D7018 (instigator, actor, other) decides.

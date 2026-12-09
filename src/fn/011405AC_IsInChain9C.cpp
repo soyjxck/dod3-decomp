@@ -1,4 +1,4 @@
-// D3FN 011405AC IsInChain9C ret=r3 state=wip
+// D3FN 011405AC IsInChain9C ret=r3
 // (a, b) (2 callers): 1 when b is a or one of the objects linked from it through 0x9C, else 0.
 #include "cpu/decomp.h"
 

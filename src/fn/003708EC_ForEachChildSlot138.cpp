@@ -1,4 +1,4 @@
-// D3FN 003708EC ForEachChildSlot138 ret=none depth=2 state=wip
+// D3FN 003708EC ForEachChildSlot138 ret=none depth=2
 // (object, arg) (1 caller): each of its children (0x100, count 0x104, both read each time) that is set gets its
 // virtual 0x138 called with (child, arg).
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 00F99EE8 ConstantF99EE0 ret=f1 state=wip
+// D3FN 00F99EE8 ConstantF99EE0 ret=f1
 // The float at 00F99EE0.
 #include "cpu/decomp.h"
 

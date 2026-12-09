@@ -1,4 +1,4 @@
-// D3FN 0099291C PawnModeByte ret=r3 state=wip
+// D3FN 0099291C PawnModeByte ret=r3
 // ASqex03GamePawn (pawn): its mode byte at 0x1037, or for mode 3 the byte at 0x451.
 #include "cpu/decomp.h"
 

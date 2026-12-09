@@ -1,4 +1,4 @@
-// D3FN 0041C02C WorldPausedOrStalled ret=r3 depth=2 state=wip
+// D3FN 0041C02C WorldPausedOrStalled ret=r3 depth=2
 // (world) (6 callers): 1 when the world info (005E54E8 (world, 0), done in place) has a pauser (0x3E0) with 0x3C8 at
 // least 0x3D8, or flag 0x01000000 of 0x330 in net mode 3 (byte 0x408), or when GEngine (01999164) is a UGameEngine
 // (class at 019994BC, registered on first use: 00261AA8 ('Engine'), 002618F8) with 0x08000000 of its 0x6F0, or with

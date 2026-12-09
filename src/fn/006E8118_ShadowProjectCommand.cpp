@@ -1,4 +1,4 @@
-// D3FN 006E8118 ShadowProjectCommand ret=r3 depth=2 state=wip
+// D3FN 006E8118 ShadowProjectCommand ret=r3 depth=2
 // vt_016CB678 slot 0x8, a render command's Execute (command): on its object (0x10) 0060C5C8, 0060BBC4 (object,
 // command + 0x20, 0), 0018E7A0 (object's 4, command + 0x20, f1 = 0xBC), the seven words 0xA0..0xB8 copied to the
 // object's 0x3C..0x54, 0060AC10. Returns the command's size, 208.

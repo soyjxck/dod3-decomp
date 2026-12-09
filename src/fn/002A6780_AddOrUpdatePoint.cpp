@@ -1,4 +1,4 @@
-// D3FN 002A6780 AddOrUpdatePoint ret=none depth=2 state=wip
+// D3FN 002A6780 AddOrUpdatePoint ret=none depth=2
 // (array, &point, f1 = a, f2 = b, f3 = c, f4 = d, key in r8) (2 callers): every 32-byte entry (point 0, a 0xC, b 0x10,
 // c 0x14, d 0x18, key 0x1C) whose point is within the constant at 002A6774 and a, b within the one at 002A6778, with
 // the key, takes d, and c unless c is within that of the one at 002A677C; with none, a new entry is added (TArray

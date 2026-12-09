@@ -1,4 +1,4 @@
-// D3FN 00379378 AudioDeviceUpdate ret=none depth=2 state=wip
+// D3FN 00379378 AudioDeviceUpdate ret=none depth=2
 // UAudioDevice::Update (slot 0x13C) (device, game ticking): the frame count (0xF0, 64 bits) on; 00375020 (device,
 // ticking), 00379150 (0x224), 00376828 and 00376F48 (device); each component of 0x88 (count 0x8C) whose slot 0x1C says
 // so gets its slot 0x14; then the wave instances gathered into an array in the frame at 0x70 (002A3AF0 (device, &array,

@@ -1,4 +1,4 @@
-// D3FN 01210118 StaticObjectValue2 ret=r3 depth=2 state=wip
+// D3FN 01210118 StaticObjectValue2 ret=r3 depth=2
 // (2 callers): as 01210190 for the function-static object at 01AD87F8 (flag 01AD8810, vtable 0165BD04).
 // D3ALSO 002684C4
 #include "cpu/decomp.h"

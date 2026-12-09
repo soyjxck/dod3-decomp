@@ -1,4 +1,4 @@
-// D3FN 002E0878 CollisionCylinderSize ret=none depth=2 state=wip
+// D3FN 002E0878 CollisionCylinderSize ret=none depth=2
 // (out, actor) (26 callers): out = (radius, radius, height): from the actor's collision component (0x188, 0x1DC /
 // 0x1D8) when it is a UCylinderComponent (the class at 01990DE0, filled on first use by 00172058 ('Engine') and
 // 00171EA8; d3/cast.h), else from the actor's slot 0x144 (actor, &radius, &height in this frame).

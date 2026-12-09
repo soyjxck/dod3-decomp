@@ -1,4 +1,4 @@
-// D3FN 007A1A10 LifetimeSpawn ret=none depth=2 state=wip
+// D3FN 007A1A10 LifetimeSpawn ret=none depth=2
 // UParticleModuleLifetime::Spawn (module, owner, f1 = spawn time): the new particle (index ActiveParticles (0xD4) in
 // the indices (0x44), stride 0xD0 into the data at 0x40) gets OneOverMaxLifetime (0x1C) from the Lifetime distribution
 // (0x44, through 00108DC0 at the owner's time 0xE4 with its component at 8): 1 / (max + 1 / old) when the old is above

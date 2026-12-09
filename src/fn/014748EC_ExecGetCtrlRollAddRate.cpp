@@ -1,4 +1,4 @@
-// D3FN 014748EC ExecGetCtrlRollAddRate ret=none depth=2 state=wip
+// D3FN 014748EC ExecGetCtrlRollAddRate ret=none depth=2
 // ASqex03GamePawn::execGetCtrlRollAddCountRate (pawn, stack, result): P_FINISH, then the float *result = its slot
 // 0x6CC.
 #include "cpu/decomp.h"

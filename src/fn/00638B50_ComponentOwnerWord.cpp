@@ -1,4 +1,4 @@
-// D3FN 00638B50 ComponentOwnerWord ret=r3 state=wip
+// D3FN 00638B50 ComponentOwnerWord ret=r3
 // UArrowComponent slot 0x21C (118 classes): the word at 0x60 of the object at 0x150, or 0 when there is none.
 #include "cpu/decomp.h"
 

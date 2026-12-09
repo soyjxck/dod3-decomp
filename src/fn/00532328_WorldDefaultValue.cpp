@@ -1,4 +1,4 @@
-// D3FN 00532328 WorldDefaultValue ret=none state=wip
+// D3FN 00532328 WorldDefaultValue ret=none
 // AWorldInfo slot 0x14C: when the float at 0x43C equals the constant at 0008B6F0 (0), it takes the one at 0x444, or
 // the one at 0x440 when that too equals 0 (a NaN is not equal).
 #include "cpu/decomp.h"

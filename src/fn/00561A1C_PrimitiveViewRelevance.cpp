@@ -1,4 +1,4 @@
-// D3FN 00561A1C PrimitiveViewRelevance ret=none depth=2 state=wip
+// D3FN 00561A1C PrimitiveViewRelevance ret=none depth=2
 // vt_016A2FE8 slot 0x2C (&out, proxy, view) (render thread): a 32-bit relevance word built and stored. It starts as
 // the original leaves its uninitialised bitfield struct: the out pointer's low five bits, all others clear but
 // 0x00200000. When the proxy is shown in the view (0016D828): 0x40000200, a depth group (0x74 >> 18 & 7, or >> 15 & 7

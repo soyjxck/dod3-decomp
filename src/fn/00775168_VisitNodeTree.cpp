@@ -1,4 +1,4 @@
-// D3FN 00775168 VisitNodeTree ret=none depth=2 state=wip
+// D3FN 00775168 VisitNodeTree ret=none depth=2
 // (context, nodes, count, flag, a, b, c) (render thread, recursive): each node gets 00774BB8 (context, node, flag byte,
 // a, b, c); one it accepts with children (0x48, count 0x4C) has them visited with its answer as the flag.
 // D3ALSO 00774BB8 00775168

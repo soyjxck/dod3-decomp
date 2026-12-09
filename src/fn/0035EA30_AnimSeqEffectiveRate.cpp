@@ -1,4 +1,4 @@
-// D3FN 0035EA30 AnimSeqEffectiveRate ret=f1 depth=2 state=wip
+// D3FN 0035EA30 AnimSeqEffectiveRate ret=f1 depth=2
 // UAnimNodeSequence slot 0x1D8: its rate (0xBC) times the skeletal component's (0x3C) play rate (0x240, read even
 // without a component, as the original reads it), times the sequence's (0xD0) rate (0x70) when there is one, times the
 // rate scale (0x1C) of the entry named by 0xDC in the animation set 00FF4620 finds through the component's 0x1F0

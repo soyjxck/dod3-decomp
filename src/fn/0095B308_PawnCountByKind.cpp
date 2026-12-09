@@ -1,4 +1,4 @@
-// D3FN 0095B308 PawnCountByKind ret=r3 depth=2 state=wip
+// D3FN 0095B308 PawnCountByKind ret=r3 depth=2
 // ASqex03GamePawn slot 0x8D4 (pawn, kind): the word for the kind's low byte, sign-extended: 0 0x7EC, 1 0x7F4, 2 0x7FC,
 // 3 0x800, 4 0x804, 6 0x80C; 5 0x808 unless the class data's (0x460) slot 0x3E0 answers non-zero (then 0); else 0.
 #include "cpu/decomp.h"

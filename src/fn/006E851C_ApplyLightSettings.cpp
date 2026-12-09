@@ -1,4 +1,4 @@
-// D3FN 006E851C ApplyLightSettings ret=r3 state=wip
+// D3FN 006E851C ApplyLightSettings ret=r3
 // (slot 0x8 of vtable 016CB720) (command): onto its target (4): flag 0x40000 of 0x144 from the byte at 0xC, 0x198 and
 // 0x1AC from the floats at 0x10 and 0x14; returns the command's size, 24.
 #include "cpu/decomp.h"

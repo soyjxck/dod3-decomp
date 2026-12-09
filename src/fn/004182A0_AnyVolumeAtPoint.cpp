@@ -1,4 +1,4 @@
-// D3FN 004182A0 AnyVolumeAtPoint ret=r3 depth=2 state=wip
+// D3FN 004182A0 AnyVolumeAtPoint ret=r3 depth=2
 // (world, point) (1 caller): 1 when a volume of the world's second list (0x388, count 0x38C; empty entries skipped)
 // holds the point, asked through 004E1F54 as in 004181B0, else 0.
 // D3ALSO 004E1F54

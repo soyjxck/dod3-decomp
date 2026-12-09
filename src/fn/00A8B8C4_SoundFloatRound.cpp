@@ -1,4 +1,4 @@
-// D3FN 00A8B8C4 SoundFloatRound ret=r3 state=wip
+// D3FN 00A8B8C4 SoundFloatRound ret=r3
 // (float as two halfwords, bits) (4 callers) of the sound library: rounds a 32-bit float kept as two big-endian
 // halfwords toward zero to `bits` mantissa bits, in place. Returns 1 for infinity, 2 for NaN, 0 for zero or nothing
 // lost, -1 when bits were lost (all of them past 23: the value becomes its sign). The masks come from the table the

@@ -1,4 +1,4 @@
-// D3FN 00F1C210 FixedKeyValueACE8 ret=none state=wip
+// D3FN 00F1C210 FixedKeyValueACE8 ret=none
 // (out, map) (1 caller): *out = the map's value for the key 01ADACE8 (d3/map_fixed_key.h; a missing key reads the
 // word at guest address 0, as the original does).
 #include "d3/map_fixed_key.h"

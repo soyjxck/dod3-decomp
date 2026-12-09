@@ -1,4 +1,4 @@
-// D3FN 001924D4 SetComponentMatrix ret=none state=wip
+// D3FN 001924D4 SetComponentMatrix ret=none
 // UArrowComponent slot 0x128 (53 classes) (component, matrix): the 64-byte matrix copied to 0x160, as four aligned
 // quadwords (lvx / stvx).
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 01470FB8 ExecGetAnimSequence ret=none depth=2 state=wip
+// D3FN 01470FB8 ExecGetAnimSequence ret=none depth=2
 // ASqex03GamePawn::execGetAnimSequence (pawn, stack, result): P_FINISH, then *result = its slot 0x598.
 #include "cpu/decomp.h"
 

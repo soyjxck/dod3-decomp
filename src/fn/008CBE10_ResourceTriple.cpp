@@ -1,4 +1,4 @@
-// D3FN 008CBE10 ResourceTriple ret=none state=wip
+// D3FN 008CBE10 ResourceTriple ret=none
 // (out, object): { the object's words at 0xC and 0x34, its resource's (0x38) word at 0xC }, or zeros without a resource.
 #include "cpu/decomp.h"
 

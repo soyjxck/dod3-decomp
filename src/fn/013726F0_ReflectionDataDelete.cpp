@@ -1,4 +1,4 @@
-// D3FN 013726F0 ReflectionDataDelete ret=none depth=2 state=wip
+// D3FN 013726F0 ReflectionDataDelete ret=none depth=2
 // The deleting destructor (slot 0x4 of vtable 016D2FB8) (object or 0): vtable 016D2FB8 and a run of words cleared;
 // the 288-byte entries of the array at 0x50C (count 0x510, read once) free their arrays at 0x100 and 0x60; then nine
 // arrays are emptied and freed through 00010230 (data, count, capacity words as the original orders them), the base

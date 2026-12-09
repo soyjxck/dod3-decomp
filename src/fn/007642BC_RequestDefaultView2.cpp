@@ -1,4 +1,4 @@
-// D3FN 007642BC RequestDefaultView2 ret=none depth=2 state=wip
+// D3FN 007642BC RequestDefaultView2 ret=none depth=2
 // (object) (1 caller): the 00763F88 form: while the word at 01A12AB8 is set, 008B3818 (its 0x190, 1, a frame block
 // { 0, -1, -1, -1, -1, 0 } the callee reads).
 // D3ALSO 008B3818

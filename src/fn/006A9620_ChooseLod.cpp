@@ -1,4 +1,4 @@
-// D3FN 006A9620 ChooseLod ret=r3 depth=2 state=wip
+// D3FN 006A9620 ChooseLod ret=r3 depth=2
 // (component, view, -, -, r6) (the static mesh LOD pick): a forced LOD (0xB8) above 0 gives min(it, the mesh's LOD
 // count 0x40) - 1. Otherwise the bounds (component 4: origin 0x3C, extent 0x48) as a box built in the frame at 0x8C
 // (its valid byte 1, the other three bytes of that word r6's, as the original's insert leaves them) go through

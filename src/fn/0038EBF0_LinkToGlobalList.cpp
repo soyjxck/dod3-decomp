@@ -1,4 +1,4 @@
-// D3FN 0038EBF0 LinkToGlobalList ret=r3 state=wip
+// D3FN 0038EBF0 LinkToGlobalList ret=r3
 // (slot 0x8 of vtable 01678870) (command { -, object 4 }): the object's link (0x20: next 0x24, previous-next 0x28)
 // put at the head of the list at 01999680; returns the command's size, 8.
 #include "cpu/decomp.h"

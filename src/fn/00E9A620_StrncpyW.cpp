@@ -1,4 +1,4 @@
-// D3FN 00E9A620 StrncpyW ret=r3 state=wip
+// D3FN 00E9A620 StrncpyW ret=r3
 // appStrncpy for 16-bit characters (dest, src, count) (35 callers): copies up to `count` characters, stopping at the
 // source's 0, and fills the rest of the count with 0. Returns dest.
 #include "cpu/decomp.h"

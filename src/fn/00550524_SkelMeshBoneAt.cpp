@@ -1,4 +1,4 @@
-// D3FN 00550524 SkelMeshBoneAt ret=r3 state=wip
+// D3FN 00550524 SkelMeshBoneAt ret=r3
 // USkeletalMeshComponent slot 0x288 (component, index): its own entry (0x1D8, count 0x1DC) when set, else its
 // parent's (0x1E4 -> 0x58, count 0x5C), else 0.
 #include "cpu/decomp.h"

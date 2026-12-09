@@ -1,4 +1,4 @@
-// D3FN 002BC5B0 ViewTargetSpeed ret=f1 state=wip
+// D3FN 002BC5B0 ViewTargetSpeed ret=f1
 // The float at 0x44 of the engine object's view (the global at 01999164, its word at 0x4B0), set first to 2.2 when
 // its size is not above the constant at 002BC5AC; the constant at 002BC5A8 when there is no such view.
 #include "cpu/decomp.h"

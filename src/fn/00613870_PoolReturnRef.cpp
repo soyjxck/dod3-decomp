@@ -1,4 +1,4 @@
-// D3FN 00613870 PoolReturnRef ret=none depth=2 state=wip
+// D3FN 00613870 PoolReturnRef ret=none depth=2
 // (pool, &ref) (4 callers, render thread; 006136C0's other half): a reference held only here goes back into the pool
 // (data 4, count 8, max 0xC; TArray growth through 00010390, APP_REALLOC; its count raised), 01A21C38 up and 01A21C3C
 // down, 008B6C7C (it); then *ref cleared and the reference released (count at 4; slot 1 at 0).

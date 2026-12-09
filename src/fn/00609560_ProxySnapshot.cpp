@@ -1,4 +1,4 @@
-// D3FN 00609560 ProxySnapshot ret=none state=wip
+// D3FN 00609560 ProxySnapshot ret=none
 // (out, proxy): the render thread's copy of a light or primitive proxy: its address and words, bounds, three squared
 // distances (0x5C, 0x58, 0x64), and sixteen flag bits gathered into out's word at 0x44 by the original's chain of bit
 // inserts (from the proxy's flags at 0x34 and its component's at 0x74; bits 21..23 only when bit 28 came out clear).

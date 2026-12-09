@@ -1,4 +1,4 @@
-// D3FN 00617B88 ListSlotForKey ret=r3 state=wip
+// D3FN 00617B88 ListSlotForKey ret=r3
 // (list { limit 0, entries 4 (8 bytes, key first), count 8, cached key 0x10 }, key) (2 callers): 0 for the cached
 // key; else the first entry with the key gives its slot: without a cached key its index, past the limit min(index -
 // limit, limit - 1); with one its index + 1 while count + 1 fits the limit, else its index below the limit, past it

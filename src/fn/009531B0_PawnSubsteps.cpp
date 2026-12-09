@@ -1,4 +1,4 @@
-// D3FN 009531B0 PawnSubsteps ret=none depth=2 state=wip
+// D3FN 009531B0 PawnSubsteps ret=none depth=2
 // ASqex03GamePawn slot 0x79C (pawn): when its slot 0xA10 allows: 0x574..0x57C cleared; slot 0xCA0 (step, the constant
 // at 009531A8) asked twice for the time to cover; its whole steps (fctiwz) each run slots 0x7A0 and 0x7B8 (step),
 // counted in 0x12C8 (from 0); the rest (the second answer less fctidz of the first, as float) above the constant at

@@ -1,4 +1,4 @@
-// D3FN 00F32F20 SetConditionalRehash ret=r3 depth=2 state=wip
+// D3FN 00F32F20 SetConditionalRehash ret=r3 depth=2
 // TSet::ConditionalRehash (set, hashed elements, allow shrinking) (62 callers), d3/tset.h, the key hashed by UE3's
 // pointer hash (d3/pointer_hash.h).
 // D3ALSO 0001028C

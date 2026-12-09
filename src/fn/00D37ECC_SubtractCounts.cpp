@@ -1,4 +1,4 @@
-// D3FN 00D37ECC SubtractCounts ret=none state=wip
+// D3FN 00D37ECC SubtractCounts ret=none
 // (record) (1 caller): the record's three counts (8, 0, 4) taken off its owner's (0xC) totals at 4144, 4128 and 4160,
 // the owner read again before each.
 #include "cpu/decomp.h"

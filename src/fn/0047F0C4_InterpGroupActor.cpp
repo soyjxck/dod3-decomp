@@ -1,4 +1,4 @@
-// D3FN 0047F0C4 InterpGroupActor ret=r3 state=wip
+// D3FN 0047F0C4 InterpGroupActor ret=r3
 // UInterpGroupInst slot 0x124: its actor (0x40), or 0 when there is none or bit 27 of the actor's 0xAC is set.
 #include "cpu/decomp.h"
 

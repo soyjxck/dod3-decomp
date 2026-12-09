@@ -1,4 +1,4 @@
-// D3FN 00F38D54 IsA ret=r3 state=wip
+// D3FN 00F38D54 IsA ret=r3
 // UObject::IsA (object, class) (5 callers): 1 when the class is 0, or the object's class (0x34) or one of its supers
 // (0x40) is it; else 0.
 #include "cpu/decomp.h"

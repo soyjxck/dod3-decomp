@@ -1,4 +1,4 @@
-// D3FN 012A4560 DispatchMaskedPasses96 ret=r3 depth=2 state=wip
+// D3FN 012A4560 DispatchMaskedPasses96 ret=r3 depth=2
 // (set, a, masks) (3 callers, render thread; 012A14BC's sibling): d3/for_set_bits.h's loop with 96-byte groups and
 // 12-byte entries in a 0xD0 frame, calling 012A3EE8 (set, a, the entry, the group, &word). Returns 1 when anything was
 // called, else 0.

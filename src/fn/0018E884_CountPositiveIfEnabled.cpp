@@ -1,4 +1,4 @@
-// D3FN 0018E884 CountPositiveIfEnabled ret=r3 state=wip
+// D3FN 0018E884 CountPositiveIfEnabled ret=r3
 // (object, other) (4 callers): 1 when the global switch at 01A12DA8 is set and the object's count at 0x64 is above 0;
 // else 0. (The original's test of bit 0 of other->0->0x18 after setting it always passes.)
 #include "cpu/decomp.h"

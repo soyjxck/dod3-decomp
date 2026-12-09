@@ -1,4 +1,4 @@
-// D3FN 00949E18 PawnByte10DC ret=r3 state=wip
+// D3FN 00949E18 PawnByte10DC ret=r3
 // ASqex03GamePawn slot 0x748: 1 when the byte at 0x10DC is set, else 0.
 #include "cpu/decomp.h"
 

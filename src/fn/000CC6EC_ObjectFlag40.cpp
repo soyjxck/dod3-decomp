@@ -1,4 +1,4 @@
-// D3FN 000CC6EC ObjectFlag40 ret=r3 state=wip
+// D3FN 000CC6EC ObjectFlag40 ret=r3
 // UAICommandBase slot 0xD8 (1,283 classes): 1 when the object's flags (the 64-bit word at 8) have 0x40, else 0.
 #include "cpu/decomp.h"
 

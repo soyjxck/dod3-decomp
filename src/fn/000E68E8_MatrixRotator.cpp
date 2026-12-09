@@ -1,4 +1,4 @@
-// D3FN 000E68E8 MatrixRotator ret=none state=wip
+// D3FN 000E68E8 MatrixRotator ret=none
 // FMatrix::Rotator (&out, matrix) (56 callers): pitch = round(atan2(X.z, sqrt(X.x^2 + X.y^2)) * c * k), yaw =
 // round(atan2(X.y, X.x) * c * k) (atan2f 00A8C07C, the rounding 00A8B574; c the float at 000E68D8, k the double at
 // 000E68E0); the rotation matrix's Y axis for them with roll 0 (sines from GMath's table at 019AD65C by angle >> 2;

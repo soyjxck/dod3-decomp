@@ -1,4 +1,4 @@
-// D3FN 0019B808 PickTopInfluences ret=r3 state=wip
+// D3FN 0019B808 PickTopInfluences ret=r3
 // (source, out ids, out weights, max) (2 callers): from the source's items (pointers at 0, count 4; weights at 0xC), the
 // first entry is the first null item's weight (or the constant at 0019B7F4) with id 0; then, up to max (1 when the
 // global at 01980270 is 2), the heaviest item whose id (its 0xA8; 0 for null) is not chosen yet is added while its

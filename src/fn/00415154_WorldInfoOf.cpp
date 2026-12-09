@@ -1,4 +1,4 @@
-// D3FN 00415154 WorldInfoOf ret=r3 depth=2 state=wip
+// D3FN 00415154 WorldInfoOf ret=r3 depth=2
 // (object) (4 callers): Cast<AWorldInfo> of the first actor of the object's level (0x3C -> 0): the class at 019994B4,
 // filled on first use by 0028B530 ('Engine', 01634960) and 0028B3F0; then d3/cast.h. 0 when there is no actor.
 // D3ALSO 0028B530 0028B3F0

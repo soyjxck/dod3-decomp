@@ -1,4 +1,4 @@
-// D3FN 0109D66C ExecIsConsoleBuild ret=none depth=2 state=wip
+// D3FN 0109D66C ExecIsConsoleBuild ret=none depth=2
 // AWorldInfo::execIsConsoleBuild (world info, stack, result): the optional console type (a byte in the frame at 0x70,
 // 0 by default; the skipped-parameter flag 2 of 019AD608 cleared first) evaluated through GNatives (019BF2F0:
 // { function, this adjust } by opcode; an odd function value is a virtual slot + 1), P_FINISH, then *result =

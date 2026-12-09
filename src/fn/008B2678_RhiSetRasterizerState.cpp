@@ -1,4 +1,4 @@
-// D3FN 008B2678 RhiSetRasterizerState ret=none state=wip
+// D3FN 008B2678 RhiSetRasterizerState ret=none
 // RHISetRasterizerState (state) (27 callers, render thread): the cull word (0xC) and the fill halfword (0x10) kept at
 // 01A2A7D8/DC, then the words of six GCM setters written in place (d3/gcm.h; room for all of them tested first, else
 // the lifted body, callbacks and all): 0x183C (cull word), 0x1834 (0x10), 0x1828 and 0x182C (0x8), then with a depth

@@ -1,4 +1,4 @@
-// D3FN 003172BC CameraTickModifiers ret=none depth=2 state=wip
+// D3FN 003172BC CameraTickModifiers ret=none depth=2
 // ACamera slot 0x3A4 (camera, arg) (1 caller): each set entry of its list (0x48C, count 0x490, read again after each
 // call) gets 004E2988 (entry + 192, arg, f1 = its 0x214 * its 0x68, as the lifted fmuls computes it).
 // D3ALSO 004E2988

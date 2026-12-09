@@ -1,4 +1,4 @@
-// D3FN 001B4968 LightEnvDetachLists ret=none depth=2 state=wip
+// D3FN 001B4968 LightEnvDetachLists ret=none depth=2
 // (light environment's state) (2 callers, one UDynamicLightEnvironmentComponent slot 0x28): with an owner (0) whose
 // 0x4C is set, each entry of the word arrays at 0x5E0 (count 0x5E4) and then 0x5EC (count 0x5F0) handed to 004D01D4
 // (owner's 0x4C, entry), each array emptied after its pass (count 0; with a max, max 0 and the data freed through

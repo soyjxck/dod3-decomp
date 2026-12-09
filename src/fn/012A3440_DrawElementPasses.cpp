@@ -1,4 +1,4 @@
-// D3FN 012A3440 DrawElementPasses ret=none depth=2 state=wip
+// D3FN 012A3440 DrawElementPasses ret=none depth=2
 // (-, a, mesh, policy, &ready) (render thread, from 012A365C): once per draw (ready) 01249690 (policy + 0x18, a,
 // policy + 0x4C); then for the mesh's element (0x60) with one batch (0xC0 == 1), or for each batch index its 0xF0's
 // slot 0x3C (a, element, &list) lists in a frame array at 0x70 (space for 0xC0 made first, APP_REALLOC; freed after,

@@ -1,4 +1,4 @@
-// D3FN 00A6DCF0 ItemBestValue ret=f1 state=wip
+// D3FN 00A6DCF0 ItemBestValue ret=f1
 // USqex03ItemManager slot 0x174 (manager, kind): the largest value (4 of the 8-byte entries at 0x78, count 0x7C) over
 // the items whose record (0x40 -> 0x74, 36 bytes, -> 0xC -> 0x44 -> 0x8C, 84 bytes) has, for the kind (0..3), a
 // field above the constant at 0008B6F0 (0x18/0x1C, 0x20/0x24, 0x28/0x2C, 0x30/0x34/0x38; the last one taken on a

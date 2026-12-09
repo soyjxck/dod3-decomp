@@ -1,4 +1,4 @@
-// D3FN 0070E26C MeshMaterialProxies ret=none depth=2 state=wip
+// D3FN 0070E26C MeshMaterialProxies ret=none depth=2
 // vt_016D0328 slot 0x20 (scene proxy, -, -, -, frame) (render thread): with flag 0x40000000 of 0x4 and a frame not yet
 // done (0x148), and no 0xEC: for each element of the mesh's LOD (0x14C -> 0x3C -> 0: count 0xE8, 64-byte sections at
 // 0xE4) two 172-byte entries, from the arrays at 0x170 and 0x17C (counts 0x174/0x180, max 0x178/0x184; a missing one

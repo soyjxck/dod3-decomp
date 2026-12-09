@@ -1,4 +1,4 @@
-// D3FN 002E6FFC DofTriovizEnabled ret=r3 depth=2 state=wip
+// D3FN 002E6FFC DofTriovizEnabled ret=r3 depth=2
 // UDOFEffect slot 0x128 (effect, ...): with the stereo effect at 01A12DC8 set, whether 004E2940 (the arguments passed
 // on) is set, else 0.
 // D3ALSO 004E2940

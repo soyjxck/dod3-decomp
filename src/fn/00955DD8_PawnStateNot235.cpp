@@ -1,4 +1,4 @@
-// D3FN 00955DD8 PawnStateNot235 ret=r3 depth=2 state=wip
+// D3FN 00955DD8 PawnStateNot235 ret=r3 depth=2
 // ASqex03GamePawn slot 0x7C8 (21 classes): 0 unless bit 0x20 of its class data's 0x47C (0x460) is set; then 1 when its
 // slot 0x574 answers anything but 235.
 #include "cpu/decomp.h"

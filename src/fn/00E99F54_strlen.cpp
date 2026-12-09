@@ -1,4 +1,4 @@
-// D3FN 00E99F54 strlen ret=r3 depth=1 state=wip
+// D3FN 00E99F54 strlen ret=r3 depth=1
 // The number of bytes before the zero (206 callers): the C library's strlen (bytes up to an 8-byte boundary, then
 // 8-byte words with the zero-byte test); any correct strlen gives the same count.
 #include "cpu/decomp.h"

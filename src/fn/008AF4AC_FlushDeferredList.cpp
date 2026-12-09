@@ -1,4 +1,4 @@
-// D3FN 008AF4AC FlushDeferredList ret=none depth=2 state=wip
+// D3FN 008AF4AC FlushDeferredList ret=none depth=2
 // (5 callers): of the two lists at 01A54D30 (12 bytes each: data, count, max; entries { object, kind, flags }) the one
 // not current (1 - the index at 0199E7C4), each entry handed on: flag 0x80000000 to 0015A244 (manager (0199E594)'s
 // 0x38, object), flag 0x40000000 nowhere, else to virtual slot 1 of the manager's 0x34 (kind 0) or 0x2C (object);

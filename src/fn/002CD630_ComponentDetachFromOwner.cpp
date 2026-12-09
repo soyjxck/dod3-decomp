@@ -1,4 +1,4 @@
-// D3FN 002CD630 ComponentDetachFromOwner ret=none depth=2 state=wip
+// D3FN 002CD630 ComponentDetachFromOwner ret=none depth=2
 // UActorComponent slot 0x134 (8 classes, 12 callers): the attached flag (top bit of 0x50) cleared, then the component
 // removed from its owner's (0x4C) component array (0x48, count 0x4C) with TArray::RemoveItem's run compaction: runs
 // of other entries moved down with appMemmove (00E979D0) where they must move, the count set to what is left.

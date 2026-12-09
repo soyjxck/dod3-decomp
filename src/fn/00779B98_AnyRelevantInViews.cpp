@@ -1,4 +1,4 @@
-// D3FN 00779B98 AnyRelevantInViews ret=r3 state=wip
+// D3FN 00779B98 AnyRelevantInViews ret=r3
 // (a, c, mode) (3 callers): 1 when some item of a's entry c->0x118 (36-byte entries at a->0x64: list 0xC, count 0x10)
 // is relevant in some view of a's views (4,256 bytes each at 0x58, count 0x5C): the item belongs to no view or to that
 // one (item 0x58), passes the mode's test (bit 25/24/23/22 of its flag word in the view's 156-byte entry c->0x118 at

@@ -1,4 +1,4 @@
-// D3FN 00656CE8 CanUseSpecial ret=r3 depth=2 state=wip
+// D3FN 00656CE8 CanUseSpecial ret=r3 depth=2
 // (object) (3 callers): 1 when it has a record (0x50) with 0x40 set, 005E54E8 (object, 0) finds something, that
 // thing (asked again) has flag 0x800000 of 0x330, and the word at 019BD6EC is 0; else 0.
 #include "cpu/decomp.h"

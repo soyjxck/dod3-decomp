@@ -1,4 +1,4 @@
-// D3FN 0097C5F0 PawnActionKind23 ret=r3 state=wip
+// D3FN 0097C5F0 PawnActionKind23 ret=r3
 // ASqex03GamePawn slot 0xA34: 1 when its action (0x5EC) has kind (byte 0x138) 2 or 3, else 0.
 #include "cpu/decomp.h"
 

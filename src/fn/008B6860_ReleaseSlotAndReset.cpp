@@ -1,4 +1,4 @@
-// D3FN 008B6860 ReleaseSlotAndReset ret=none depth=2 state=wip
+// D3FN 008B6860 ReleaseSlotAndReset ret=none depth=2
 // (handle) (2 callers): as 008B6C7C (the owner's slot cleared, the handle's owner, index and 0x10 cleared), then two
 // GCM states with 1 on the context at 01AC3E38 (00E1E2F8, 00E1E264).
 // D3ALSO 00E1E2F8 00E1E264

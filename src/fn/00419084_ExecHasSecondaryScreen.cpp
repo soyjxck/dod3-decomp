@@ -1,4 +1,4 @@
-// D3FN 00419084 ExecHasSecondaryScreen ret=none depth=2 state=wip
+// D3FN 00419084 ExecHasSecondaryScreen ret=none depth=2
 // UGameEngine::execHasSecondaryScreenActive (-, stack, result): P_FINISH; *result = 1 when GEngine (01999164) casts
 // to UGameEngine (the class at 019994BC, filled on first use by 00261AA8 ('Engine') and 002618F8; d3/cast.h) and its
 // 0x75C is above 0, else 0.

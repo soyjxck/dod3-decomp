@@ -1,4 +1,4 @@
-// D3FN 00207A88 MaterialInstanceParentSlot1B0 ret=r3 depth=2 state=wip
+// D3FN 00207A88 MaterialInstanceParentSlot1B0 ret=r3 depth=2
 // UMaterialInstance slot 0x1B0 (2 classes): its parent's (0x1D0) slot 0x1B0, or 0 without a parent.
 #include "cpu/decomp.h"
 

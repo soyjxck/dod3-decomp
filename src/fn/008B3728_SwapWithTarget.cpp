@@ -1,4 +1,4 @@
-// D3FN 008B3728 SwapWithTarget ret=none state=wip
+// D3FN 008B3728 SwapWithTarget ret=none
 // (object) (3 callers): with a target (0x38): the target's 0xC and 0x34 take the object's 0xC, and the object's 0xC
 // and 0x34 swap (0xC read again after the target's store, as in the original).
 #include "cpu/decomp.h"

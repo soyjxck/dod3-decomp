@@ -1,4 +1,4 @@
-// D3FN 007A6508 ParticleUnitDirection ret=none state=wip
+// D3FN 007A6508 ParticleUnitDirection ret=none
 // UParticleModuleLocationPrimitiveBase slot 0x198 (5 classes) (module, -, out, stream or 0): three appSRand values
 // (seed = seed * 0x0BB38435 + 0x3619636B, as floats in [1, 2), less their fctidz truncation) from the global seed
 // (019BD6A0) or the stream's, the last seed stored back; each axis (x, y, z from the first, second, third) by the

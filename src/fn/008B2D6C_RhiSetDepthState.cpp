@@ -1,4 +1,4 @@
-// D3FN 008B2D6C RhiSetDepthState ret=none state=wip
+// D3FN 008B2D6C RhiSetDepthState ret=none
 // RHISetDepthState (state) (41 callers, render thread): the words of its three GCM setters written in place (d3/gcm.h;
 // room for all tested first, else the lifted body, callbacks and all): depth test 0x0A74 (state's 8), depth func
 // 0x0A6C (its halfword 0x10), depth mask 0x0A70 (its 0xC).

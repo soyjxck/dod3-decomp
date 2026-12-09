@@ -1,4 +1,4 @@
-// D3FN 00938048 PawnApproachValue ret=none depth=2 state=wip
+// D3FN 00938048 PawnApproachValue ret=none depth=2
 // ASqex03GamePawn slot 0x5E4: the value at 0x108C approaches its target (0x1090). While they are at least the constant
 // at 0093803C apart: with the top bit of 0x10A4 it moves by speed (0x1094) * time step (0x51C), fused, and stops at the
 // target; without it, it becomes the target. Once close: that bit is cleared, and a timer (0x109C) above the constant

@@ -1,4 +1,4 @@
-// D3FN 008B3130 RhiSetViewport ret=none depth=2 state=wip
+// D3FN 008B3130 RhiSetViewport ret=none depth=2
 // RHISetViewport (x0, y0, -, x1, y1, f1 = min z, f2 = max z) (47 callers, render thread): the viewport kept (x0 at
 // 01A2A5B4/C8, y0 at B8/CC, width at BC/D0, height at C0/D4, min z at 01A2A5C4, max z at 0199E758), then
 // cellGcmSetViewport (00E20418: the context at 01AC3E38, the four as halfwords, min, max, scale { width * c0, height *

@@ -1,4 +1,4 @@
-// D3FN 0092DBE0 AnyEffectReady ret=r3 state=wip
+// D3FN 0092DBE0 AnyEffectReady ret=r3
 // USqex03AnimNotifyPlayParticleEffect slot (notify): 1 with 0x3C set or any 12-byte entry of the array at 0xA8
 // (count 0xAC) with its 8 set, else 0.
 #include "cpu/decomp.h"

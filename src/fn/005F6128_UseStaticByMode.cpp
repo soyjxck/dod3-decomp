@@ -1,4 +1,4 @@
-// D3FN 005F6128 UseStaticByMode ret=r3 depth=2 state=wip
+// D3FN 005F6128 UseStaticByMode ret=r3 depth=2
 // (mode) (1 caller): one of seven static objects by the mode (0; 1, 6, 7; 2, 8, 9; 3; 4; 5; 10), made on first use
 // (d3/static_object.h), then 008B25D0 (its word at 0x14). Other modes do nothing.
 // D3ALSO 002684C4 008B25D0

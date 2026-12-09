@@ -1,4 +1,4 @@
-// D3FN 00FD6548 MaterialVectorValue ret=r3 depth=2 state=wip
+// D3FN 00FD6548 MaterialVectorValue ret=r3 depth=2
 // UMaterial slot 0x4, its render proxy's GetVectorValue (proxy, name, &out, context): the name kept in the caller's
 // parameter area (entry + 0x38); with the material (0x58)'s slot 0x190 (2) resource whose 0x68 is set, the name
 // at 001837C8 gives GEngine's (01999164) vector at 0x5DC (floats through the FPU) and 1, any other 0; else the

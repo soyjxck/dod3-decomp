@@ -1,4 +1,4 @@
-// D3FN 0095E080 PawnAttackParams ret=r3 state=wip
+// D3FN 0095E080 PawnAttackParams ret=r3
 // (pawn) (1 caller): the address of its 212-byte parameter entry in the class data's table (0x460 -> 0x3E8 -> 0x50):
 // the override byte at 0x842 when set, else the current form's (0x455; 196-byte entries at 0x460 -> 0x398 -> 0xC8)
 // index at 0xA4.

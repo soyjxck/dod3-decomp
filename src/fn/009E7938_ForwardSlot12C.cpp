@@ -1,4 +1,4 @@
-// D3FN 009E7938 ForwardSlot12C ret=r3 depth=2 state=wip
+// D3FN 009E7938 ForwardSlot12C ret=r3 depth=2
 // (slot 0x158 of vtable 0173E270) (object, byte): the byte passed on to slot 0x12C of the object at 0xDC.
 #include "cpu/decomp.h"
 

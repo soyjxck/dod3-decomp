@@ -1,4 +1,4 @@
-// D3FN 0092230C TrackMissionFlag3 ret=r3 state=wip
+// D3FN 0092230C TrackMissionFlag3 ret=r3
 // USqex03MatineeInterpTrack_RtpeBasePosture slot 0x3E0: 1 when its class data's (0x438) current mission (index 0x40
 // into 0x148 -> 0x218, 256-byte entries) has its byte at 3 set; else 0, also without class data.
 #include "cpu/decomp.h"

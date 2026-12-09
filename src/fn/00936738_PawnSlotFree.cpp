@@ -1,4 +1,4 @@
-// D3FN 00936738 PawnSlotFree ret=r3 state=wip
+// D3FN 00936738 PawnSlotFree ret=r3
 // ASqex03GamePawn: is the object in the current slot (the slot's index at 0x60C, the objects from 0x604) free to use?
 // 0 when there is none or the pawn's flag word at 0x610 has bit 30; else 1 when the object's word at 0xC0 has its top
 // bit clear.

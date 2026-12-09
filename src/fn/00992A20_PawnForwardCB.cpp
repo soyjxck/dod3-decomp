@@ -1,4 +1,4 @@
-// D3FN 00992A20 PawnForwardCB ret=r3 depth=2 state=wip
+// D3FN 00992A20 PawnForwardCB ret=r3 depth=2
 // ASqex03GamePawn slot 0xCBC (21 classes): its helper's (0x2B7C) slot 0x130, or 0 without a helper.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 01140468 RotatorEquals ret=r3 state=wip
+// D3FN 01140468 RotatorEquals ret=r3
 // (a, b) (2 callers): 1 when the three words (a rotator's pitch, yaw, roll) are equal, else 0.
 #include "cpu/decomp.h"
 

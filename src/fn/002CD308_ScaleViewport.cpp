@@ -1,4 +1,4 @@
-// D3FN 002CD308 ScaleViewport ret=none state=wip
+// D3FN 002CD308 ScaleViewport ret=none
 // (object, &x, &y, &width, &height) (1 caller): unless the screen scale at 01A130E0 equals the constant at 002CD2F4 or
 // the object's 0x420 is set: with s = that scale * the constant at 002CD2F8 clamped to [002CD2FC, 002CD300] (fsel in
 // double), width and height become (int)(s * them) (fctiwz, saturating as the lifter does), at least 1, and x and y

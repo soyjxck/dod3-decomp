@@ -1,4 +1,4 @@
-// D3FN 0120FE80 SetPixelParamsPow ret=f1 depth=2 state=wip
+// D3FN 0120FE80 SetPixelParamsPow ret=f1 depth=2
 // (parameters, info, -, mode, f1 = value) (1 caller, render thread): the value kept in the frame at 0x80; with a
 // texture parameter (0x66) the info's 0x20 = the double at 019BD690 and 008B5308 (shader 0x30, 0x64, 0, info's 0x18,
 // 0x14, 0, f1..f3 = the constants c0, c1, c1 at 0120F210; a ninth argument 0 at 0x70); then pixel shader values through

@@ -1,4 +1,4 @@
-// D3FN 00989E78 WrapAngle ret=f1 state=wip
+// D3FN 00989E78 WrapAngle ret=f1
 // ASqex03GamePawn slot 0xBCC (angle): brought into [-pi, pi] by steps of 2 pi (the doubles at 00989E60), each step
 // done in double and rounded to float, in the original's loop of two steps per test (which a NaN leaves after two).
 // An angle already in range comes back as it came.

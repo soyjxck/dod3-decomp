@@ -1,4 +1,4 @@
-// D3FN 002E1A48 ActorComponentsBox ret=none depth=2 state=wip
+// D3FN 002E1A48 ActorComponentsBox ret=none depth=2
 // AActor::GetComponentsBoundingBox (slot 0x1BC of AActor and 224 more classes) (&out box, actor, non-colliding too):
 // an FBox in the frame at 0x70 (min, max, valid byte at 0x88) grows by each attached (0x50 0x80000000) primitive
 // component (IsA the class at 01990DD4, registered on first use: 00166098 ('Engine'), 00165FEC) of the actor's list

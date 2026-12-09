@@ -1,4 +1,4 @@
-// D3FN 010BA670 AddOffsetsAndUpdate ret=none depth=2 state=wip
+// D3FN 010BA670 AddOffsetsAndUpdate ret=none depth=2
 // (slot 0x30 of vtable 01677108) (object, other): unless bit 0x40000000 of other's 0x14 is set, other's component
 // (0x10) gains the object's 0xC0..0xCC at 0x98..0xA4 and its 0x2C8..0x2D4 at 0xA8..0xB4 (fadds), then 006AF9F4
 // (component, component, object). The pair of 010BA72C.

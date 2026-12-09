@@ -1,4 +1,4 @@
-// D3FN 00266888 AllowDebugViewmode ret=r3 depth=2 state=wip
+// D3FN 00266888 AllowDebugViewmode ret=r3 depth=2
 // (view mode) (18 callers): 0 while any of the bits 2946 of 019BD6C4 is set; the config flag Engine.Engine
 // bAllowDebugViewmodesOnConsoles (0199966C) is read once through 00099094 (GConfig 0197FF94, file 01980A80; done flag
 // 01999670); with it 1; else 0 for modes 1, 2 and 7, else 1 (the original's 000197C4 returns 8).

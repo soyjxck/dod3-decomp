@@ -1,4 +1,4 @@
-// D3FN 009DD5B0 WidgetsForward15C ret=none depth=2 state=wip
+// D3FN 009DD5B0 WidgetsForward15C ret=none depth=2
 // vt_0173BE18 slot 0x154 (self, x): slot 0x15C (x) of 01450CC0 (self's 0xB4 -> 0x4) and of 01450498 (0xB4 -> 0x50),
 // each when set.
 // D3ALSO 01450CC0 01450498

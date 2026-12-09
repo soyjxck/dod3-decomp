@@ -1,4 +1,4 @@
-// D3FN 00539B48 DrawDebugOwner ret=none depth=2 state=wip
+// D3FN 00539B48 DrawDebugOwner ret=none depth=2
 // (slot 0x8 of vtable 016A30D0): with 0xDC set, 00538B30 (its 4, the game's (0199B880) 0x160 + 472 or 0, colour
 // 0xFF00FFFF, 1, 01A1C660).
 // D3ALSO 00538B30

@@ -1,4 +1,4 @@
-// D3FN 00E2453C StartVectorBlend ret=none depth=2 state=wip
+// D3FN 00E2453C StartVectorBlend ret=none depth=2
 // (blend, &target) (2 callers): the vector form of 00E24420. Unless the target equals the current vector (0xDC..0xE4):
 // the target kept at 0xAF0, the half-way vector (current + target) * the TOC's float at -0x1F7C at 0xAFC, the start
 // time (0xABC) at 0xB08, the current vector at 0xB10, and the end time at 0xB0C = start + ((dot * c + c) + d) * (len -

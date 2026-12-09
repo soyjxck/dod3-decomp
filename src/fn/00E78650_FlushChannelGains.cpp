@@ -1,4 +1,4 @@
-// D3FN 00E78650 FlushChannelGains ret=none depth=2 state=wip
+// D3FN 00E78650 FlushChannelGains ret=none depth=2
 // (gains, target) (4 callers): when marked (byte 0), the gains are handed to 00AB8A70 (target, ...): one channel as
 // (1, 0, gains + 8), two as (0, 0, + 8) and (0, 1, + 40), more each (0, i, + 8 + 32 i); then the mark cleared and the
 // 64 floats from 8 reset to 1.

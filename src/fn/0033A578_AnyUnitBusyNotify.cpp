@@ -1,4 +1,4 @@
-// D3FN 0033A578 AnyUnitBusyNotify ret=none depth=2 state=wip
+// D3FN 0033A578 AnyUnitBusyNotify ret=none depth=2
 // (owner) (1 caller): when any 4256-byte entry of the owner's array (0x58, count 0x5C) has its 0x508 set and the
 // object at 01A130FC is there, 00762AC8 (01A247F0).
 // D3ALSO 00762AC8

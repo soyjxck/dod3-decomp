@@ -1,4 +1,4 @@
-// D3FN 00262BFC IsOwningThread ret=r3 depth=2 state=wip
+// D3FN 00262BFC IsOwningThread ret=r3 depth=2
 // (12 callers): 1 when the global at 019BD74C is 0, or the thread's id (thread-local: r13 - 0x6EF8, set up first by
 // 008AEF04 when r13 - 0x6EEC is 0) is the one at 019BD748; else 0.
 // D3ALSO 008AEF04

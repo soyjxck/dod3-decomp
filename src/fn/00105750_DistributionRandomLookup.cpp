@@ -1,4 +1,4 @@
-// D3FN 00105750 DistributionRandomLookup ret=none state=wip
+// D3FN 00105750 DistributionRandomLookup ret=none
 // (lookup table, -, out, random stream, f1 = time) (1 caller): a uniform distribution's value from its lookup table
 // (values 4, count 8, values per entry byte 3, time scale 0x10, bias 0x14): the time made an index (fctiwz, at least
 // 0) and a fraction, the two entries around it (each clamped to the last) interpolated for their min and max, and

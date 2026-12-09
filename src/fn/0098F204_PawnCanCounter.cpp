@@ -1,4 +1,4 @@
-// D3FN 0098F204 PawnCanCounter ret=r3 state=wip
+// D3FN 0098F204 PawnCanCounter ret=r3
 // ASqex03GamePawn slot 0xC68: 0 unless it has a target (0x2CC0) with a word at 0x218, an action (0x5EC), class data
 // (0x460) with 0x414 set, and the class's current mission (0x438: index 0x40 into 0x148 -> 0x218, 256-byte entries)
 // has its byte at 0xF5 clear; then 1 when bit 20 of the action's 0x14C or bit 24 of the target's 0x88 is set.

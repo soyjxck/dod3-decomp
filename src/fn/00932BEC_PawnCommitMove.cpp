@@ -1,4 +1,4 @@
-// D3FN 00932BEC PawnCommitMove ret=none depth=2 state=wip
+// D3FN 00932BEC PawnCommitMove ret=none depth=2
 // ASqex03GamePawn slot 0x534 (21 classes): with a pending move (0x678), its seven words become the current ones
 // (0x65C..), the state words cleared (two flag bits of 0x6A0 too) and its slot 0x538 called; with flag 0x80000000 of
 // 0x634 then set, 0x638 / 0x63C replace 0x660 / 0x664. Always: that flag cleared and 0x638 / 0x63C set to -1.0.

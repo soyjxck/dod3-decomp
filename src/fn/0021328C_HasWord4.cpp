@@ -1,4 +1,4 @@
-// D3FN 0021328C HasWord4 ret=r3 state=wip
+// D3FN 0021328C HasWord4 ret=r3
 // (object, other) (2 callers): 1 when the object's word at 4 is set, else 0. (The original's test of bit 0 of
 // other->0->0x18 after setting it always passes; the loads have no other effect.)
 #include "cpu/decomp.h"

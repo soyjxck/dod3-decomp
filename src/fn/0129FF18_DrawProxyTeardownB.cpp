@@ -1,4 +1,4 @@
-// D3FN 0129FF18 DrawProxyTeardownB ret=none depth=2 state=wip
+// D3FN 0129FF18 DrawProxyTeardownB ret=none depth=2
 // (object) (2 callers, render thread; 006197E8's frame object among them): d3/draw_proxy_teardown.h with vtable
 // 016CA568.
 // D3ALSO 005F6DE8 00010230

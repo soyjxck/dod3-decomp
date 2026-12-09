@@ -1,4 +1,4 @@
-// D3FN 00A4D820 BgmClampSum ret=f1 state=wip
+// D3FN 00A4D820 BgmClampSum ret=f1
 // USqex03GameBGMManager slot 0x134 (f1, f2): v = f2 + f1 (single); with k0, k1 the constants at 00089B90 and
 // 00089B94: when f2 is at most k0, v but at least k0, else v but at most k1 (fsel in double, as the lifted code).
 #include "cpu/decomp.h"

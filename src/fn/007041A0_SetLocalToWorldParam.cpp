@@ -1,4 +1,4 @@
-// D3FN 007041A0 SetLocalToWorldParam ret=none depth=2 state=wip
+// D3FN 007041A0 SetLocalToWorldParam ret=none depth=2
 // (slot 0x14 of vtable 016CFE50) (parameter, shader, object, index, view): the object's 176-byte entry `index` (at
 // 0xB0, or inline at the object), its matrix with the view's origin (0x250) added to the translation (PPC NaN steps),
 // built in the frame at 0x70 and set as a vertex shader parameter through 008B4D64 on the shader's 0x2C (register: the

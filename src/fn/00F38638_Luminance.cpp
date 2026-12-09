@@ -1,4 +1,4 @@
-// D3FN 00F38638 Luminance ret=f1 state=wip
+// D3FN 00F38638 Luminance ret=f1
 // (colour) (1 caller): the colour's dot with the weights at 00102FE8 (g first, then r, then b, in the original's fused
 // order).
 #include "cpu/decomp.h"

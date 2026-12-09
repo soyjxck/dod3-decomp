@@ -1,4 +1,4 @@
-// D3FN 005342EC ScaledSlot14C ret=f1 depth=2 state=wip
+// D3FN 005342EC ScaledSlot14C ret=f1 depth=2
 // (object) (4 callers): its virtual slot 0x14C's float times the scale at 0x448 (fmuls).
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"

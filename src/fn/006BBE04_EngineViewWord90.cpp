@@ -1,4 +1,4 @@
-// D3FN 006BBE04 EngineViewWord90 ret=r3 state=wip
+// D3FN 006BBE04 EngineViewWord90 ret=r3
 // The word at 0x90 of the engine's (01999164) 0x4C0 -> 0x5C, or 0 where a link is missing.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 01190DB4 IntMapFindRef ret=r3 state=wip
+// D3FN 01190DB4 IntMapFindRef ret=r3
 // TMap<word, word>::FindRef (map, key) (1 caller): the value for the key (its own hash; d3/map_fixed_key.h), or 0.
 #include "d3/map_fixed_key.h"
 

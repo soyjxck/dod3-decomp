@@ -1,4 +1,4 @@
-// D3FN 00A6A88C MissionValue ret=r3 state=wip
+// D3FN 00A6A88C MissionValue ret=r3
 // USqex03MissionManager slot 0x19C (manager, index): the signed word `index` (0..5, and below the count at 0x1C8) of
 // the array at 0x1C4; else 0.
 #include "cpu/decomp.h"

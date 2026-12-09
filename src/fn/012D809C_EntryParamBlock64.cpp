@@ -1,4 +1,4 @@
-// D3FN 012D809C EntryParamBlock64 ret=none depth=2 state=wip
+// D3FN 012D809C EntryParamBlock64 ret=none depth=2
 // vt_016BF1D8 slot 0x4 (&out, param) (render thread): with the param's index (0x1C) within its owner's (0x18) list
 // (0x224, 44-byte entries, count 0x228) and the entry's object (0x18), that object's reference count (0x14) is raised
 // and lowered (slot 0x2C at 0) and its slot 0x18 (&frame 0xB0, object) makes a 64-byte block, moved to the frame at

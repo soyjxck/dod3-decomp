@@ -1,4 +1,4 @@
-// D3FN 000B43A4 RingReadable ret=r3 state=wip
+// D3FN 000B43A4 RingReadable ret=r3
 // (ring, &start, &bytes): the render command ring's reader (the rendering thread): what can be read now. The writer's
 // position (8) is read before the reader's own (0x10), with the original's lwsync between them. When the reader is at
 // the end of the used part (4) behind the writer, it goes back to the start (0). 1 and { position, bytes up to the

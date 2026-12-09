@@ -1,4 +1,4 @@
-// D3FN 009233E8 MatineePostureIndex ret=r3 state=wip
+// D3FN 009233E8 MatineePostureIndex ret=r3
 // USqex03MatineeInterpTrack_RtpeBasePosture (track, base, count): with a negative count the owner's (0x438) 0x40; -1
 // when that is negative or above 47; else base + 5 * the number of the first count entries (256 bytes each, at
 // 0x438 -> 0x148 -> 0x218) with a word at 0x80. Sign-extended.

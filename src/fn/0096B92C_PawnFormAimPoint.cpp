@@ -1,4 +1,4 @@
-// D3FN 0096B92C PawnFormAimPoint ret=none state=wip
+// D3FN 0096B92C PawnFormAimPoint ret=none
 // ASqex03GamePawn slot 0x9B8 (out, pawn): the point at 0x58C when flag 0x20000 of 0x520 is set and the current form's
 // entry (0x460 -> 0x398 -> 0xC8, 196 bytes by the byte 0x455) has no byte above 0 at 0x8C; else its location (0x54).
 #include "cpu/decomp.h"

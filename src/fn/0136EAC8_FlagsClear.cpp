@@ -1,4 +1,4 @@
-// D3FN 0136EAC8 FlagsClear ret=r3 state=wip
+// D3FN 0136EAC8 FlagsClear ret=r3
 // (slot 0xC of vtable 016D1780) (this): 1 when the 64-bit flags at this - 0x34 share no bit with the mask at
 // 0108B340, else 0.
 #include "cpu/decomp.h"

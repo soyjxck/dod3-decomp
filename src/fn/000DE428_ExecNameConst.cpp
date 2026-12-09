@@ -1,4 +1,4 @@
-// D3FN 000DE428 ExecNameConst ret=none state=wip
+// D3FN 000DE428 ExecNameConst ret=none
 // UObject::execNameConst (script opcode 0x21) (object, stack, result): the 8-byte FName at the stack's code pointer
 // (0x18; read a byte at a time, as it need not be aligned) to the result, and the code pointer moved past it.
 #include "cpu/decomp.h"

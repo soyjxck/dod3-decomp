@@ -1,4 +1,4 @@
-// D3FN 003220C0 PropagateChildScale ret=none depth=2 state=wip
+// D3FN 003220C0 PropagateChildScale ret=none depth=2
 // (owner, node, parent data) (2 callers, itself one of them): for each child key of the node (64-bit keys at 0x5C,
 // count 0x60 read each time), the child object from the owner's first map (20-byte pairs at 0xF8 { key, value 8,
 // next 0xC }, heads 0x12C or inline 0x128, size 0x130) and its data from the second (48-byte elements at 0x1AC { key,

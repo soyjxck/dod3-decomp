@@ -1,4 +1,4 @@
-// D3FN 0063F5D0 SetFourBytes60 ret=none state=wip
+// D3FN 0063F5D0 SetFourBytes60 ret=none
 // (object, a, b, c, d) (3 callers): the bytes 0x61, 0x62, 0x63 and 0x60 set to a, b, c and d.
 #include "cpu/decomp.h"
 

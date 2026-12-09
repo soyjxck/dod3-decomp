@@ -1,4 +1,4 @@
-// D3FN 006C0E04 IsAxisName ret=r3 state=wip
+// D3FN 006C0E04 IsAxisName ret=r3
 // UPlayerInput slot 0x15C (input): 1 when the name at 0x11C is one of 34 names kept at 01A17590..01A17700 (offsets
 // below, as the original compares them), else 0.
 #include "cpu/decomp.h"

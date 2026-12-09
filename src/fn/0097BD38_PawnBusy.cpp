@@ -1,4 +1,4 @@
-// D3FN 0097BD38 PawnBusy ret=r3 state=wip
+// D3FN 0097BD38 PawnBusy ret=r3
 // ASqex03GamePawn slot 0xA00: 1 when its flags (0x520) have bit 20, or its action (0x5EC) has bit 0 at 0x148; else 0.
 #include "cpu/decomp.h"
 

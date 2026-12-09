@@ -1,4 +1,4 @@
-// D3FN 005323BC KindIsZeroOrTwo ret=r3 state=wip
+// D3FN 005323BC KindIsZeroOrTwo ret=r3
 // (-, kind) (9 callers): 1 when the kind's low byte is 0 or 2, else 0.
 #include "cpu/decomp.h"
 

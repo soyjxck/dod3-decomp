@@ -1,4 +1,4 @@
-// D3FN 00A3738C AIManagerTotal ret=r3 state=wip
+// D3FN 00A3738C AIManagerTotal ret=r3
 // ASqex03AIManager slot 0x3A8: the cached total at 0x1F0, or, while it is -1, the sum of the positive counts at
 // 0x1E0..0x1EC, cached and returned.
 #include "cpu/decomp.h"

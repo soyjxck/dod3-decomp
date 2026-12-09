@@ -1,4 +1,4 @@
-// D3FN 0060BBC4 TrackPrimitive ret=none depth=2 state=wip
+// D3FN 0060BBC4 TrackPrimitive ret=none depth=2
 // (proxy, -, removing) (3 callers): for a proxy whose primitive (4) and scene info (8) are set and whose primitive has
 // bit 26 of 0x74: when adding, the proxy is appended to the global array at 01A2242C (TArray growth as the engine
 // does it: CalculateSlack 00010390 (count, max, 4) and appRealloc (data, max * 4, 8)); when removing, the 96-byte

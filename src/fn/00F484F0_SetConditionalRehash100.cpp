@@ -1,4 +1,4 @@
-// D3FN 00F484F0 SetConditionalRehash100 ret=r3 depth=2 state=wip
+// D3FN 00F484F0 SetConditionalRehash100 ret=r3 depth=2
 // TSet::ConditionalRehash (set, hashed elements, allow shrinking) (32 callers) for 100-byte elements keyed by two
 // words (UE3's pointer hash of words 0x20 then 0x1C, as 00F47F78 finds them; hash next 0x5C, hash index 0x60):
 // d3/tset.h's conditional_rehash in a 0xC0 frame.

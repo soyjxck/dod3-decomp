@@ -1,4 +1,4 @@
-// D3FN 0097FD48 PawnPointAhead ret=r3 depth=2 state=wip
+// D3FN 0097FD48 PawnPointAhead ret=r3 depth=2
 // ASqex03GamePawn slot 0xAA0 (pawn, out, f1 = distance): 0 unless the distance is above the constant at 003AFC70 and
 // the pawn has a body (0x13C8); then out = the body's location (0x54) + its facing (0x1164, or the class data's 0x414
 // -> 0x84C in forms 1/2/3/6 when bit 0x8 of its 0x47C is set) normalised (frsqrte and three Newton steps; with no

@@ -1,4 +1,4 @@
-// D3FN 00FF4FB0 CastEngineClass ret=r3 depth=2 state=wip
+// D3FN 00FF4FB0 CastEngineClass ret=r3 depth=2
 // Cast<> (object) (1 caller) to the Engine class whose pointer is kept at 0199B03C: filled on first use by 004B3C88
 // ('Engine', 01634960) and 004B3BDC; then d3/cast.h. 0 for no object.
 // D3ALSO 004B3C88 004B3BDC

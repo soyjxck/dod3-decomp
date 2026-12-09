@@ -1,4 +1,4 @@
-// D3FN 0135E24C InitRenderNode ret=none state=wip
+// D3FN 0135E24C InitRenderNode ret=none
 // A constructor (object, owner, b, &pair, four flags) (1 caller): vtable 016CACB8, the owner at 4 and 8, b at 0xC, the
 // pair at 0x10, -1 at 0x1C, the word at 01991268 / 4 at 0x50, the one at 01991264 / 48 (at most 0xFFFF) at 0x54, a run
 // of words zero (0x20..0x4C, 0xA8..0xB0, 0x180, 0x190, 0x194, 0x1A0..0x1A8, 0x1B0..0x1B8), and in 0x1BC the top five

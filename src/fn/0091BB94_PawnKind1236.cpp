@@ -1,4 +1,4 @@
-// D3FN 0091BB94 PawnKind1236 ret=r3 state=wip
+// D3FN 0091BB94 PawnKind1236 ret=r3
 // (pawn) (3 callers): 1 when its kind byte (0x5E0) is 1, 2, 3 or 6, else 0.
 #include "cpu/decomp.h"
 

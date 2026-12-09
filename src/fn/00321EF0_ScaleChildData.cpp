@@ -1,4 +1,4 @@
-// D3FN 00321EF0 ScaleChildData ret=none depth=2 state=wip
+// D3FN 00321EF0 ScaleChildData ret=none depth=2
 // (owner) (2 callers): for each 28-byte entry of the owner's node (0x230: entries 0x68, count 0x6C, both read each
 // time): with the entry's top bit of 0x14, 00321C88 (owner, entry, entry + 4); otherwise the entry's 64-bit key (4) is
 // looked up in the owner's second map (48-byte elements at 0x1AC { key, data 8, next 0x28 }, heads 0x1E0 or inline

@@ -1,4 +1,4 @@
-// D3FN 010BA72C SubtractOffsetsAndUpdate ret=none depth=2 state=wip
+// D3FN 010BA72C SubtractOffsetsAndUpdate ret=none depth=2
 // (slot 0x2C of vtable 01677108) (object, other): unless bit 30 of other's 0x14 is set, other's component (0x10) has
 // the object's two vectors subtracted from its own: 0x98..0xA4 less the object's 0xC0..0xCC, 0xA8..0xB4 less its
 // 0x2C8..0x2D4 (PPC NaN steps); then 006AF9F4 (component).

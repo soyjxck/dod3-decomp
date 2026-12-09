@@ -1,4 +1,4 @@
-// D3FN 001B22BC DirLightNegDir ret=none state=wip
+// D3FN 001B22BC DirLightNegDir ret=none
 // UDirectionalLightComponent slot 0x168 (out, light): out = -(direction (0x68, 0x78, 0x88) * 0x168), w 0 (fmuls,
 // fneg).
 #include "cpu/decomp.h"

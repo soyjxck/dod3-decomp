@@ -1,4 +1,4 @@
-// D3FN 00FBDE88 DepthRangeParams ret=r3 state=wip
+// D3FN 00FBDE88 DepthRangeParams ret=r3
 // (component, out): from the component's distance at 0x2C4 (d) and the constants at 00FBDE78 (1.5, 0.1, 1, 0):
 // out = { d*1.5 - d*0.1, 1 / (d*1.5 - that) }, each difference one fused step. Returns 1 when d is above 0 and the
 // count at 0x2C8 is above 0, else 0. (Slot 0x68 of vtable 01652CC4.)

@@ -1,4 +1,4 @@
-// D3FN 00600F20 DrawDenormalizedQuad ret=none depth=2 state=wip
+// D3FN 00600F20 DrawDenormalizedQuad ret=none depth=2
 // DrawDenormalizedQuad (f1..f8 = X, Y, SizeX, SizeY, U, V, SizeU, SizeV, f9 = Z; target width/height and texture
 // width/height as the 9th..12th arguments, words at the caller's entry + 0x74/7C/84/8C): four 32-byte vertices in the
 // frame at 0x70 ({ x, y, z, 1 } then { u, v }), each moved to clip space: x = (x - GPixelCenterOffset (01991254)) * c1

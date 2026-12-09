@@ -1,4 +1,4 @@
-// D3FN 0017F3D0 ComponentOwnerFlag ret=r3 state=wip
+// D3FN 0017F3D0 ComponentOwnerFlag ret=r3
 // (component): 0 unless its flags at 0x12C have bit 28; then 1 when it has no owner (0x4C) or the owner's flags at
 // 0xB0 have bit 3, else 0.
 #include "cpu/decomp.h"

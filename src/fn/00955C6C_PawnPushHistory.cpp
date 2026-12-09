@@ -1,4 +1,4 @@
-// D3FN 00955C6C PawnPushHistory ret=none state=wip
+// D3FN 00955C6C PawnPushHistory ret=none
 // ASqex03GamePawn slot 0x7C0 (pawn, vector): four three-deep histories shifted by one, oldest dropped: location
 // (0x54 -> 0x1170), rotation (0x60 -> 0x1194), the vector at 0x538 (-> 0x11B8), and the given vector (-> 0x11DC),
 // the given vector read last as in the original. Raw block copies (slower word by word on arm64: 145 to 154 ns).

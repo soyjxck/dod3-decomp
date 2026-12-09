@@ -1,4 +1,4 @@
-// D3FN 01047A84 EmptyInlineArray12 ret=none state=wip
+// D3FN 01047A84 EmptyInlineArray12 ret=none
 // (owner): empties the 12-byte entries of its array with inline storage (data at 0x48, or kept in place at 0 when that
 // is 0; count 0x4C, room 0x50): each entry's words at 4 and 8 cleared, then count and room set to 0.
 #include "cpu/decomp.h"

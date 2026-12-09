@@ -1,4 +1,4 @@
-// D3FN 010BF4E0 AttachIfOwned ret=none state=wip
+// D3FN 010BF4E0 AttachIfOwned ret=none
 // (slot 0x30 of vtable 016771FC) (object, other): when the object has an owner (0x148) and other's component (0x10)
 // has that owner at 0x80: the component takes the object at 0xBC and, as flag 0x1000 of its 0x34, the top bit of the
 // object's 0xC70; then 006AF9F4 (component), inlined: flag 0x2000 of 0x34 set. (Dropped once as slower on arm64,

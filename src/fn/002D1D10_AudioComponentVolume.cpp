@@ -1,4 +1,4 @@
-// D3FN 002D1D10 AudioComponentVolume ret=f1 depth=2 state=wip
+// D3FN 002D1D10 AudioComponentVolume ret=f1 depth=2
 // UAudioComponent slot 0x170: the cached value at 0x98 of the object at 0x58 (0, the constant at 0008B6F0, when
 // there is no object). When the cache equals 0 and the object has an owner (0x4C), the owner's virtual 0x130 is called
 // (with the caller's TOC, as the original does) and its result cached and returned.

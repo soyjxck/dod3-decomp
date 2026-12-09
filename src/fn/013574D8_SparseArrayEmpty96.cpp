@@ -1,4 +1,4 @@
-// D3FN 013574D8 SparseArrayEmpty96 ret=none depth=2 state=wip
+// D3FN 013574D8 SparseArrayEmpty96 ret=none depth=2
 // TSparseArray::Empty (array, expected elements) (6 callers) for 96-byte elements: d3/tset.h's sparse_empty.
 // D3ALSO 0001028C 00EA3AD8
 #include "d3/tset.h"

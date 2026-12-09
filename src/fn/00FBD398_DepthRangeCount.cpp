@@ -1,4 +1,4 @@
-// D3FN 00FBD398 DepthRangeCount ret=r3 state=wip
+// D3FN 00FBD398 DepthRangeCount ret=r3
 // (slot 0x3C of vtable 01652CC4): the signed count at 0x2C8 when the distance at 0x2C4 is above the constant at
 // 0008B6F0 (0) or NaN; else 0.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 005E6478 GlobalMapFind ret=r3 state=wip
+// D3FN 005E6478 GlobalMapFind ret=r3
 // (key) (49 callers): the address of the value (4) of the pair whose key (0) is `key` in the global map at 01A1DA14
 // (32-byte pairs, next at 0x18; hash heads at +0x34 or inline at +0x30, size +0x38; the hash is the key itself); 0
 // when it is missing.

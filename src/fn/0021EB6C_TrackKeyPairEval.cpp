@@ -1,4 +1,4 @@
-// D3FN 0021EB6C TrackKeyPairEval ret=none depth=2 state=wip
+// D3FN 0021EB6C TrackKeyPairEval ret=none depth=2
 // vt_0164EC08 slot 0x8 (-, &out, track, key, -, e, f1 = t): out's two 16-byte halves set to the vector at 01A11EC0
 // (lvx/stvx: 16-byte aligned blocks), then with t over the track's 0x68 (fdivs) and the key's pair { a, b } (0xB8, 8
 // bytes each): 0021DDD0 (out, track, a, a, b, e, t, t/len) and 0021CC40 (out, track, b, ..., e, t, t/len).

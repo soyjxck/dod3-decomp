@@ -1,4 +1,4 @@
-// D3FN 0096B790 PawnStepPosition ret=none state=wip
+// D3FN 0096B790 PawnStepPosition ret=none
 // ASqex03GamePawn slot 0x9AC: the point at 0x8F0 becomes the last one (0x858) and the step from the old last one to
 // it goes to 0x84C (PPC NaN steps).
 #include "d3/ppc_fp.h"

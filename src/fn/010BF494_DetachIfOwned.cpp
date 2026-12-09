@@ -1,4 +1,4 @@
-// D3FN 010BF494 DetachIfOwned ret=none depth=2 state=wip
+// D3FN 010BF494 DetachIfOwned ret=none depth=2
 // (slot 0x2C of vtable 016771FC) (object, other): when other's component (0x10) has the object at 0xBC, that is
 // cleared with flag 0x1000 of its 0x34, and 006AF9F4 (component) is called. The pair of 010BF4E0.
 #include "cpu/decomp.h"

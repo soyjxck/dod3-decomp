@@ -1,4 +1,4 @@
-// D3FN 012A75C0 ModeFlag ret=r3 state=wip
+// D3FN 012A75C0 ModeFlag ret=r3
 // (flags, mode) (2 callers): bit 25, 24, 23 or 22 of the word at flags for mode 0..3; 0 for any other mode.
 #include "cpu/decomp.h"
 

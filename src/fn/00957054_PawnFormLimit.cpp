@@ -1,4 +1,4 @@
-// D3FN 00957054 PawnFormLimit ret=r3 state=wip
+// D3FN 00957054 PawnFormLimit ret=r3
 // ASqex03GamePawn slot 0x7FC (21 classes): for form 1 or 2 (the byte at 0x102D) the class data's (0x5E8) count at 0xFC
 // or 0x100 when above 0, else 8.
 #include "cpu/decomp.h"

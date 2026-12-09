@@ -1,4 +1,4 @@
-// D3FN 00690124 SkelMeshSlot1EC ret=none depth=2 state=wip
+// D3FN 00690124 SkelMeshSlot1EC ret=none depth=2
 // USkeletalMeshComponent slot 0x1EC (component): with its word at 0x398 set, the base class's slot (00636B10) with
 // (component, that word).
 // D3ALSO 00636B10

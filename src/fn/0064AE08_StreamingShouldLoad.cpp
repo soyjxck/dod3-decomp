@@ -1,4 +1,4 @@
-// D3FN 0064AE08 StreamingShouldLoad ret=r3 depth=2 state=wip
+// D3FN 0064AE08 StreamingShouldLoad ret=r3 depth=2
 // ULevelStreamingAlwaysLoaded slot 0x124: bit 0x1000000 of its 0xAC when 005E54E8 (0199B880's word, 0) finds a thing
 // whose 0x434 -> 0x290 is set; else 1.
 #include "cpu/decomp.h"

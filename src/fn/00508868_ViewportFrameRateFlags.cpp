@@ -1,4 +1,4 @@
-// D3FN 00508868 ViewportFrameRateFlags ret=none depth=2 state=wip
+// D3FN 00508868 ViewportFrameRateFlags ret=none depth=2
 // UGameViewportClient slot 0x194 (client, f1 = time): with a game viewport (GEngine 01999164 -> 0x4B0): the frame time
 // = the largest of three counters (01A12A74, 01A101A4, 01A12A80) times the double at 019AD610, at least f1 when f1 is
 // above the double at 00508850; the rate = the constant at 00508858 when that is not below the time, else 0050885C over

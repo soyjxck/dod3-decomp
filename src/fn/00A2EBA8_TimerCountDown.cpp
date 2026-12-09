@@ -1,4 +1,4 @@
-// D3FN 00A2EBA8 TimerCountDown ret=r3 state=wip
+// D3FN 00A2EBA8 TimerCountDown ret=r3
 // (object): its timer (0x3A4) less the step (0x43C), the byte at 0x420 cleared; 2 while the timer is still above the
 // constant at 0008B6F0, else 0. The subtraction as the lifted fsubs computes it.
 #include "cpu/decomp.h"

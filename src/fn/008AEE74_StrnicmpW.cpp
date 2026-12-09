@@ -1,4 +1,4 @@
-// D3FN 008AEE74 StrnicmpW ret=r3 state=wip
+// D3FN 008AEE74 StrnicmpW ret=r3
 // appStrnicmp for 16-bit characters (a, b, count) (29 callers): compares at most `count` characters with a..z folded
 // to upper case; 0 when equal (both ended, or the count ran out), else the folded difference a - b.
 #include "cpu/decomp.h"

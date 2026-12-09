@@ -1,4 +1,4 @@
-// D3FN 001B88B8 ChannelPointTest ret=r3 depth=2 state=wip
+// D3FN 001B88B8 ChannelPointTest ret=r3 depth=2
 // (a, component, point) (1 caller): 0 unless the component's top bit of 0x10C is set and its channels (0x114, with
 // 0x10000000 cleared, and 0x08000000 moved up to 0x10000000 when set) share a bit below the top with a's mask (0x2C);
 // then the component's virtual 0x160 is asked with { the point, a's four words at 0x10 } built in the frame at 0x70,

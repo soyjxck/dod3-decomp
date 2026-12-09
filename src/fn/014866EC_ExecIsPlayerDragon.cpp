@@ -1,4 +1,4 @@
-// D3FN 014866EC ExecIsPlayerDragon ret=none state=wip
+// D3FN 014866EC ExecIsPlayerDragon ret=none
 // ASqex03GamePawn::execIsPlayerDragon (pawn, stack, result): the script's code pointer (0x18) past the parameter end,
 // and *result = 1 when the pawn's kind byte (0x5E0) is 2 or 3, else 0.
 #include "cpu/decomp.h"

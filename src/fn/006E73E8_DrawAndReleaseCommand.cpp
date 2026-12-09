@@ -1,4 +1,4 @@
-// D3FN 006E73E8 DrawAndReleaseCommand ret=r3 depth=2 state=wip
+// D3FN 006E73E8 DrawAndReleaseCommand ret=r3 depth=2
 // vt_016C70D0 slot 0x8, a render command's Execute (command): 005F6DE8 (object (4), object + 0x1A0, 0xC, 0x10, top bit
 // of 0x8, f1 = 0x14); with flag 8 of 0x18 the object is then torn down: its ref-counted 0x190 released (slot 1 at 0),
 // the 20-byte entries of 0x180 and the 80-byte ones of 0x88 (inline at 0x38 when 0; each with a ref-counted 0x24 and an

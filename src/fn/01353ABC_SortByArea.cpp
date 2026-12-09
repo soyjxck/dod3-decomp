@@ -1,4 +1,4 @@
-// D3FN 01353ABC SortByArea ret=none state=wip
+// D3FN 01353ABC SortByArea ret=none
 // UE3's Sort (first, count) (1 caller) over pointers: an explicit stack of ranges, ranges of up to 8 by repeated
 // maximum selection, longer ones partitioned about their middle element (swapped to the front), the smaller side pushed
 // and the larger looped on, every exchange as the original makes it. Compare(x, y) is positive when y is special (no

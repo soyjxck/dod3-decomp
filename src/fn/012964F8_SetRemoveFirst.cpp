@@ -1,4 +1,4 @@
-// D3FN 012964F8 SetRemoveFirst ret=r3 state=wip
+// D3FN 012964F8 SetRemoveFirst ret=r3
 // (set, key) (1 caller; the rendering thread, up to 0.003 ms a frame in the level runs): the first element (24 bytes
 // { key, ..., hash next 0x10, hash index 0x14 } in the sparse array at 0) whose key is `key` is unlinked from its hash
 // chain (heads at 0x34, inline at 0x30, size 0x38) and freed: it becomes the head of the free list (first free 0x28,

@@ -1,4 +1,4 @@
-// D3FN 006B0708 ForgetLightOwner ret=none state=wip
+// D3FN 006B0708 ForgetLightOwner ret=none
 // (key, holder): in the holder's object (0x10), each of the two slots at 0xC4 and 0xB8 that holds the key is cleared,
 // and for each the flag 0x2000 is set in the word at 0x34. (The second slot is compared as it was before the first
 // was cleared.)

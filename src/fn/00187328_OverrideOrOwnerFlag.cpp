@@ -1,4 +1,4 @@
-// D3FN 00187328 OverrideOrOwnerFlag ret=r3 state=wip
+// D3FN 00187328 OverrideOrOwnerFlag ret=r3
 // (slot 0xCC of vtable 0163A2A8): its word at 0xA4 when 0xA0 is set and 0x9C is 1; else bit 16 of its owner's (0xA8)
 // 0x628.
 #include "cpu/decomp.h"

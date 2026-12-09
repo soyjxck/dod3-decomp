@@ -1,4 +1,4 @@
-// D3FN 00997750 PawnCanGuard ret=r3 state=wip
+// D3FN 00997750 PawnCanGuard ret=r3
 // ASqex03GamePawn slot 0xD64: 1 when the word at 0x2C84 is set and none of these is: bit 8 of 0x524, the top bit of
 // 0x1328, bit 10 of its action's (0x5EC) 0x140, bit 18 of 0x520; else 0.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 00207AD0 MaterialInstancePhysMaterial ret=r3 depth=2 state=wip
+// D3FN 00207AD0 MaterialInstancePhysMaterial ret=r3 depth=2
 // UMaterialInstance slot 0x16C (2 classes): while its reentrancy flag (0x20000000 of 0x1E4) is set, the engine's
 // default (01999164 -> 0xE8); else its parent's (0x1D0) slot 0x16C with the flag set around the call, or without a
 // parent the engine's default (0 without an engine). The flags word is written as the original writes it. The

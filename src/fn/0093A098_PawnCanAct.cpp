@@ -1,4 +1,4 @@
-// D3FN 0093A098 PawnCanAct ret=r3 state=wip
+// D3FN 0093A098 PawnCanAct ret=r3
 // ASqex03GamePawn slot 0x630: 0 when its action (0x5EC) has bit 7 at 0x140, or its state word at 0x1070 has bit 23;
 // else 1.
 #include "cpu/decomp.h"

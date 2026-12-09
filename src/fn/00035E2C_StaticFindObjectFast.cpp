@@ -1,4 +1,4 @@
-// D3FN 00035E2C StaticFindObjectFast ret=r3 depth=2 state=wip
+// D3FN 00035E2C StaticFindObjectFast ret=r3 depth=2
 // UObject::StaticFindObjectFastInternal (class, outer, name as one 64-bit register, exact class, any package, exclusive
 // flags as 64 bits) (12 callers). With an outer: the chain of GObjHashOuter (019EC21C) at (index ^ number ^ outer >> 4)
 // & 0x7FFF, next at 0x10, the outer (0x28) required; without: GObjHash (019CC21C) at (index ^ number) & 0x7FFF, next at

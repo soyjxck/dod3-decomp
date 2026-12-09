@@ -1,4 +1,4 @@
-// D3FN 00188E40 ComponentAttachable ret=r3 state=wip
+// D3FN 00188E40 ComponentAttachable ret=r3
 // (component) (3 callers): 1 when its owner (0x4C), if any, has both top bits of 0xAC, and it has no 0x108, no flag
 // 0x400000 of 0x10C and no 0x110; else 0.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 00960B18 PawnGuardApproach ret=none depth=2 state=wip
+// D3FN 00960B18 PawnGuardApproach ret=none depth=2
 // (pawn, out) (1 caller): out's 0x94 takes the pawn's attack entry's (as 0095E080) 0x38; with flag 0x400000 of 0x844
 // the pawn's slot 0xCA4 (pawn, -, entry, f1 = the entry's 0xC8) gives a rate, and 0x8A4 (and out's 0x94) move to 0x8A4
 // + (out's 0x94 - 0x8A4) / rate. Steps as the lifted code computes them.

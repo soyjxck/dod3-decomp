@@ -1,4 +1,4 @@
-// D3FN 00187298 SortKeyOrDepth ret=r3 state=wip
+// D3FN 00187298 SortKeyOrDepth ret=r3
 // (slot 0xEC of vtable 0163A2A8): the word at 0x9C (sign-extended) when 0xA0 is set, else the byte at 0x3CC of 0xA8.
 #include "cpu/decomp.h"
 

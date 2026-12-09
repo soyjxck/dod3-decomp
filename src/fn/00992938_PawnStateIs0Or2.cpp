@@ -1,4 +1,4 @@
-// D3FN 00992938 PawnStateIs0Or2 ret=r3 depth=2 state=wip
+// D3FN 00992938 PawnStateIs0Or2 ret=r3 depth=2
 // ASqex03GamePawn slot 0xCB0: 1 when its virtual 0xCAC returns 0 or 2, else 0.
 #include "cpu/decomp.h"
 

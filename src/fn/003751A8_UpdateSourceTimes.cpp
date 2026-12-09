@@ -1,4 +1,4 @@
-// D3FN 003751A8 UpdateSourceTimes ret=none state=wip
+// D3FN 003751A8 UpdateSourceTimes ret=none
 // UAudioDevice (device, wave instances, first): for each wave instance from `first` on, the source playing it (the
 // device's map at 0xA0, buckets at 0xD4 or kept at 0xD0, size 0xD8; pairs of 16 bytes { key, value, next }) is marked
 // with the current tick (0xF0, 64-bit; its low word at 0x24, and at 0x28 too when the instance's volume at 0x14 is above

@@ -1,4 +1,4 @@
-// D3FN 00F39568 ArraySetDestroy ret=none depth=2 state=wip
+// D3FN 00F39568 ArraySetDestroy ret=none depth=2
 // The destructor of a TSet whose 28-byte elements hold a TArray at 8 (3 callers), d3/tset.h: the hash freed, each
 // allocated element's array emptied (count 0xC, max 0x10) and its data freed, then the rest destroyed.
 // D3ALSO 00010230 0001028C

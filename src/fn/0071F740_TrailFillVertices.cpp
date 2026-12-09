@@ -1,4 +1,4 @@
-// D3FN 0071F740 TrailFillVertices ret=r3 depth=1 state=wip
+// D3FN 0071F740 TrailFillVertices ret=r3 depth=1
 // A trail emitter's vertices: (emitter data, vertex buffer description). Each trail is walked from its head particle
 // along the chain (the low 14 bits of a payload's first word: the next particle, 0x3FFF none). A particle of one step
 // writes its two edge points as they are; one of N > 1 steps writes N pairs along a cubic Hermite curve from the

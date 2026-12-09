@@ -1,4 +1,4 @@
-// D3FN 007AC848 ParticleOrbitSpawn ret=none depth=2 state=wip
+// D3FN 007AC848 ParticleOrbitSpawn ret=none depth=2
 // UParticleModuleOrbit slot 0x128 (module, emitter instance, payload offset): for each active particle, last first
 // (count 0xD4, u16 indices at 0x44, data 0x40 with stride 0xD0), unless its flags (0x5C) have bit 0: for each of the
 // module's three distributions (at 76, 108, 140, their flag words at 0x68, 0x88, 0xA8) whose bit 30 is set, the value

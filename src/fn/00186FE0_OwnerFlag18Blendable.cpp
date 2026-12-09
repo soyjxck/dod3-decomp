@@ -1,4 +1,4 @@
-// D3FN 00186FE0 OwnerFlag18Blendable ret=r3 state=wip
+// D3FN 00186FE0 OwnerFlag18Blendable ret=r3
 // (slot 0x2C of vtable 0163A2A8): as slot 0x38 (00187048) for bit 18 of the owner's 0x624.
 #include "cpu/decomp.h"
 

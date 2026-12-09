@@ -1,4 +1,4 @@
-// D3FN 012A8F50 ClearCounters ret=none state=wip
+// D3FN 012A8F50 ClearCounters ret=none
 // (object): zeroes the words at 0 to 0x70 and at 0x84 to 0x98 (not 0x74 to 0x80), as the original's unrolled loop.
 #include "cpu/decomp.h"
 

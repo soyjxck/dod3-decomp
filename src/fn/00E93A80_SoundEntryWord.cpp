@@ -1,4 +1,4 @@
-// D3FN 00E93A80 SoundEntryWord ret=r3 state=wip
+// D3FN 00E93A80 SoundEntryWord ret=r3
 // (table, offset): the word at the table's start for offset 0, else the second word of the entry at the offset in the
 // table's data (its word at 0xC).
 #include "cpu/decomp.h"

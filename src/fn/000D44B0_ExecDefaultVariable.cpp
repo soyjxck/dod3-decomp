@@ -1,4 +1,4 @@
-// D3FN 000D44B0 ExecDefaultVariable ret=none depth=2 state=wip
+// D3FN 000D44B0 ExecDefaultVariable ret=none depth=2
 // UObject::execDefaultVariable (script opcode 0x02) (object, stack, result): the property (the 8-byte reference at the
 // stack's code pointer 0x18, which moves past it) becomes GProperty (0197FFB4); its data is read from the object itself
 // when the object is a class default (flag 0x200 of its 64-bit flags at 8), else from its archetype (0x38) when the

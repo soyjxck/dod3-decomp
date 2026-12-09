@@ -1,4 +1,4 @@
-// D3FN 0097C444 PawnStateIs ret=r3 state=wip
+// D3FN 0097C444 PawnStateIs ret=r3
 // ASqex03GamePawn (pawn, state): 1 when the state byte at 0x1074 is the given one (its low byte), else 0.
 #include "cpu/decomp.h"
 

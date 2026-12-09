@@ -1,4 +1,4 @@
-// D3FN 0018E808 ProxyBounds ret=none state=wip
+// D3FN 0018E808 ProxyBounds ret=none
 // (out, proxy) (6 callers): the seven words of the bounds at 0x3C of the proxy's primitive (4).
 #include "cpu/decomp.h"
 

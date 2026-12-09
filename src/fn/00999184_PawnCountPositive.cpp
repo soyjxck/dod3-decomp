@@ -1,4 +1,4 @@
-// D3FN 00999184 PawnCountPositive ret=r3 depth=2 state=wip
+// D3FN 00999184 PawnCountPositive ret=r3 depth=2
 // ASqex03GamePawn slot 0xDA0: 0 when its class data's (0x5EC) 0x114 is 238; else 1 when its slot 0x8D4 (pawn, 0) is
 // above 0, else 0.
 #include "cpu/decomp.h"

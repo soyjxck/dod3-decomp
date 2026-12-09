@@ -1,4 +1,4 @@
-// D3FN 002683E0 SetBoneMatrixParams ret=none depth=2 state=wip
+// D3FN 002683E0 SetBoneMatrixParams ret=none depth=2
 // (shader, matrices, parameter) (7 callers): 28 floats packed in the frame at 0x70 from the matrices: { m[0], m[0x30],
 // m[0x60], 0 }, then m[0x04..0x20], m[0x34..0x50] and m[0x64..0x80]; set as a vertex shader parameter through
 // 008AF3D4 on the shader's 0x30 (register: the parameter's halfword 0; count: its halfword 2, at most 448, nothing

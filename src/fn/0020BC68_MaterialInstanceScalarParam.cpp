@@ -1,4 +1,4 @@
-// D3FN 0020BC68 MaterialInstanceScalarParam ret=r3 depth=2 state=wip
+// D3FN 0020BC68 MaterialInstanceScalarParam ret=r3 depth=2
 // ULandscapeMaterialInstanceConstant slot 0x13C (GetScalarParameterValue: instance, 64-bit name, &value): 0 while the
 // reentrancy flag (0x20000000 of 0x1E4) is set. The first of its scalar parameters (28 bytes each at 0x22C, count
 // 0x230) with that name gives *value (its float at 8) and 1. Otherwise the parent's (0x1D0) slot 0x13C with the flag

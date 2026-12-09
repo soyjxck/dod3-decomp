@@ -1,4 +1,4 @@
-// D3FN 0020A460 MaterialInstanceGetMaterial ret=r3 depth=2 state=wip
+// D3FN 0020A460 MaterialInstanceGetMaterial ret=r3 depth=2
 // UMaterialInstance slot 0x1DC (GetMaterial) (2 classes): 0 while its reentrancy flag (0x20000000 of 0x1E4) is set;
 // else its own material (0x1D4) when set, else its parent's (0x1D0) GetMaterial with the flag set around the call,
 // else 0. The flags word is written back in every case, as the original does. The parent's GetMaterial is

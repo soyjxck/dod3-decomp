@@ -1,4 +1,4 @@
-// D3FN 002DF2A4 ActorMarkFromOther ret=none state=wip
+// D3FN 002DF2A4 ActorMarkFromOther ret=none
 // AActor slot 0xC4 (225 classes) (actor, other): flag 0x400 of the actor's 0xAC set when there is another object and
 // its flags (the 64-bit word at 0x48) have 0x20.
 #include "cpu/decomp.h"

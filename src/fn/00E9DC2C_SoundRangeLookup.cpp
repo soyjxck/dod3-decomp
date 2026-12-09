@@ -1,4 +1,4 @@
-// D3FN 00E9DC2C SoundRangeLookup ret=r3 state=wip
+// D3FN 00E9DC2C SoundRangeLookup ret=r3
 // (key, list): in the sound bank's range table (the TOC's word at -0x1900 points at it; list `list` is { -, first,
 // -, count } at 8 bytes each from the table's start, its 6-byte entries { lo, hi, value } after the table's data
 // word), the value of the first entry with lo <= key <= hi; else 0.

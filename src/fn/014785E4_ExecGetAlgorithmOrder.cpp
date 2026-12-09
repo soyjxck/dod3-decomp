@@ -1,4 +1,4 @@
-// D3FN 014785E4 ExecGetAlgorithmOrder ret=none depth=2 state=wip
+// D3FN 014785E4 ExecGetAlgorithmOrder ret=none depth=2
 // ASqex03GamePawn::execGetAlgorithmOrder (pawn, stack, result): P_FINISH, then the byte *result = its slot 0x86C.
 #include "cpu/decomp.h"
 

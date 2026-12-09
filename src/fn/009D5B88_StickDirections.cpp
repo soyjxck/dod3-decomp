@@ -1,4 +1,4 @@
-// D3FN 009D5B88 StickDirections ret=none state=wip
+// D3FN 009D5B88 StickDirections ret=none
 // (slot 0x160 of vtable 0173AC28) (input): with a player (0x340) whose bit 0x40000 of 0x480 is set, the four raw axes
 // (0x14C, 0x144, 0x148, 0x154) that differ from the constant at 009D5B68 are scaled by the double at 009D5B70 into
 // 0x290..0x29C, clamped to [-1, 1] by the constants at 009D5B78 / 009D5B7C (stored as -1.0 / 1.0). Then always: each

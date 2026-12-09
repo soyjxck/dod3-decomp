@@ -1,4 +1,4 @@
-// D3FN 00817A2C LinkedWord1C ret=r3 state=wip
+// D3FN 00817A2C LinkedWord1C ret=r3
 // (object): the word at 0x1C of the object at 0x40, or 0 when there is none.
 #include "cpu/decomp.h"
 

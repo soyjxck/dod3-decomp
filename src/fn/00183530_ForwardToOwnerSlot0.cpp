@@ -1,4 +1,4 @@
-// D3FN 00183530 ForwardToOwnerSlot0 ret=none depth=2 state=wip
+// D3FN 00183530 ForwardToOwnerSlot0 ret=none depth=2
 // (object): its owner's (0x58) virtual slot 0 called on the owner (the caller's TOC, r4 = the code, as in the
 // original); its result is the result.
 #include "cpu/decomp.h"

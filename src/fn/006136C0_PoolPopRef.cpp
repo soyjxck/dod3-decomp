@@ -1,4 +1,4 @@
-// D3FN 006136C0 PoolPopRef ret=none depth=2 state=wip
+// D3FN 006136C0 PoolPopRef ret=none depth=2
 // (&out, pool) (2 callers, render thread): counted at 01A21C3C; an empty pool counts at 01A21C34 and makes one
 // (008B67E0 (&out, 0)); else (01A21C38 down) *out = the last reference (0x4, count 0x8), its count (4) raised, the
 // array's last reference released (slot 1 at 0 at count 0) and removed, the array shrunk (00010390, APP_REALLOC).

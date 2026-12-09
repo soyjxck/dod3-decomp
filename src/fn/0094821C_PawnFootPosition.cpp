@@ -1,4 +1,4 @@
-// D3FN 0094821C PawnFootPosition ret=none state=wip
+// D3FN 0094821C PawnFootPosition ret=none
 // ASqex03GamePawn slot 0x718 (out, pawn, lowered): its location (0x54) with z lowered by its base's height (0x388,
 // 0x1D8) and, when `lowered`, by the current form's offset (0x460 -> 0x398 -> 0xC8, entry byte 0x455 of 196 bytes, 0x6C).
 #include "cpu/decomp.h"

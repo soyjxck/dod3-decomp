@@ -1,4 +1,4 @@
-// D3FN 00994434 PawnHasLink ret=r3 state=wip
+// D3FN 00994434 PawnHasLink ret=r3
 // ASqex03GamePawn slot 0xD10: 1 when its word at 0x2B8C is set, else 0.
 #include "cpu/decomp.h"
 

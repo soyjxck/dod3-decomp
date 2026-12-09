@@ -1,4 +1,4 @@
-// D3FN 01354544 SortByGroupThenWeight ret=none state=wip
+// D3FN 01354544 SortByGroupThenWeight ret=none
 // (array, count): sorts 12-byte entries { -, weight (float), group (int) } in place: by group, then by weight from
 // the largest. The game's own quicksort, move for move, as 0135372C (the same code with another comparison); this
 // comparison never answers "equal": entries with the same group and weight count as the first being larger.

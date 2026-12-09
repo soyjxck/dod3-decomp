@@ -1,4 +1,4 @@
-// D3FN 00E93B6C LinkPointsBack ret=r3 state=wip
+// D3FN 00E93B6C LinkPointsBack ret=r3
 // (object, offset): 1 when the record at the object's base (0xC) + offset links back to the object (its word at 8).
 #include "cpu/decomp.h"
 

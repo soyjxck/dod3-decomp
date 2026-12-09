@@ -1,4 +1,4 @@
-// D3FN 0094FC3C PawnStateTick ret=none depth=2 state=wip
+// D3FN 0094FC3C PawnStateTick ret=none depth=2
 // ASqex03GamePawn slot 0x778 (pawn, a) (21 classes): with a form (0x5EC): flag 0x08000000 of 0xFF0 cleared; unless
 // slot 0xB48 (a) or 0094F918 (pawn, a) takes over: without 0x10DC the form kind's handler (table 016118D4,
 // { function, this adjust }, an odd function a virtual slot + 1; kind = byte 0x1033 when above 0, else the form's

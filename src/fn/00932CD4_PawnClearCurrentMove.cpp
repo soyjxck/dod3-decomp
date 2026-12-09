@@ -1,4 +1,4 @@
-// D3FN 00932CD4 PawnClearCurrentMove ret=none state=wip
+// D3FN 00932CD4 PawnClearCurrentMove ret=none
 // ASqex03GamePawn slot 0x538: the current move's words (0x678..0x680, 0x68C, 0x690) and byte 0x688 zero, and the top
 // three bits of 0x684 cleared.
 #include "cpu/decomp.h"

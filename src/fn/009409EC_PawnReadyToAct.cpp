@@ -1,4 +1,4 @@
-// D3FN 009409EC PawnReadyToAct ret=r3 depth=2 state=wip
+// D3FN 009409EC PawnReadyToAct ret=r3 depth=2
 // (pawn) (1 caller): 0 without flag 0x10000000 of 0x2ADC; then for forms (byte 0x5E0) 1, 2, 3 and 6 whether its slot
 // 0x8D4 (pawn, 0) is above 0, else 1.
 #include "cpu/decomp.h"

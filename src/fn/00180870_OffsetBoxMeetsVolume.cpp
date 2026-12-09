@@ -1,4 +1,4 @@
-// D3FN 00180870 OffsetBoxMeetsVolume ret=r3 state=wip
+// D3FN 00180870 OffsetBoxMeetsVolume ret=r3
 // (convex volume, a, b, extent): as 0017E178 for the box centred at a + b (vaddfp).
 #include "d3/convex_volume.h"
 

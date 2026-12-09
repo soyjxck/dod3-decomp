@@ -1,4 +1,4 @@
-// D3FN 010BF3A4 AddNineVectors ret=none state=wip
+// D3FN 010BF3A4 AddNineVectors ret=none
 // (slot 8 of vtable 016771FC) (object, -, out): each of out's nine aligned four-float vectors gets the object's
 // matching one from 720 added (vaddfp: out first, lane by lane).
 #include "cpu/decomp.h"

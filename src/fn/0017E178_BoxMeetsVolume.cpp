@@ -1,4 +1,4 @@
-// D3FN 0017E178 BoxMeetsVolume ret=r3 state=wip
+// D3FN 0017E178 BoxMeetsVolume ret=r3
 // (convex volume, centre, extent): 1 when the box is not wholly beyond any of the volume's planes, else 0. The
 // absolute values clear the bits of the word at 0017E170. (12 callers; d3/convex_volume.h.)
 #include "d3/convex_volume.h"

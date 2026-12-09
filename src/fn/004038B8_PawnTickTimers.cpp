@@ -1,4 +1,4 @@
-// D3FN 004038B8 PawnTickTimers ret=none depth=2 state=wip
+// D3FN 004038B8 PawnTickTimers ret=none depth=2
 // APawn slot 0x1DC (pawn, f1 = time) (APawn and 27 more classes): in physics 3 (byte 0x92) a timer at 0x2E4 above the
 // constant at 004038B0 counts down (fsubs) and, below the one at 004038B4, is cleared and fires the event named at
 // 01A15DD4 (000C8ED4, then ProcessEvent: slot 0x100, no parameters); without 0x90, the 0x1E8's 0x1FC counts down;

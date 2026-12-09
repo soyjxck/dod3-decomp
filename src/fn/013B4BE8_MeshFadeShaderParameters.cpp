@@ -1,4 +1,4 @@
-// D3FN 013B4BE8 MeshFadeShaderParameters ret=none depth=2 state=wip
+// D3FN 013B4BE8 MeshFadeShaderParameters ret=none depth=2
 // Sets a mesh draw's vertex shader constants: (parameters, shader, transforms, view, proxy). The local-to-world matrix
 // with the view's pre-translation added to its last row, the next 64 bytes of the transforms, 32 bytes of the proxy,
 // and two fade factors from the distance between the view origin and the proxy's bounding box. Each parameter is

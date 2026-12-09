@@ -1,4 +1,4 @@
-// D3FN 00928848 PawnFormEntry ret=r3 state=wip
+// D3FN 00928848 PawnFormEntry ret=r3
 // (pawn): the address of its current entry (byte 0x453) in the 100-byte table of its class data (0x460 -> 0x378 -> 0xA4).
 #include "cpu/decomp.h"
 

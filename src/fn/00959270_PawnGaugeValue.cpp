@@ -1,4 +1,4 @@
-// D3FN 00959270 PawnGaugeValue ret=f1 state=wip
+// D3FN 00959270 PawnGaugeValue ret=f1
 // ASqex03GamePawn slot 0x840: the value at 0x2AAC when the pawn has an action (0x5EC) whose kind (0x114) is 8 to 13
 // and the value is above the constant at 001B3914; otherwise the constant at 001B3910.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 0135D968 DrawProxyTeardownC ret=none depth=2 state=wip
+// D3FN 0135D968 DrawProxyTeardownC ret=none depth=2
 // (object) (1 caller, 0076B160; render thread): d3/draw_proxy_teardown.h with vtable 016D3788 (the drawing policy
 // factory of 01363B04).
 // D3ALSO 005F6DE8 00010230

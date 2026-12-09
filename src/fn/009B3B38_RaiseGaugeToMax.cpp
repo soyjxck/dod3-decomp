@@ -1,4 +1,4 @@
-// D3FN 009B3B38 RaiseGaugeToMax ret=none depth=2 state=wip
+// D3FN 009B3B38 RaiseGaugeToMax ret=none depth=2
 // (pawn): while its gauge (0x5A4) is below its maximum (0x1228), adds what its slot 0x838 returns; the gauge is kept
 // at most the maximum (fsel). Then 0x13B4 gets the constant at 0008C3F0 in states 7..9 with sub-state 2, else 0x474.
 // Steps as the lifted code computes them.

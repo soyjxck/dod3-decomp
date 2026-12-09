@@ -1,4 +1,4 @@
-// D3FN 009CD63C DragonLevelByte ret=r3 depth=2 state=wip
+// D3FN 009CD63C DragonLevelByte ret=r3 depth=2
 // USqex03GamePawnPlayerDragon_Lv1 slot 0xA68 (8 classes): the low byte of the word at 0x300 plus the byte at 0x308 of
 // what its slot 0xA64 returns, or 0.
 #include "cpu/decomp.h"

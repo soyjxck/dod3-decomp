@@ -1,4 +1,4 @@
-// D3FN 00F5FCDC ActorFlagTest ret=r3 state=wip
+// D3FN 00F5FCDC ActorFlagTest ret=r3
 // AActor slot 0xD8 (225 classes): 1 when the object's flags (the 64-bit word at 8) have 0x40 (its base slot, 000CC6EC,
 // a leaf, done here) and bit 27 of 0xAC is clear; else 0.
 #include "cpu/decomp.h"

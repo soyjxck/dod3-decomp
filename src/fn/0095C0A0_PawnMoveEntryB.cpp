@@ -1,4 +1,4 @@
-// D3FN 0095C0A0 PawnMoveEntryB ret=r3 state=wip
+// D3FN 0095C0A0 PawnMoveEntryB ret=r3
 // (pawn, index) (1 caller): the address of entry `index` (168 bytes each) of the move table (0x134) of the pawn's
 // alternate set (0x6F4 -> [0]) when the byte at 0x102D is set and that exists, else of its set 0x6E8[byte 0x102F].
 #include "cpu/decomp.h"

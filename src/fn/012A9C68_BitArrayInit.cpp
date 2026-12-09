@@ -1,4 +1,4 @@
-// D3FN 012A9C68 BitArrayInit ret=none depth=2 state=wip
+// D3FN 012A9C68 BitArrayInit ret=none depth=2
 // TBitArray's constructor (bits, value, count) (2 callers) with an allocator that keeps up to four words inline (at the
 // array) and takes more from the memory stack at 01A12A34 (d3/mem_stack.h): data 0x10, count 0x14, max 0x18. With a
 // count: max = count; more than four words are pushed on that stack; the words are zeroed (00EA3AD8), the count set,

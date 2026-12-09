@@ -1,4 +1,4 @@
-// D3FN 000D5CB0 ExecDynArrayLength ret=none depth=2 state=wip
+// D3FN 000D5CB0 ExecDynArrayLength ret=none depth=2
 // UObject::execDynArrayLength (object, stack, result): GProperty (0197FFB4) cleared, the array expression evaluated
 // for the object through GNatives (019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual
 // slot + 1) with no result, GPropObject (0197FFD8) = the object; with an array at GPropAddr (0197FFD4), *result = its

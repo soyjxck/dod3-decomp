@@ -1,4 +1,4 @@
-// D3FN 009693CC PawnAimPoint ret=none state=wip
+// D3FN 009693CC PawnAimPoint ret=none
 // ASqex03GamePawn slot 0x95C (pawn, out): the three words at 0xF98 when bit 19 of the flags at 0x844 is set, else
 // those at 0x92C.
 #include "cpu/decomp.h"

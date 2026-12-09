@@ -1,4 +1,4 @@
-// D3FN 00E62694 SoundEnvelope ret=f1 state=wip
+// D3FN 00E62694 SoundEnvelope ret=f1
 // A sound parameter's value along its envelope: (envelope). Shape byte at 0x21: 0 the value at 4; 1..4 from the value
 // at 0x18 or 8 by |end - start| (8, 0x18) times a curve of the elapsed share t = (now - start) / now (words 0x14, 0x10):
 // g(x) = (1 - x^2)^3 (00E62818), and 1: 1 - g(t) from 0x18, 2: 1 - g(1 - t) from 8, 3: g(1 - t) from 0x18, 4: g(t)

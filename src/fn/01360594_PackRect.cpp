@@ -1,4 +1,4 @@
-// D3FN 01360594 PackRect ret=r3 depth=2 state=wip
+// D3FN 01360594 PackRect ret=r3 depth=2
 // (packer, node, width, height, any size): a free place for a width x height rectangle in the packer's binary tree,
 // from `node` down; the leaf's index, or -1. Nodes are 20 bytes { first child, second child, x, y, w, h (u16), used }
 // in the array at 0x74 (or kept at 0x10 when that is 0; 0x78 is the count). A node with children tries the first

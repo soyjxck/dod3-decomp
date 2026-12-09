@@ -1,4 +1,4 @@
-// D3FN 000B4410 RingAdvanceRead ret=none state=wip
+// D3FN 000B4410 RingAdvanceRead ret=none
 // (ring, bytes): the reader's position (0x10) moved on by `bytes` rounded up to the ring's alignment (0x14).
 #include "cpu/decomp.h"
 

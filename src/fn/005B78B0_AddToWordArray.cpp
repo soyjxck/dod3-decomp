@@ -1,4 +1,4 @@
-// D3FN 005B78B0 AddToWordArray ret=none depth=2 state=wip
+// D3FN 005B78B0 AddToWordArray ret=none depth=2
 // USkelControlHandlebars slot 0x13C (10 classes) (-, value, -, array): TArray<4-byte>::AddItem: the count raised; past
 // the capacity the new one from 00010390 (count, capacity, 4) and the data resized (APP_REALLOC) unless both are 0;
 // the value stored at the old count.

@@ -1,4 +1,4 @@
-// D3FN 006BAB74 IsCurrentOrFlagged ret=r3 state=wip
+// D3FN 006BAB74 IsCurrentOrFlagged ret=r3
 // (slot 0xA8 of vtable 016C0490): 1 when the object is the one the global at 0199B880 holds at 0x40, or its word at
 // 0x4E20 is set; else 0.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 012A5B54 ForSetBitsCall5 ret=r3 depth=2 state=wip
+// D3FN 012A5B54 ForSetBitsCall5 ret=r3 depth=2
 // (a, b, mask) (2 callers): d3/for_set_bits.h with 96-byte groups and 192-byte entries, calling 012A53F0.
 // D3ALSO 012A53F0
 #include "d3/for_set_bits.h"

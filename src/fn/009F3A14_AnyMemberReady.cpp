@@ -1,4 +1,4 @@
-// D3FN 009F3A14 AnyMemberReady ret=r3 state=wip
+// D3FN 009F3A14 AnyMemberReady ret=r3
 // (slot 0x184 of vtable 01740FE0) (group): 1 when a member of its list (0xB4, count 0xB8) has the byte 0xB4 clear, the
 // byte 0xB0 set and neither 0x10000000 nor 0x400000 of 0x124, else 0.
 #include "cpu/decomp.h"

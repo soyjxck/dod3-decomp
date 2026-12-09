@@ -1,4 +1,4 @@
-// D3FN 00996FD8 PawnRangeSquares ret=none depth=2 state=wip
+// D3FN 00996FD8 PawnRangeSquares ret=none depth=2
 // ASqex03GamePawn slot 0xD58: with class data (0x460) and its helper (0x42C), the helper's slot 0x3A8 gives a level;
 // below the class data's 0x2BAC the squares of its 0x2BA4 / 0x2BA8, else of 0x2B9C / 0x2BA0, go to 0x2CAC / 0x2CB0.
 #include "cpu/decomp.h"

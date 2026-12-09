@@ -1,4 +1,4 @@
-// D3FN 0093F8D4 InputHeld ret=r3 state=wip
+// D3FN 0093F8D4 InputHeld ret=r3
 // (input, button byte) (8 callers): 1 when the button (0..23) has its state byte at 0x260 + button equal to 1, else 0.
 #include "cpu/decomp.h"
 

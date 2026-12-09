@@ -1,4 +1,4 @@
-// D3FN 008B6CB8 FenceReleaseSlots ret=r3 depth=2 state=wip
+// D3FN 008B6CB8 FenceReleaseSlots ret=r3 depth=2
 // (query, &out, wait) (3 callers, render thread): without a buffer (8) *out = 0x10 and 1. Else the buffer's fence
 // (0xFA4) is still ahead of the last seen label (01A2A150, 64 bits) when it is above it, or below it by more than 2^30
 // (wrapped); then the GPU's label (0199E594 -> 0x50 -> 0) is read and kept there, and if the fence is still ahead: with

@@ -1,4 +1,4 @@
-// D3FN 00F34738 MatrixDeterminant ret=f1 state=wip
+// D3FN 00F34738 MatrixDeterminant ret=f1
 // FMatrix::Determinant (matrix): the 4x4 determinant by cofactors of the first row, in the original's order of
 // fused steps (each fmsubs / fmadds rounded to double, then to float). A matrix with a NaN in it (seen early in levels)
 // is computed again with the PPC's NaN rules, so the NaN returned has the original's bits: the first operand that

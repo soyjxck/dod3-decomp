@@ -1,4 +1,4 @@
-// D3FN 000C4888 GlobalCountPositive ret=r3 state=wip
+// D3FN 000C4888 GlobalCountPositive ret=r3
 // (7 callers): 1 when the count at 01A0C2A4 is above 0, else 0.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 00628CF8 KeyPastLimit ret=r3 state=wip
+// D3FN 00628CF8 KeyPastLimit ret=r3
 // (list, key) (3 callers): for the list { limit 0, pairs 4 (8 bytes, key first), count 8, cached key 0x10 }: when the
 // key is the cached one (and that is not -1), 1 when count + 1 exceeds the limit; otherwise 1 when the key's pair sits
 // at or past the limit; 0 when it is not there.

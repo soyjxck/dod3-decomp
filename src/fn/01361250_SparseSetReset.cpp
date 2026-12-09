@@ -1,4 +1,4 @@
-// D3FN 01361250 SparseSetReset ret=none state=wip
+// D3FN 01361250 SparseSetReset ret=none
 // (set) (1 caller): a reset that frees nothing: 0x38 cleared; the original then walks the allocated elements with the
 // set-bit iterator to destroy them, but the destructor is empty and the walk only reads (and writes its own frame), so
 // it is left out; then the free list (0x28, 0x2C), the bit count (0x20), the bit max (0x24, when set) and the

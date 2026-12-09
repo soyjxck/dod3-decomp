@@ -1,4 +1,4 @@
-// D3FN 0097BE58 PawnCanStartAction ret=r3 depth=2 state=wip
+// D3FN 0097BE58 PawnCanStartAction ret=r3 depth=2
 // ASqex03GamePawn slot 0xA10 (pawn): 0 with 0x2D6C set, when 0x5D4's slot 0x12C (0) is above the constant at
 // 0014C060 (not for a NaN), with flag 0x00200000 of 0xB0, when its slot 0xA28 answers for 3, 5, 4 or 1, or its slot
 // 0xD10 does; then 1 without a 0x460, else 0 when the 0x460's slot 0x3E4 answers, else whether its slot 0x50C does.

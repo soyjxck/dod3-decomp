@@ -1,4 +1,4 @@
-// D3FN 00E6E2E4 NotifyChildrenRefresh ret=none depth=2 state=wip
+// D3FN 00E6E2E4 NotifyChildrenRefresh ret=none depth=2
 // (node, f1) (4 callers): 00E62684 (node + 0x74) inlined (f1 kept at 0x90, byte 0x94 = 1); with 0x1C and a first child
 // (0) set: for it and then each further child (4, 8 ... up to 5 more, ending at the first empty one) 00E6E21C (node)
 // and the child's virtual slot 0x54.

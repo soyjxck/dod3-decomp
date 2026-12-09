@@ -1,4 +1,4 @@
-// D3FN 00E9A50C StrcmpW ret=r3 state=wip
+// D3FN 00E9A50C StrcmpW ret=r3
 // appStrcmp for 16-bit characters (a, b) (15 callers): 0 when equal, else -1 or 1 by the first differing character
 // (unsigned).
 #include "cpu/decomp.h"

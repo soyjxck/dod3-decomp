@@ -1,4 +1,4 @@
-// D3FN 009F3468 GroupHasActiveNamed ret=r3 depth=2 state=wip
+// D3FN 009F3468 GroupHasActiveNamed ret=r3 depth=2
 // (slot 0x16C of vtable 01740FE0) (group, object): 0 without an object or when its name (0xE4) is the one FName
 // 0007F0EC makes of 0159F9E0 (in the frame, as the original does); else 1 when a member of the group's list (0xB4,
 // count 0xB8) has that name at 0xB8 and the top bit of its 0xD8, else 0.

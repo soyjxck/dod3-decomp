@@ -1,4 +1,4 @@
-// D3FN 00A29144 ResetTargetMarks ret=none state=wip
+// D3FN 00A29144 ResetTargetMarks ret=none
 // (slot 0x500 of vtable 01753540): the four floats at 0x520 set to -1, the words at 0x530 and 0x534 to 0, and the
 // flags 0x1000 and 0x400 of the word at 0x538 cleared.
 #include "cpu/decomp.h"

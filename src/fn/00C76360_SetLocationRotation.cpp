@@ -1,4 +1,4 @@
-// D3FN 00C76360 SetLocationRotation ret=none depth=2 state=wip
+// D3FN 00C76360 SetLocationRotation ret=none depth=2
 // (object, location, rotation): into the object's transform record (0x260): the location (3 floats) and the dirty bit 1,
 // then the rotation (4 floats, at 0x10) and the dirty bit 2. After each, unless the object's flags at 0x14C have 0x8000,
 // the update at 00BF9550 is called with (the object's word at 0x144, the object).

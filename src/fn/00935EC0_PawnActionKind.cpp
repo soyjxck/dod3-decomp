@@ -1,4 +1,4 @@
-// D3FN 00935EC0 PawnActionKind ret=r3 state=wip
+// D3FN 00935EC0 PawnActionKind ret=r3
 // ASqex03GamePawn slot 0x574: the signed word at 0x114 of its action (0x5EC), or 0 when there is none.
 #include "cpu/decomp.h"
 

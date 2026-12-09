@@ -1,4 +1,4 @@
-// D3FN 00E20660 SetSurface ret=none state=wip
+// D3FN 00E20660 SetSurface ret=none
 // cellGcmSetSurface's 32 words (context, surface, window x origin, window y origin): the colour and depth DMA contexts
 // (0xFEED0000 plus each location byte), the surface format word, pitches and offsets, the depth pitch and offset, the
 // antialias control, the window offset, the clip, and the shader window (height less its 4096 bit, and the two

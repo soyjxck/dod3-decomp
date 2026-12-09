@@ -1,4 +1,4 @@
-// D3FN 006E9F88 CountUp ret=r3 state=wip
+// D3FN 006E9F88 CountUp ret=r3
 // (slot 8 of vtable 016CC83C): the counter at 019BD72C up by one; returns 4.
 #include "cpu/decomp.h"
 

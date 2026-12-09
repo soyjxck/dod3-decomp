@@ -1,4 +1,4 @@
-// D3FN 0093003C PawnAttackEntry ret=r3 state=wip
+// D3FN 0093003C PawnAttackEntry ret=r3
 // ASqex03GamePawn (pawn): the address of the current attack's data entry (168 bytes each): 0 without an action (0x5EC),
 // with a slot index (byte 0x102F) not below the slot count (0x6EC), or an empty slot (0x6E8). Otherwise entry
 // index (the action's word at 0x118) of the table at 0x134 of the slot's object, or of the override's object (0x6F4,

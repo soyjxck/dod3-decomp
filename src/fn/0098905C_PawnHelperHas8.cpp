@@ -1,4 +1,4 @@
-// D3FN 0098905C PawnHelperHas8 ret=r3 depth=2 state=wip
+// D3FN 0098905C PawnHelperHas8 ret=r3 depth=2
 // ASqex03GamePawn slot 0xB8C (21 classes): 1 when its helper's (0x5D0) slot 0x128 answers non-zero for 8, else 0.
 #include "cpu/decomp.h"
 

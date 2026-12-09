@@ -1,4 +1,4 @@
-// D3FN 0016AD80 KindNeedsPass ret=r3 state=wip
+// D3FN 0016AD80 KindNeedsPass ret=r3
 // (kind byte) (2 callers): 1 when the words at 01A13130 and 01A12AC4 are both set; or the kind is 0 and 01A1312C is
 // set; or the kind is 3, 4 or 5. Else 0.
 #include "cpu/decomp.h"

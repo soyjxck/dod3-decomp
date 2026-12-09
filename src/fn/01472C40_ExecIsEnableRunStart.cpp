@@ -1,4 +1,4 @@
-// D3FN 01472C40 ExecIsEnableRunStart ret=none depth=2 state=wip
+// D3FN 01472C40 ExecIsEnableRunStart ret=none depth=2
 // ASqex03GamePawn::execIsEnableRunStart (pawn, stack, result): P_FINISH, then *result = its slot 0x63C.
 #include "cpu/decomp.h"
 

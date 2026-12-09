@@ -1,4 +1,4 @@
-// D3FN 009D6B18 HudScale ret=f1 state=wip
+// D3FN 009D6B18 HudScale ret=f1
 // USqex03GameHUDBase (hud, value): value * the HUD's scale (0x40) * the constant at 009D6B0C, and with a canvas (0x4C)
 // also * (the constant at 009D6B10 / the canvas's size at 0x214); in the original's order of single steps.
 #include "cpu/decomp.h"

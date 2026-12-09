@@ -1,4 +1,4 @@
-// D3FN 009FFE04 ClearMaskBit ret=none state=wip
+// D3FN 009FFE04 ClearMaskBit ret=none
 // USqex03Menu slot 0x14C (-, bit, &word): the bit cleared in the word (slw: a shift of 32 or more clears nothing).
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 0013DAB8 MemStackFreeChunks ret=none state=wip
+// D3FN 0013DAB8 MemStackFreeChunks ret=none
 // FMemStack::FreeChunks (stack, new top) (72 callers): chunks are moved from the top list (0xC) to the unused list
 // (0x14) until the new top is reached; then Top (0) and End (4) = the top chunk's data (8) and data + its size (4),
 // or 0 when there is no chunk. The lists are written only when a chunk moved, as in the original.

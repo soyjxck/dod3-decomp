@@ -1,4 +1,4 @@
-// D3FN 006BD938 InputGetBind ret=none depth=2 state=wip
+// D3FN 006BD938 InputGetBind ret=none depth=2
 // UInput slot 0x144 (out string, input, &key): the command of the last binding (0x78, 24-byte entries: name 0, command
 // FString 8, flags 0x14; count 0x7C) for the key whose modifier flags fit the pressed keys (0x84, names; count 0x88):
 // Control/Shift/Alt (flags 0x80000000/0x40000000/0x20000000) need one of the kept names 01A17518/01A17520,

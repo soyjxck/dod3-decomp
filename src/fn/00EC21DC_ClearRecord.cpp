@@ -1,4 +1,4 @@
-// D3FN 00EC21DC ClearRecord ret=none state=wip
+// D3FN 00EC21DC ClearRecord ret=none
 // (record) (35 callers): the words at 0, 4, 8, 0x1C, 0x24, 0x20, 0x28, 0x2C, 0x34 and 0x38 set to 0.
 #include "cpu/decomp.h"
 

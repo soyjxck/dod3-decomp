@@ -1,4 +1,4 @@
-// D3FN 00F11400 SetConditionalRehashOwn ret=r3 depth=2 state=wip
+// D3FN 00F11400 SetConditionalRehashOwn ret=r3 depth=2
 // TSet::ConditionalRehash (set, hashed elements, allow shrinking) (32 callers), d3/tset.h, the key hashed as itself
 // (GetTypeHash of a word).
 // D3ALSO 0001028C

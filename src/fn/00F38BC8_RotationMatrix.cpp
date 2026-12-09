@@ -1,4 +1,4 @@
-// D3FN 00F38BC8 RotationMatrix ret=none state=wip
+// D3FN 00F38BC8 RotationMatrix ret=none
 // FRotationMatrix(out, rotator): the 4x4 matrix of a rotator (pitch, yaw, roll in 16-bit turns), sines and cosines from
 // the engine's table (16384 floats at 019AD65C, a quarter turn is 16384), origin row from the vector at 01A0C494, w 1.
 #include "d3/vec3_exact.h"

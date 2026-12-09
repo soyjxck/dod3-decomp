@@ -1,4 +1,4 @@
-// D3FN 010483D8 ListPushNode ret=r3 state=wip
+// D3FN 010483D8 ListPushNode ret=r3
 // (node, list) (4 callers): the node takes { list, the list's word 0, its word 0xC, 0, its head 0x10 } and becomes the
 // head; the list's count (0x18) goes up by one and is returned.
 #include "cpu/decomp.h"

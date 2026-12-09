@@ -1,4 +1,4 @@
-// D3FN 0016CDC4 FormatIsBlendable ret=r3 state=wip
+// D3FN 0016CDC4 FormatIsBlendable ret=r3
 // (kind) (160 callers): 0 for kinds 0, 1, 6 and 8, else 1.
 #include "cpu/decomp.h"
 

@@ -1,4 +1,4 @@
-// D3FN 00A64CD0 ValueNotBelowZero ret=r3 state=wip
+// D3FN 00A64CD0 ValueNotBelowZero ret=r3
 // (slot 0x14C of vtable 0175CEC8): 1 when its float at 0x78 is not below the constant at 000F8700, else 0.
 #include "cpu/decomp.h"
 

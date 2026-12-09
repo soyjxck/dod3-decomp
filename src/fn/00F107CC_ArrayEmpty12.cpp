@@ -1,4 +1,4 @@
-// D3FN 00F107CC ArrayEmpty12 ret=none depth=2 state=wip
+// D3FN 00F107CC ArrayEmpty12 ret=none depth=2
 // TArray::Empty (array, slack) for 12-byte elements (2 callers): count 0; with a new max, the data reallocated to it
 // (APP_REALLOC, alignment 8) unless both are 0.
 // D3ALSO 0001028C

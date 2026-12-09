@@ -1,4 +1,4 @@
-// D3FN 00607BA8 JitterOffsets ret=none state=wip
+// D3FN 00607BA8 JitterOffsets ret=none
 // (out, -, width, height, f1) (1 caller): the jitter table at 01A24240 ({-0.25, -0.25}, {0.25, 0.25}, set on first use
 // with its flag 01A24238) entry for the frame's parity (bit 0 of the word at 019BD724) divided by width and height
 // times the constant at 0025ACA0, to out[0] and out[1]; out[2] = min(the float at 01A13100, f1 * the one at 01A13104)

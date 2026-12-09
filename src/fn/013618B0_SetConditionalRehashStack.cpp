@@ -1,4 +1,4 @@
-// D3FN 013618B0 SetConditionalRehashStack ret=r3 depth=2 state=wip
+// D3FN 013618B0 SetConditionalRehashStack ret=r3 depth=2
 // TSet::ConditionalRehash (set, hashed elements, allow shrinking) (1 caller) for a set on the second memory stack
 // (01A12A34: the hash is never freed, a larger one is a fresh block) with 16-byte elements whose key object carries its
 // hash at 0x118: d3/tset.h's conditional_rehash.

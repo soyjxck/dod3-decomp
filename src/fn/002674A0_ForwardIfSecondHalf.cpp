@@ -1,4 +1,4 @@
-// D3FN 002674A0 ForwardIfSecondHalf ret=none depth=2 state=wip
+// D3FN 002674A0 ForwardIfSecondHalf ret=none depth=2
 // (x, pair of halfwords, y) (8 callers): with the pair's second halfword set, 008B4F50 (x, 0, its first, y).
 // D3ALSO 008B4F50
 #include "cpu/decomp.h"

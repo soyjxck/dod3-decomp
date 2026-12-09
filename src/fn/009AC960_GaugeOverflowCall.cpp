@@ -1,4 +1,4 @@
-// D3FN 009AC960 GaugeOverflowCall ret=none depth=2 state=wip
+// D3FN 009AC960 GaugeOverflowCall ret=none depth=2
 // (slot 0x0 of vtable 01611DD4) (pawn): its slot 0xB30 when its gauge (0x5A4) is not at most the constant at 0014C060
 // or bit 0x2000 of its class data's (0x5EC) 0x140 is set (registers as the original leaves them).
 #include "cpu/decomp.h"

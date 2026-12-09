@@ -1,4 +1,4 @@
-// D3FN 01486894 ExecIsInstallation ret=none state=wip
+// D3FN 01486894 ExecIsInstallation ret=none
 // ASqex03GamePawn::execIsInstallation (pawn, stack, result): P_FINISH, then *result = 1 for forms (byte 0x5E0) 11..15,
 // else 0.
 #include "cpu/decomp.h"

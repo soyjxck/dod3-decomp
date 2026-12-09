@@ -1,4 +1,4 @@
-// D3FN 00628AD8 ResetList ret=none depth=2 state=wip
+// D3FN 00628AD8 ResetList ret=none depth=2
 // (list, key) (1 caller): the key at 0, its array (4, count 8, max 0xC) emptied with the data reallocated to 0
 // (APP_REALLOC) when it had a capacity, -1 at 0x10 and 0 at 0x14.
 // D3ALSO 0001028C

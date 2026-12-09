@@ -1,4 +1,4 @@
-// D3FN 00958F90 PawnAttackRange834 ret=f1 depth=2 state=wip
+// D3FN 00958F90 PawnAttackRange834 ret=f1 depth=2
 // ASqex03GamePawn slot 0x834 (pawn) (21 classes): 0093003C (pawn)'s 0x38 times the 104-byte entry 0x4 of 0x460 ->
 // 0x3A8 -> 0xF8 at slot 0x888's index, times slots 0x854 and 0x840 (fmuls, in the original's order); the pawn's
 // 0x106C instead when that less the constant at 0008B6F0 is not below 0 (fsel).

@@ -1,4 +1,4 @@
-// D3FN 007656AC SlotOrDummy ret=r3 state=wip
+// D3FN 007656AC SlotOrDummy ret=r3
 // (object, index) (9 callers): the address of the object's 16-byte slot `index` (from 296) for 0..54; any other index
 // gets the dummy slot at 01A25F08 (its first word cleared and its flag at 01A25F00 set on first use).
 #include "cpu/decomp.h"

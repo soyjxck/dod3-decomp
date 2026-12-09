@@ -1,4 +1,4 @@
-// D3FN 007656FC SlotOrDummy2 ret=r3 state=wip
+// D3FN 007656FC SlotOrDummy2 ret=r3
 // (object, index) (4 callers): as 007656AC with the slots from 304 and the dummy at 01A25EF8 (flag 01A25EF0).
 #include "cpu/decomp.h"
 

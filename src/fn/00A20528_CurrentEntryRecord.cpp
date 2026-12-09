@@ -1,4 +1,4 @@
-// D3FN 00A20528 CurrentEntryRecord ret=r3 depth=2 state=wip
+// D3FN 00A20528 CurrentEntryRecord ret=r3 depth=2
 // (object, index) (3 callers): through its slot 0x4DC, a holder whose current entry (the array 0x2DC4 at the index
 // 0x2DE0, valid while below the count 0x2DC8) has records (count 0x1E0 above 0): the address of record `index`
 // (84 bytes each, from 0x1DC); 0 at every failed step.

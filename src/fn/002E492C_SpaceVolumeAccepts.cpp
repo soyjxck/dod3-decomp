@@ -1,4 +1,4 @@
-// D3FN 002E492C SpaceVolumeAccepts ret=r3 depth=2 state=wip
+// D3FN 002E492C SpaceVolumeAccepts ret=r3 depth=2
 // ASqex03SpaceMaterialVolume slot 0x1B4 (volume, component, actor, flags): with flag 0x20000000 of 0x1F0 the actor must
 // exist and its slot 0x2FC answer non-zero, else 0. Then: with bit 0x800000 of 0xAC, 1 for flag 0x80, else 0; without
 // it, 0 unless flag 0x8; with flag 0x20, 1 when 0xB4's top bit or (0xB0 bit 0 and the component's 0x4000000 of 0x12C);

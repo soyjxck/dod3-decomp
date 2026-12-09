@@ -1,4 +1,4 @@
-// D3FN 00195154 SetComponentFlag27 ret=none depth=2 state=wip
+// D3FN 00195154 SetComponentFlag27 ret=none depth=2
 // UArrowComponent slot 0x244 (60 classes) (component, value): when bit 27 of the flags at 0x128 differs from value (the
 // whole word compared), the bit takes value's bit 0 and 0026D238 (component, value) is called.
 // D3ALSO 0026D238

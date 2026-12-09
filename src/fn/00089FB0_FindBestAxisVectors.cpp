@@ -1,4 +1,4 @@
-// D3FN 00089FB0 FindBestAxisVectors ret=none state=wip
+// D3FN 00089FB0 FindBestAxisVectors ret=none
 // FVector::FindBestAxisVectors (v, &axis1, &axis2) (10 callers): axis1 = (1,0,0) when |z| is above |x| and |y|, else
 // (0,0,1) (1 and 0 at 00089F9C/00089FA0), stored, then made perpendicular to v (axis1 - v * (axis1 . v)) and
 // normalised as SafeNormal does (as is at length 1; frsqrte and three Newton steps, h at 00089FA8; 0 below the

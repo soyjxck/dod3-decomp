@@ -1,4 +1,4 @@
-// D3FN 006AFA0C CopyVector4C0 ret=none state=wip
+// D3FN 006AFA0C CopyVector4C0 ret=none
 // (out, object): the four floats at the object's 0xC0.
 #include "cpu/decomp.h"
 

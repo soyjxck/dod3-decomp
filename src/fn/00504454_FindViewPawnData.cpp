@@ -1,4 +1,4 @@
-// D3FN 00504454 FindViewPawnData ret=r3 state=wip
+// D3FN 00504454 FindViewPawnData ret=r3
 // (slot 0x38 of vtable 016A1348) (this, key): the class data (0x460) of the pawn (0x40) of the first entry of the
 // engine's list (01999164: 0x4B4, count 0x4B8) whose owner (0x68) is this - 60 and whose key (0x64) is `key`; 0 when
 // none matches, or the match has no pawn or class data.

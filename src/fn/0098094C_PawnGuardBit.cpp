@@ -1,4 +1,4 @@
-// D3FN 0098094C PawnGuardBit ret=r3 state=wip
+// D3FN 0098094C PawnGuardBit ret=r3
 // ASqex03GamePawn slot 0xAB8: bit 30 of 0x13CC when 0x13C4 is set and the class data's (0x460) 0x47C has bit 9 or
 // bit 10; else 0.
 #include "cpu/decomp.h"

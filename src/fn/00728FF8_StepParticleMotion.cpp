@@ -1,4 +1,4 @@
-// D3FN 00728FF8 StepParticleMotion ret=none state=wip
+// D3FN 00728FF8 StepParticleMotion ret=none
 // (emitter, particle, f1 = pull, f2 = dt) (1 caller): unless bit 0x20000000 of the emitter's module (0x10 -> 0x44 ->
 // 0x50) is set, when the emitter's moved (0x2C..0x34 against 0xE8..0xF0, squared length above the constant at
 // 0008C3F0) the velocity (0x10) is pulled by f1 times the move back; then the old position (0) takes the velocity

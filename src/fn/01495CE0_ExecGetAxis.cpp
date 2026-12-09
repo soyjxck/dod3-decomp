@@ -1,4 +1,4 @@
-// D3FN 01495CE0 ExecGetAxis ret=none depth=2 state=wip
+// D3FN 01495CE0 ExecGetAxis ret=none depth=2
 // USqex03GameInput::execGetAxis (input, stack, result): the byte parameter evaluated as the original does it, through
 // GNatives (0x019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's
 // object) into a byte in the frame at 0x70; the code pointer (0x18) past the parameter end; then *result = the axis

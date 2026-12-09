@@ -1,4 +1,4 @@
-// D3FN 01046CD4 EmptyNestedStackArray ret=none depth=2 state=wip
+// D3FN 01046CD4 EmptyNestedStackArray ret=none depth=2
 // (array, slack) (1 caller, UAnimNodeBlendBase slot 0x170): empties an inline-allocated array of 12-byte inner arrays
 // on the memory stack (data 0x48 or inline at the array, count 0x4C, max 0x50): each inner array's count and max
 // cleared (the data read again each time), the count cleared, and when the max changes to above 6, a new block of

@@ -1,4 +1,4 @@
-// D3FN 013581D0 TranslationMatrix ret=none state=wip
+// D3FN 013581D0 TranslationMatrix ret=none
 // FTranslationMatrix (out, vector) (2 callers): the identity with the vector in the fourth row.
 #include "cpu/decomp.h"
 

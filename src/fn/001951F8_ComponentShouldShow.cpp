@@ -1,4 +1,4 @@
-// D3FN 001951F8 ComponentShouldShow ret=r3 depth=2 state=wip
+// D3FN 001951F8 ComponentShouldShow ret=r3 depth=2
 // UArrowComponent slot 0x250 (component): 0 unless its depth byte (0x122) is at most the limit at 01A12D8C and (with
 // either 01A12ADC or 019BD78C set) bit 0x10 of its 0x12C is set; then, by whether 019BD6DC is set, one of two tests
 // (flag 0x20000000 of 0x128 clear and the owner (0x4C) missing, without bit 0x20000000 of its 0xAC, or this one's

@@ -1,4 +1,4 @@
-// D3FN 001FCD9C ExecHiddenByShowNav ret=none depth=2 state=wip
+// D3FN 001FCD9C ExecHiddenByShowNav ret=none depth=2
 // AActor::execShouldBeHiddenBySHOW_NavigationNodes (actor, stack, result): P_FINISH, then *result = its slot 0x16C.
 #include "cpu/decomp.h"
 

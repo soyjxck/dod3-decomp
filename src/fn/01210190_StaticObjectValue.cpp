@@ -1,4 +1,4 @@
-// D3FN 01210190 StaticObjectValue ret=r3 depth=2 state=wip
+// D3FN 01210190 StaticObjectValue ret=r3 depth=2
 // (2 callers): a function-static object at 01AD8818, built on first use (its flag at 01AD8830): words 8, 0xC and 0x14
 // zero, the top bit of 0x10 cleared, vtable 0165BD34, then its constructor's tail (002684C4); returns its word at 0x14.
 // D3ALSO 002684C4

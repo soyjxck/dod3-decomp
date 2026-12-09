@@ -1,4 +1,4 @@
-// D3FN 00EC3CDC SparseArrayIteratorInit ret=none state=wip
+// D3FN 00EC3CDC SparseArrayIteratorInit ret=none
 // A sparse array iterator's constructor (iterator, array, r5, start index) (14 callers): the embedded
 // TConstSetBitIterator over the array's allocation bits (0x1C, inline at 0xC; bit count 0x20) set at the start index
 // ({ bits 0, word 4, mask 8, inline data 0xC, unvisited 0x10, current 0x14, base 0x18 }) and advanced to the first set

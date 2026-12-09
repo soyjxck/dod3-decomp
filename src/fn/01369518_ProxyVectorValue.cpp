@@ -1,4 +1,4 @@
-// D3FN 01369518 ProxyVectorValue ret=r3 depth=2 state=wip
+// D3FN 01369518 ProxyVectorValue ret=r3 depth=2
 // vt_016D0278 slot 0x4, a material render proxy's GetVectorValue (proxy, name, &out, context): for the five names at
 // 013694F0 the proxy's own vectors (0x5C, 0x6C, 0x7C, 0x8C, 0x9C; floats through the FPU: a signalling NaN comes out
 // quiet) and 1; else the parent's (0x58) answer, or 0 without one.

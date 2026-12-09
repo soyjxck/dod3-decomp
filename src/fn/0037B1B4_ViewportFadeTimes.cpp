@@ -1,4 +1,4 @@
-// D3FN 0037B1B4 ViewportFadeTimes ret=none depth=2 state=wip
+// D3FN 0037B1B4 ViewportFadeTimes ret=none depth=2
 // (viewport, mode, &a, &b) (1 caller): when a's flag (0x80000000) is set and its kind (byte 4) differs from the
 // fader's (0x224 -> 0xC): the fader's 60-byte state moved (00E9740C) to 0x10 and stamped with the clock (the double at
 // 019BD690), the kind's preset (01A185C0 + kind * 64) copied to 0x90, its end time (clock + a's 0xC) and level (a's 8,

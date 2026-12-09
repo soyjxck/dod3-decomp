@@ -1,4 +1,4 @@
-// D3FN 00950D14 PawnStanceEntry ret=r3 state=wip
+// D3FN 00950D14 PawnStanceEntry ret=r3
 // (pawn, own) (13 callers): the address of a 136-byte entry in the class data's (0x460) table 0x3EC -> 0x5C: with own
 // set, index the byte at 0x2B40 -> 0xD0; else 0 without a target (0x13C4) or a 0x414; with flag 0x8000 of 0x844 the
 // byte at 0x4A1; else the target's form entry (its 0x460 -> 0x398 -> 0xC8, 196 bytes by its 0x455) word 0xB8 when the

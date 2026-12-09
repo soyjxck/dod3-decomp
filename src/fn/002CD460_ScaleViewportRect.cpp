@@ -1,4 +1,4 @@
-// D3FN 002CD460 ScaleViewportRect ret=none state=wip
+// D3FN 002CD460 ScaleViewportRect ret=none
 // (object, &x, &y, &width, &height, f1 = x, f2 = y, f3 = width, f4 = height) (2 callers, UGameViewportClient slot 0x16C
 // among them): the rectangle stored as ints (fctiwz). When 0x35C is set, the object's scale (0x358) is below the
 // constant at 002CD44C and 0x420 is 0: the screen scale (01A130E0) times the constant at 002CD450, clamped to

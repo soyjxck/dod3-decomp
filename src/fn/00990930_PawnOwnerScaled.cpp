@@ -1,4 +1,4 @@
-// D3FN 00990930 PawnOwnerScaled ret=f1 state=wip
+// D3FN 00990930 PawnOwnerScaled ret=f1
 // ASqex03GamePawn (pawn): the float at 0x8C times the float at 0x1CC of the owner of its owner (0x460, twice).
 #include "cpu/decomp.h"
 

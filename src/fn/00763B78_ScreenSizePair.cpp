@@ -1,4 +1,4 @@
-// D3FN 00763B78 ScreenSizePair ret=none state=wip
+// D3FN 00763B78 ScreenSizePair ret=none
 // (out pair, -, square) (2 callers): the 0076E89C sizes without its helpers: with square both halves the word at
 // 01A13120 capped by 01991260, else the word at 01A1311C capped by 01991258 and by 0199125C (1 below 1).
 #include "cpu/decomp.h"

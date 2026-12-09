@@ -1,4 +1,4 @@
-// D3FN 0098E000 PawnScaleGauge ret=none state=wip
+// D3FN 0098E000 PawnScaleGauge ret=none
 // ASqex03GamePawn slot 0xC54: with a gauge object (0x23E0): flag 0x10000000 of its 0x50 set and its 0x1B8 = the
 // pawn's 0x2CC0 -> 0x1C0 times (c - 0x14D4 * c) for c the constant at 00450C60 (fnmsubs). Steps as the lifted code.
 #include "cpu/decomp.h"

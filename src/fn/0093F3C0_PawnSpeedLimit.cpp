@@ -1,4 +1,4 @@
-// D3FN 0093F3C0 PawnSpeedLimit ret=none depth=2 state=wip
+// D3FN 0093F3C0 PawnSpeedLimit ret=none depth=2
 // ASqex03GamePawn slot 0x6A0: the float at 0x1284 set to the constant at 0008C3F0 unless the mode at 0x490 is 1;
 // then the pawn's virtual 0x5BC gives a value, and when that is below the upper bound (4) of the class's range entry
 // (0x460 -> 0x3A4 -> 0xEC, 8 bytes each, indexed by the action's 0x11E), the entry's lower bound (0) is taken.

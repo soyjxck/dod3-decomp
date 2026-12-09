@@ -1,4 +1,4 @@
-// D3FN 004B8F74 ClassFlagsAllOrAny ret=r3 state=wip
+// D3FN 004B8F74 ClassFlagsAllOrAny ret=r3
 // (object) (4 callers): with the flags at 0x18 of the object's 0 (bit 0 set): 1 when they lack a bit of the mask at
 // 01A1D060 (3, set on first use with its flag 01A1D050), or share one with the mask at 01A1D070 (0, likewise with
 // 01A1D058); else 0.

@@ -1,4 +1,4 @@
-// D3FN 00B93A58 RotationFromSource ret=r3 depth=2 state=wip
+// D3FN 00B93A58 RotationFromSource ret=r3 depth=2
 // (out, node): a 3x3 rotation and a position for the node. With a source object at 0xC: its rotation quaternion
 // (vtable slot 8, into this frame) made into the matrix (1 - 2(y^2 + z^2) and so on, the TOC's constants 1 and -2, the
 // last step of each sum fused), and its position (slot 4); without one, the node's own matrix (0x34) and position

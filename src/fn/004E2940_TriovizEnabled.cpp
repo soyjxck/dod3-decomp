@@ -1,4 +1,4 @@
-// D3FN 004E2940 TriovizEnabled ret=r3 state=wip
+// D3FN 004E2940 TriovizEnabled ret=r3
 // UDwTriovizImplEffect slot 0x128 (effect, view) (3 callers): 0 unless bit 0x20 of the view's 0 -> 0x18 is set; then
 // bit 0x40000000 of the effect's 0x3C.
 #include "cpu/decomp.h"

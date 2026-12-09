@@ -1,4 +1,4 @@
-// D3FN 0034A558 AnimNodeHasTwoParents ret=r3 state=wip
+// D3FN 0034A558 AnimNodeHasTwoParents ret=r3
 // UAnimNode slot 0x178 (7 classes) (node): with more than one parent (0x5C, count 0x60), the global search tag at
 // 01A185AC goes up by one and the parents are walked (each visited once, marked with the tag at 0xB0; only those with
 // the top bit of 0x40): a parent counts when the node is among its children (24-byte entries at 0xB4, count 0xB8; the

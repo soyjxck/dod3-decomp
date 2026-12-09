@@ -1,4 +1,4 @@
-// D3FN 009269A4 TrackActorSlot124 ret=r3 depth=2 state=wip
+// D3FN 009269A4 TrackActorSlot124 ret=r3 depth=2
 // USqex03MatineeInterpTrack_RtpeBasePosture slot 0x508: its actor's (0x420) virtual 0x124 called on it, the result
 // returned; 0 without an actor.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 000C4858 EitherGlobalSet ret=r3 state=wip
+// D3FN 000C4858 EitherGlobalSet ret=r3
 // (2 callers): 1 when the word at 01A0C2AC or the one at 01A0C2B4 is set, else 0.
 #include "cpu/decomp.h"
 

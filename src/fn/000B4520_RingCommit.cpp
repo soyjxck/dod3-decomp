@@ -1,4 +1,4 @@
-// D3FN 000B4520 RingCommit ret=none state=wip
+// D3FN 000B4520 RingCommit ret=none
 // (allocation) (174 callers): when the allocation (ring 0, end 8) is still open (4), publish it: the ring's write
 // position (8) set to its end and the busy word (0xC) cleared after the original's lwsync, so the reader sees the
 // command's bytes first; then the allocation closed.

@@ -1,4 +1,4 @@
-// D3FN 00E9A4CC StrchrW ret=r3 state=wip
+// D3FN 00E9A4CC StrchrW ret=r3
 // appStrchr for 16-bit characters (string, character) (41 callers): the address of the first occurrence, or 0 when
 // the string ends first.
 #include "cpu/decomp.h"

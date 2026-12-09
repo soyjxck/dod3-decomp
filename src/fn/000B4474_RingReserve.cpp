@@ -1,4 +1,4 @@
-// D3FN 000B4474 RingReserve ret=r3 state=wip
+// D3FN 000B4474 RingReserve ret=r3
 // (out, ring, bytes): reserves `bytes` in a ring buffer shared with another thread (174 callers). Marks the ring busy
 // (0xC = 1), rounds the size up to the ring's alignment (0x14), and takes the space after the write position (8) or, when
 // that equals the end of the used part (4), from the start (0); out = { ring, start, end (no further than 4) }. Then it

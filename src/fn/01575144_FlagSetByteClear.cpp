@@ -1,4 +1,4 @@
-// D3FN 01575144 FlagSetByteClear ret=r3 state=wip
+// D3FN 01575144 FlagSetByteClear ret=r3
 // (object): 1 when flag 4 of 0x10 is set and the byte at 0x120 is 0, else 0.
 #include "cpu/decomp.h"
 

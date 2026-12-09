@@ -1,4 +1,4 @@
-// D3FN 01454ED8 ResetChannelState ret=none state=wip
+// D3FN 01454ED8 ResetChannelState ret=none
 // (state) (1 caller): the top two bits of the word at 0 and of 0x2C cleared, the top bit of 0x4C cleared, and the
 // words 4..0x1C, 0x30..0x38 and 0x48 zero.
 #include "cpu/decomp.h"

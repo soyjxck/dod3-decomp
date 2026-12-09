@@ -1,4 +1,4 @@
-// D3FN 00263468 CallWithOwnerWords ret=none depth=2 state=wip
+// D3FN 00263468 CallWithOwnerWords ret=none depth=2
 // (a, b, c, d, e, -, g) (43 callers): 00263254 (a, b, c's 0x2C or 0, d's 0x30 or 0, e, 0, g, c), then 008B3D00 with
 // the registers as that leaves them.
 // D3ALSO 00263254 008B3D00

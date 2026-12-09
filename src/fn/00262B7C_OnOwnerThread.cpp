@@ -1,4 +1,4 @@
-// D3FN 00262B7C OnOwnerThread ret=r3 depth=2 state=wip
+// D3FN 00262B7C OnOwnerThread ret=r3 depth=2
 // (54 callers): 1 without the object at 01991238; else whether this thread's id (the 64-bit thread-local word at r13
 // - 0x6EFC; 008AEF04 called first while the word at r13 - 0x6EEC is 0) equals, in its low word, what the object's
 // slot 0x1C answers.

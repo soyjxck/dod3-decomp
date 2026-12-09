@@ -1,4 +1,4 @@
-// D3FN 0091C988 FormIs11To15 ret=r3 state=wip
+// D3FN 0091C988 FormIs11To15 ret=r3
 // (x) (3 callers): 1 when the byte at 0x5E0 is 11..15, else 0.
 #include "cpu/decomp.h"
 

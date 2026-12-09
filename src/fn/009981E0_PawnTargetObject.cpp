@@ -1,4 +1,4 @@
-// D3FN 009981E0 PawnTargetObject ret=r3 state=wip
+// D3FN 009981E0 PawnTargetObject ret=r3
 // ASqex03GamePawn slot 0xD78: 0 when its flags (0x520) have bit 8; else the object at 0x748, or failing that the word
 // at 0xEC of the object at 0x5E8, or 0.
 #include "cpu/decomp.h"
