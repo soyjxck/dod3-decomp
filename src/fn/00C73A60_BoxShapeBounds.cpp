@@ -1,4 +1,4 @@
-// D3FN 00C73A60 box_shape_bounds ret=none unused=f1 depth=1
+// D3FN 00C73A60 box_shape_bounds ret=f1 depth=1
 // A box shape's bounds in the world (physics library): first, if its body has moved since, the shape's own place again from
 // the body's turn (a quaternion) and place; then the corners, from the half sizes and the turn's nine numbers.
 //
@@ -51,6 +51,8 @@ template <class M> void d3_box_shape_bounds(ppu_context* ctx)
         st<M>(shape + 0x48, m2, 12);
         st<M>(shape + 0x54, p, 12);
         M::w32(shape + 0x2C, M::r32(body + 0x140));
+        // a pointer target: hand back the original's f1, the second of the nine numbers (else f1 is left as it came)
+        ctx->fpr[1] = (double)m0[1];
     } else {
         m0 = ld4<M>(shape + 0x30, 12);
         m1 = ld4<M>(shape + 0x3C, 12);

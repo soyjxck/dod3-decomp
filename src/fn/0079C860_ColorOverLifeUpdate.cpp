@@ -1,4 +1,4 @@
-// D3FN 0079C860 ColorOverLifeUpdate ret=none unused=r3,f1 depth=3
+// D3FN 0079C860 ColorOverLifeUpdate ret=r3,f1 depth=3
 // UParticleModuleColorOverLife::Update(this, owner, offset, DeltaTime): every live particle's colour and alpha from the
 // two distributions' tables. Without both tables (a distribution object is asked then) it is left to the lifted body.
 #include "d3/particle.h"
@@ -15,11 +15,14 @@ template <class M> void d3_ColorOverLifeUpdate(ppu_context* ctx)
     const uint32_t self = (uint32_t)ctx->gpr[3], inst = (uint32_t)ctx->gpr[4];
     if (!inst) return;
     const int32_t count = (int32_t)M::r32(inst + kInstCount);
-    if (count <= 0) return;
+    // A virtual slot, so hand back the original's r3 and f1: r3 is this when there is no instance, else the last word
+    // it loaded (the count, the particles, the indices), or the alpha distribution its table check returned; f1 is
+    // the DeltaTime passed in unless a particle was coloured, then the last alpha it stored.
+    if (count <= 0) { ctx->gpr[3] = (uint32_t)count; return; }
     const uint32_t data = M::r32(inst + kInstData);
-    if (!data) return;
+    if (!data) { ctx->gpr[3] = 0; return; }
     const uint32_t indices = M::r32(inst + kInstIndices);
-    if (!indices) return;
+    if (!indices) { ctx->gpr[3] = 0; return; }
     if (!d3p_has_table<M>(self + kColor) || !d3p_has_table<M>(self + kAlpha)) {
         if constexpr (M::overlay) dod3_ovl_call(ctx, 0x0079C860u);
         else {
@@ -31,6 +34,8 @@ template <class M> void d3_ColorOverLifeUpdate(ppu_context* ctx)
     const uint32_t stride = M::r32(inst + kInstStride);
     d3p_table color, alpha;
     bool loaded = false;
+    float lastal = 0.0f;
+    bool coloured = false;
 #if D3P_X86
     __m128 start = _mm_setzero_ps(), scale = start;
     __m128i chunk = _mm_setzero_si128(), ahead = chunk, last = chunk, table = chunk;
@@ -72,7 +77,11 @@ template <class M> void d3_ColorOverLifeUpdate(ppu_context* ctx)
         const float al = d3p_fmadds(a.frac, d3_rf<M>(a.b) - a0, a0);
         d3p_st4<M>(p + kPColor, d3p_fixnan(d3p_set(rgb.f[0], rgb.f[1], rgb.f[2], al)));
 #endif
+        lastal = d3_rf<M>(p + kPColor + 12);
+        coloured = true;
     }
+    ctx->gpr[3] = self + kAlpha;
+    if (coloured) ctx->fpr[1] = (double)lastal;
 }
 template void d3_ColorOverLifeUpdate<MemDirect>(ppu_context*);
 template void d3_ColorOverLifeUpdate<MemOverlay>(ppu_context*);

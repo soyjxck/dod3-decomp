@@ -1,4 +1,4 @@
-// D3FN 009FFA20 MenuLayerAt ret=none unused=r3,f1 depth=2
+// D3FN 009FFA20 MenuLayerAt ret=r3,f1 depth=2
 // USqex03Menu's layer (68 bytes) at a time of its animation: a copy of the layer, with place, size and colour blended
 // between two keys (28 bytes each). A time below 0 means the menu's own time (+0x58).
 //   the data: +0x50 layers, +0x5C keys. A layer: +0 place, +8 size, +0x10 colour, +0x14 depth, +0x38 first key, +0x3C keys
@@ -70,6 +70,8 @@ template <class M> void d3_MenuLayerAt(ppu_context* ctx)
     if (depth != depth) return D3_LIFTED(M, ctx, 009FFA20);
     putf(layer + 0x14, depth);
     M::wr(out, layer, 68);
+    // a pointer target: hand back the original's f1, the depth it stored (r3 is still the copy's address, as there)
+    ctx->fpr[1] = (double)depth;
 }
 template void d3_MenuLayerAt<MemDirect>(ppu_context*);
 template void d3_MenuLayerAt<MemOverlay>(ppu_context*);

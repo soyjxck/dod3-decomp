@@ -1,4 +1,4 @@
-// D3FN 00F80690 RotationKeys ret=none unused=r3,v2 depth=3
+// D3FN 00F80690 RotationKeys ret=r3,v2 depth=3
 // The rotations of all bones of a sequence at a time (00F80690): every track's, and the quaternion's signs turned over.
 #include "d3/anim_keys.h"
 
@@ -31,7 +31,11 @@ template <class M> void d3_RotationKeys(ppu_context* ctx)
             ctx->gpr[1] = sp;
         }
         v4_st<M>(atom, v4_fix(v4_ld<M>(atom) * v4_ld<M>(0x01A11EF0)));
+        if (i + 1 == (uint32_t)count) M::rd(atom & ~15u, &ctx->vr[2], 16);    // v2: the last rotation, as stored
     }
+    // A pointer target, so it hands back what the original leaves: r3 0x01A10000 (the high half of 01A11EF0's address) and
+    // v2 the last bone's rotation; with no tracks both are left as they came.
+    ctx->gpr[3] = 0x01A10000;
 }
 template void d3_RotationKeys<MemDirect>(ppu_context*);
 template void d3_RotationKeys<MemOverlay>(ppu_context*);

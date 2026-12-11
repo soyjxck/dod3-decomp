@@ -1,8 +1,12 @@
-// D3FN 007B6C48 SubUVUpdate ret=none unused=r3,f1 depth=3
+// D3FN 007B6C48 SubUVUpdate ret=r3,f1 depth=3
 // D3ALSO 007B6FA0
 // UParticleModuleSubUV::Update(Owner, Offset, DeltaTime): which picture each particle shows, and the next one and how much of
 // it; 007B6FA0 (the module's slot 0x198, which picture) written into it. The picture's number out of a table, or random.
 // A particle's payload at inst + 0x1C: the time of the last choice, x and y of the picture, how much of the next, its x, y.
+// r3, f1 handed back as the PPC leaves them (virtual slot): r3 0 when there is nothing to do, else the type data's slot 0x1B0
+// result (0 with none), then one's address 0008C3F0 (the rows with a share of each), then particle 0's: 1 frozen, 0 too late,
+// its next x; f1 dt or the type data's calls' f1, then the rows as a float, then the last time too late or the last next y
+// written (its fmuls, as stored).
 #include "d3/emitter_tick.h"
 #include "d3/distribution_table.h"
 
@@ -90,8 +94,8 @@ template <class M> void d3_SubUVUpdate(ppu_context* ctx)
     const uint32_t lod = M::r32(inst + kInstLod);
     uint32_t req = M::r32(lod + 0x44);
     uint32_t method = M::r8(req + 0x4B);
-    if (!method || !M::r32(inst + 0x1C)) return;
-    if ((method == 3 || method == 4) && !M::r32(req + 0x9C)) return;
+    if (!method || !M::r32(inst + 0x1C)) { ctx->gpr[3] = 0; return; }
+    if ((method == 3 || method == 4) && !M::r32(req + 0x9C)) { ctx->gpr[3] = 0; return; }
     const uint64_t entry = ctx->gpr[1], sp = entry - 0x120;
     ctx->gpr[1] = sp;
     const uint32_t f = (uint32_t)sp;
@@ -112,19 +116,23 @@ template <class M> void d3_SubUVUpdate(ppu_context* ctx)
     M::w32(req + 0x50, M::r32(req + 0x50) & ~0x80000u);
     const uint32_t off = M::r32(inst + 0x1C);
     method = M::r8(req + 0x4B);
-    if (!method || !off) return;
+    if (!method || !off) { ctx->gpr[3] = shares; return; }
     float by_x = d3_rf<M>(0x0008C3F0), by_y = by_x;
     const float one = by_x;
+    uint32_t r3v = 0x0008C3F0;
     if (shares == 1) {
         by_x = one / (float)(double)(int32_t)M::r32(req + 0x90);
         by_y = one / (float)(double)(int32_t)M::r32(req + 0x94);
+        r3v = M::r32(req + 0x94);
+        ctx->fpr[1] = (double)(float)(double)(int32_t)r3v;
     }
     const uint32_t indices = M::r32(inst + kInstIndices), stride = M::r32(inst + kInstStride), data = M::r32(inst + kInstData);
     ctx->gpr[1] = sp;
+    double f1v = ctx->fpr[1];
     for (int32_t i = (int32_t)M::r32(inst + kInstCount) - 1; i >= 0; i--) {
         const uint32_t p = data + stride * M::r16(indices + (uint32_t)i * 2);
-        if (M::r32(p + kPFlags) & 1) continue;
-        if (d3_rf<M>(p + kPRelativeTime) > one) continue;
+        if (M::r32(p + kPFlags) & 1) { r3v = 1; continue; }
+        if (d3_rf<M>(p + kPRelativeTime) > one) { r3v = 0; f1v = d3_rf<M>(p + kPRelativeTime); continue; }
         const uint32_t payload = p + off;
         const uint32_t code = d3em::slot_code<M>(M::r32(module), 0x198);
         bool next;
@@ -157,8 +165,12 @@ template <class M> void d3_SubUVUpdate(ppu_context* ctx)
         put<M>(payload + 8, y, by_y);
         put<M>(payload + 0x10, x2, by_x);
         put<M>(payload + 0x14, y2, by_y);
+        r3v = (uint32_t)x2;
+        f1v = d3_rf<M>(payload + 0x14);
     }
     ctx->gpr[1] = entry;
+    ctx->gpr[3] = r3v;
+    ctx->fpr[1] = f1v;
 }
 template void d3_SubUVUpdate<MemDirect>(ppu_context*);
 template void d3_SubUVUpdate<MemOverlay>(ppu_context*);

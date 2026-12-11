@@ -1,4 +1,4 @@
-// D3FN 0136929C DeleteSubUVData ret=none unused=r3 depth=2
+// D3FN 0136929C DeleteSubUVData ret=r3 depth=2
 // A SubUV emitter's data: destroyed and freed (particle_free.h).
 #include "d3/particle_free.h"
 

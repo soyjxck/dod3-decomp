@@ -1,6 +1,7 @@
 // D3FN 01217218 MaterialPixelValues ret=none unused=r3,f1 depth=8
 // A material's pixel shader values for a draw (material_pixel.h): (parameters, shader, the material's expressions,
 // context, cache).
+// f1: scratch of 008B4EF8 / 008B5308 / 00182F74, which material_pixel.h replaces; not matched (Mac's liveness pass)
 #include "d3/gcm.h"
 #include "d3/material_pixel.h"
 

@@ -1,4 +1,4 @@
-// D3FN 007B3B88 SizeMultiplyVelocityUpdate ret=none unused=r3,f1 depth=3
+// D3FN 007B3B88 SizeMultiplyVelocityUpdate ret=r3 unused=f1 depth=3
 // UParticleModuleSizeMultiplyVelocity::Update(this, owner, offset, DeltaTime): every live particle's size times its
 // speed times a vector of its age. 00109080, 00105C90 and 00105160 (the vector out of a table, or picked at random
 // between two) are written into it. A distribution object, or a table with locked axes, is left to the lifted body.
@@ -39,9 +39,13 @@ template <class M> void d3_SizeMultiplyVelocityUpdate(ppu_context* ctx)
     bool loaded = false, random = false;
     uint32_t axes = 0;
     d3p_v4 cap_max = d3p_zero(), cap_min = cap_max;
+    // A virtual slot, so hand back the original's r3 (this when there are no particles): from the last particle looked
+    // at, 1 (its frozen bit) or the z axis bit it tested last. f1: with no axis on, the original still leaves the
+    // speed it works out, which this never computes; not reachable natively (Mac's liveness pass to prove unused).
+    uint32_t r3out = 0;
     for (int32_t i = count - 1; i >= 0; i--) {
         const uint32_t p = data + stride * M::r16(indices + (uint32_t)i * 2);
-        if (M::r32(p + kPFlags) & 1) continue;
+        if (M::r32(p + kPFlags) & 1) { r3out = 1; continue; }
         if (!loaded) {
             const uint32_t op = M::r8(dist + kRawOp);
             bool ours = M::r32(dist + kRawDistribution) == 0 && (op == 1 || op == 2);
@@ -68,6 +72,7 @@ template <class M> void d3_SizeMultiplyVelocityUpdate(ppu_context* ctx)
                                   axes & 1 ? d3_rf<M>(self + kCapMin + 8) : 0.0f, 0.0f);
             }
         }
+        r3out = axes & 1;
         uint32_t s1 = 0, s2 = 0, s3 = 0;
         if (random) {
             s1 = step(M::r32(kSeed));
@@ -94,6 +99,7 @@ template <class M> void d3_SizeMultiplyVelocityUpdate(ppu_context* ctx)
         if (axes & 2) d3_wf<M>(p + kPSize + 4, d3p_y(size));
         if (axes & 1) d3_wf<M>(p + kPSize + 8, d3p_z(size));
     }
+    ctx->gpr[3] = r3out;
 }
 template void d3_SizeMultiplyVelocityUpdate<MemDirect>(ppu_context*);
 template void d3_SizeMultiplyVelocityUpdate<MemOverlay>(ppu_context*);

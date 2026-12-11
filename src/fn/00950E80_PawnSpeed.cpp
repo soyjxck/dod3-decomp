@@ -1,4 +1,4 @@
-// D3FN 00950E80 PawnSpeed ret=none unused=r3,f1 depth=3
+// D3FN 00950E80 PawnSpeed ret=r3,f1 depth=3
 // How fast a pawn's animation plays this frame: a product of some fifteen factors, given to the animation (+ 0x122C keeps
 // it). The virtuals it asks for the factors are written out.
 #include "d3/pawn_speed.h"
@@ -148,6 +148,7 @@ template <class M> void d3_PawnSpeed(ppu_context* ctx)
         quiet = !cfg || (int32_t)M::r32(cfg + 0x158) <= 0;
     }
     if (!quiet) ask<M>(ctx, p, d790);
+    ctx->gpr[3] = 0;    // r3 as the original leaves it without the 0xB74 call: the 0x528 bit it tested (0); else 0xB74's r3
     if (M::r32(p + 0x528) & 0x20000) ask<M>(ctx, p, slot<M>(p, 0xB74));
     ctx->gpr[1] = sp;
 }

@@ -3,6 +3,7 @@
 // direction as a matrix, scaled to the object's size.
 //
 // The matrix depends on nothing but the direction, and some fifty objects a frame ask for the same one: the last one is kept.
+// f1: scratch of 007684F0's lifted body (its native leaves another); not matched (Mac's liveness pass to prove unused)
 #include "d3/shadow_fit.h"
 
 namespace {

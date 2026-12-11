@@ -1,4 +1,4 @@
-// D3FN 0141AEC0 LockedFree ret=none unused=r3 depth=2
+// D3FN 0141AEC0 LockedFree ret=r3 depth=2
 // D3ALSO 00049D20 000C4800 008CDC20 008CD6A0 008CDA38 008C45F0 008CD5D8 008C1B78 008C38B4 008C425C 008C2768
 // GMalloc's slot 0x10, Free(block): the lock, the allocator's Free, the lock given back. No block: nothing.
 #include "d3/locked_malloc.h"

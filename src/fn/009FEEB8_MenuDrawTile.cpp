@@ -7,6 +7,8 @@
 // bytes), +14 angle, +18 turning point, +20 place in the texture, +28 size, +30 texture number, +34 mode, +40 flags (top
 // bit: a material). Then on the stack: the canvas, and three words for slot 128.
 #include "d3/canvas.h"
+// r3: on a drawn tile the original leaves the r3 of 0063ECB0/0063E410/0063DEB8's deep callees (005FA510, 0063DE2C, ...),
+// which d3/canvas.h never computes; not reachable natively (Mac's liveness pass to prove unused)
 
 namespace {
 

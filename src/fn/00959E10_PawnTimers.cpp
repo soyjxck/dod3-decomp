@@ -1,6 +1,7 @@
 // D3FN 00959E10 PawnTimers ret=none unused=r3,f1 depth=4
 // A pawn's frame, first part: its four lists of timers, its effects on or off, its gauges, and a few checks that mostly
 // find nothing to do. Those are written out here; when there is something to do the game's own function is called.
+// r3,f1: scratch of the last virtual's quiet exit (0099A3D0: p/0/1; 0096D080: its timer's float) or of pawn_status.h's switch_effects; not reachable natively (Mac's liveness pass to prove unused)
 #include "d3/pawn_status.h"
 // D3ALSO 00990924 0098D81C 0095A838 0096D448 0095A348 0096D080 009997A8 0099A3D0 00A63C70 00A63E20 00A63E54 009981E0 00959CAC 009214C4 0093A430 0095B308
 

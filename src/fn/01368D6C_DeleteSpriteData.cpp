@@ -1,4 +1,4 @@
-// D3FN 01368D6C DeleteSpriteData ret=none unused=r3 depth=2
+// D3FN 01368D6C DeleteSpriteData ret=r3 depth=2
 // A sprite emitter's data: destroyed and freed (particle_free.h).
 #include "d3/particle_free.h"
 

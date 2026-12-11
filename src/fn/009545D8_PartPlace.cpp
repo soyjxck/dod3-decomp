@@ -1,5 +1,6 @@
 // D3FN 009545D8 PartPlace ret=none unused=r3,f1 depth=2
 // The place of a pawn's part in the world: its bone, plus an offset turned with the pawn. PawnPush (00954C18) has it inside.
+// r3: the original leaves an address of its path (the part entry / kZeroF / 0x01A0C494); which path is known only inside pawn.h's part_place (Mac's liveness pass to prove unused)
 #include "d3/pawn.h"
 template <class M> void d3_PartPlace(ppu_context* ctx)
 {

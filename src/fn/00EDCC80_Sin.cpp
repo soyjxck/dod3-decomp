@@ -1,6 +1,8 @@
 // D3FN 00EDCC80 Sin ret=f1 unused=r3 depth=2
 // The engine's sine, a float.
 #include "d3/light_volume.h"
+// r3: the original leaves the octant (n & 7, n = (int)(|x| * k)), which only d3_sin in light_volume.h computes (Mac's
+// liveness pass to prove unused)
 D3_LIFTED_DECL(00EDCC80);
 
 template <class M> void d3_Sin(ppu_context* ctx)

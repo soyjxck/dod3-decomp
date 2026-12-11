@@ -1,4 +1,4 @@
-// D3FN 0136CEBC DeleteParticleData ret=none unused=r3 depth=2
+// D3FN 0136CEBC DeleteParticleData ret=r3 depth=2
 // A particle system's data on the render thread: destroyed and freed, with its emitters' (particle_free.h).
 #include "d3/particle_free.h"
 

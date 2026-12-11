@@ -1,4 +1,5 @@
 // D3FN 012A82E8 UpdateOcclusion ret=r3 unused=f1 depth=3
+// f1: scratch of the callees the native replaces (00E9740C, 00613870, 0061CE34 on a batch with room) and of the eye/near-plane compares; not reachable natively (Mac's liveness pass to prove unused)
 // Is this primitive occluded in this view? (view state, the primitive's compact record, view, -, -, &is it proven
 // visible; f1: the time.) Takes the result of its occlusion query, gives the query back to the pool and asks for the next one:
 // the primitive's box goes into the batch of boxes the view draws as queries.

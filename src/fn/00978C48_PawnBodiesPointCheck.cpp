@@ -1,4 +1,5 @@
 // D3FN 00978C48 PawnBodiesPointCheck ret=r3 unused=f1 depth=3
+// unused=f1: f1 is the last body's scratch from 00630CC0/004CAB78; its one caller that hands it on sits at Pawn slot 0x9FC, which no call site loads.
 // Does a box that stands still touch the bodies of a pawn's physics asset? Called for each pawn by the clash lines of
 // attacks (0097BBE8). Every body: its bone (a name looked up in the mesh), the bone's matrix with directions of length 1,
 // and the 15 axes against its box (src/d3/box_check.h). With them 004CB194, 004C32C4, 004CAB78, 00630CC0, 005E7DA0,

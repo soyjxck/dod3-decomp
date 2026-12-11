@@ -1,8 +1,10 @@
-// D3FN 008B5308 SetSampler ret=none unused=r3 depth=2
+// D3FN 008B5308 SetSampler ret=r3 depth=2
 // The render thread's "set pixel shader sampler": (shader, sampler index, -, sampler state, texture, -, -, -, float
 // LOD bias, lowest LOD, highest LOD; on the stack: no mipmaps). Looks up the texture unit, counts the textures that
 // need a colour conversion, and writes the texture's, its filter's, its addressing's and its LOD's words: fifteen,
 // which the guest emits through E2060C/E21F38, E1E564, E1E648 and E1DF8C.
+// r3 handed back as the PPC leaves it (pointer target): the shader's sampler count when the index is past it or its unit is
+// 255, else the context E1DF8C was given (its room path leaves r3 alone).
 #include "d3/gcm.h"
 
 D3_LIFTED_DECL(008B5308);
@@ -32,9 +34,9 @@ template <class M> void d3_SetSampler(ppu_context* ctx)
     const uint32_t state = (uint32_t)ctx->gpr[6], tex = (uint32_t)ctx->gpr[7];
     const double bias = ctx->fpr[1], lowest = ctx->fpr[2], highest = ctx->fpr[3];
     if (!M::r32(shader + 0x24)) return D3_LIFTED(M, ctx, 008B5308);        // its code is not unpacked yet
-    if (index >= M::r16(M::r32(shader + 0x2C) + 0x14)) return;
+    if (index >= M::r16(M::r32(shader + 0x2C) + 0x14)) { ctx->gpr[3] = M::r16(M::r32(shader + 0x2C) + 0x14); return; }
     const uint32_t unit = M::r8(M::r32(shader + 0x30) + index);
-    if (unit == 255) return;
+    if (unit == 255) { ctx->gpr[3] = M::r16(M::r32(shader + 0x2C) + 0x14); return; }
     const uint32_t c = M::r32(gcm::kContext);
     const uint32_t at = M::r32(c + gcm::kCurrent);
     if (!gcm::room<M>(c, at, 60)) return D3_LIFTED(M, ctx, 008B5308);
@@ -81,6 +83,7 @@ template <class M> void d3_SetSampler(ppu_context* ctx)
     M::w32(at + 52, m + 0x1A0C);
     M::w32(at + 56, 0x80000000u | lo << 19 | hi << 7 | (uint32_t)M::r8(state + 0xD) << 4);
     M::w32(c + gcm::kCurrent, at + 60);
+    ctx->gpr[3] = c;
 }
 template void d3_SetSampler<MemDirect>(ppu_context*);
 template void d3_SetSampler<MemOverlay>(ppu_context*);

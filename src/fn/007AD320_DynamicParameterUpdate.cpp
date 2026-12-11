@@ -1,4 +1,4 @@
-// D3FN 007AD320 DynamicParameterUpdate ret=none unused=r3,f1 depth=3
+// D3FN 007AD320 DynamicParameterUpdate ret=f1 unused=r3 depth=3
 // UParticleModuleParameterDynamic::Update(Owner, Offset, DeltaTime): up to four numbers a particle gives its material, out of
 // tables by the particle's or the emitter's time, times a part of its velocity. The sets of numbers the game has code of its
 // own for (one, the first two, three, all four); other sets and anything but plain tables go to the lifted body.
@@ -47,6 +47,11 @@ template <class M> void d3_DynamicParameterUpdate(ppu_context* ctx)
     }
     const uint32_t stride = M::r32(inst + kInstStride);
     const float one = d3_rf<M>(0x0008C3F0);
+    // A virtual slot, so hand back the original's f1: the DeltaTime passed in unless a number was written, then the
+    // last one written. r3: on the two- to four-number paths, 00105B78's scratch (a table entry's address) inside
+    // the lookup w3at::value replaces; not reachable natively (Mac's liveness pass to prove unused).
+    float lastv = 0.0f;
+    bool wrote = false;
     for (int32_t i = count - 1; i >= 0; i--) {
         const uint32_t p = data + stride * M::r16(indices + (uint32_t)i * 2);
         if (M::r32(p + kPFlags) & 1) continue;
@@ -63,8 +68,11 @@ template <class M> void d3_DynamicParameterUpdate(ppu_context* ctx)
                 v = w3at::mul(v, by);
             }
             d3_wf<M>(p + q.to, v);
+            lastv = v;
+            wrote = true;
         }
     }
+    if (wrote) ctx->fpr[1] = (double)lastv;
 }
 template void d3_DynamicParameterUpdate<MemDirect>(ppu_context*);
 template void d3_DynamicParameterUpdate<MemOverlay>(ppu_context*);

@@ -1,4 +1,5 @@
 // D3FN 012B32D0 BoxCheckTree ret=r3 unused=f1,v2 depth=2
+// f1, v2: scratch of the lifted walk's triangle and box tests (d3/kdop_walk.h never computes them); not reachable natively (Mac's liveness pass to prove unused)
 // A moving box against a static mesh's collision tree: r3 the node (6 bytes), r4 the node in flight, r5 the query
 // (d3/kdop.h). The walk is in d3/kdop_walk.h, the triangle test (what can be said without func_00272E58) in
 // d3/sat_box_triangle.h. Without the vector instructions, and before the program's tables are ready, the lifted code.

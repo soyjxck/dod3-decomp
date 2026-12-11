@@ -2,6 +2,7 @@
 // A pawn's move is pushed away from the parts (upright cylinders) of the other pawns it would end up in. With it, from
 // the same file of the game: 00954960 (does this pawn push?), 009545D8 (a part's place), 009300F8 (the sizes of the
 // parts), 009547E0 (how deep two cylinders overlap), 00954490 and 00954330 (pulls of a lock-on target).
+// f1: scratch of 00954960/00954490/00954330 (written out here) on their many exits; not reachable natively (Mac's liveness pass to prove unused)
 #include "d3/pawn.h"
 #include <math.h>
 // D3ALSO 00992938 0099291C 000C4800 0092230C 00989DC0 00989E78 00954960
