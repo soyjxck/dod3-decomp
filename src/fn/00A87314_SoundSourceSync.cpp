@@ -1,7 +1,9 @@
-// D3FN 00A87314 SoundSourceSync ret=none depth=2
+// D3FN 00A87314 SoundSourceSync ret=r3 depth=2
 // vt_01767DC8 slot 0xC (source): with a wave instance (8) and neither 0x10 nor 0x44 set, the voice at 0x34 gets
 // 00E68318 (volume: the instance's 0xC times 0x10, fmuls), 00E68818 (pitch: its 0x64), each with a cleared word in
 // the frame at 0x80, and 00E685D4 (its location 0x74..0x7C and 1 as a 4-float vector in the frame at 0x70).
+// r3 is left with the source (no instance), the nonzero 0x10 or 0x44 word, or what 00E685D4 left, as the original
+// leaves them (a virtual slot: its callers are not all known).
 // D3ALSO 00E68318 00E68818 00E685D4
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
@@ -10,7 +12,15 @@ template <class M> void d3_SoundSourceSync(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3];
     const uint32_t w = M::r32(s + 8);
-    if (!w || M::r32(s + 0x10) || M::r32(s + 0x44)) return;
+    if (!w) return;
+    if (const uint32_t b = M::r32(s + 0x10)) {
+        ctx->gpr[3] = b;
+        return;
+    }
+    if (const uint32_t b = M::r32(s + 0x44)) {
+        ctx->gpr[3] = b;
+        return;
+    }
     const uint64_t sp = ctx->gpr[1];
     const uint32_t fr = (uint32_t)(sp - 0xB0);
     ctx->gpr[1] = fr;

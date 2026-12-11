@@ -1,4 +1,4 @@
-// D3FN 00A37778 AiManagerRestart ret=r3 depth=2
+// D3FN 00A37778 AiManagerRestart ret=r3,f1 depth=2
 // ASqex03AIManager slot 0x194 (manager, f1): 0x1F0 = -1, AActor's slot 0x194 (003D2140; manager, -1, f1), flags
 // 0x40000000 and 0x20000000 of 0x1D8 cleared, then slot 0x3AC (manager, f1 times the constant at 00A37770, fmuls;
 // the original calls the empty 00018EF0 between). Returns what 003D2140 gave.

@@ -43,8 +43,8 @@ template <class M> inline void teardown(ppu_context* ctx, uint32_t o, uint32_t v
         const uint32_t d = M::r32(data);
         M::w32(max, 0);
         M::w32(count, 0);
+        ctx->gpr[3] = d;            // the original leaves the word in r3 (appFree's answer replaces it when it is freed)
         if (!d) return;
-        ctx->gpr[3] = d;
         D3_CALL(M, ctx, 00010230);
         M::w32(data, 0);
     };

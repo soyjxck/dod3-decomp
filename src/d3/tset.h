@@ -93,6 +93,7 @@ template <class M> inline void destroy_rest(ppu_context* ctx, uint32_t s, uint32
         M::w32(s + 0x1C, 0);
     }
     const uint32_t d = M::r32(s);
+    ctx->gpr[3] = d;            // the original's last word in r3: the data word, or appFree's answer below when it is freed
     M::w32(s + 8, 0);
     M::w32(s + 4, 0);
     if (d) {
