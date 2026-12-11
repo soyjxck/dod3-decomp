@@ -1,4 +1,4 @@
-// D3FN 00104678 BoundsTransformBy ret=none
+// D3FN 00104678 BoundsTransformBy ret=none unused=f1
 // FBoxSphereBounds::TransformBy (out, bounds, matrix) (15 callers: the UpdateBounds of most component classes): the
 // origin through the matrix; the box extent as the largest of the eight corners (+-x, +-y, +-z of the extent) through
 // the matrix's rotation, per axis, starting from 0 (fsel); the sphere radius times the square root of the largest

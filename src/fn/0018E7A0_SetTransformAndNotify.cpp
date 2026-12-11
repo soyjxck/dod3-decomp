@@ -1,4 +1,4 @@
-// D3FN 0018E7A0 SetTransformAndNotify ret=none depth=2
+// D3FN 0018E7A0 SetTransformAndNotify ret=none unused=v2 depth=2
 // (object, matrix, f1) (3 callers): the matrix (four aligned quadwords, all read before any is written) to 0x10, f1 to
 // 0x50, then the object's virtual 0x40 called (with the caller's TOC and r4 = its code, as in the original).
 #include "cpu/decomp.h"

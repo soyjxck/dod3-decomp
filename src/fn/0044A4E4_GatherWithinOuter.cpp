@@ -1,4 +1,4 @@
-// D3FN 0044A4E4 GatherWithinOuter ret=none depth=2
+// D3FN 0044A4E4 GatherWithinOuter ret=none unused=r3 depth=2
 // (owner, outer, &array) (4 callers): each object of the owner's list (0x40, count 0x44) added to the word array (data
 // 0, count 4, max 8; TArray growth through 00010390 and APP_REALLOC) when no outer is given or the outer is on the
 // object's outer chain (0x34, then each one's 0x40).

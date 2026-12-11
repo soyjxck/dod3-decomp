@@ -1,4 +1,4 @@
-// D3FN 00607548 TransformPoint4 ret=none
+// D3FN 00607548 TransformPoint4 ret=none unused=f1
 // (out, view, point): the point (w = 1) times the view's 4x4 matrix at 0x270: out[i] = z*m[2][i] + (x*m[0][i] +
 // y*m[1][i]) + m[3][i], the two inner steps fused. (UCanvas::execProject and 14 more callers.)
 #include "d3/vec3_exact.h"

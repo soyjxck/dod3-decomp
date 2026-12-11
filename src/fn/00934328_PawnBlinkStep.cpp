@@ -1,4 +1,4 @@
-// D3FN 00934328 PawnBlinkStep ret=none
+// D3FN 00934328 PawnBlinkStep ret=none unused=f1
 // (pawn) (1 caller): a three-state timer on the pawn's face object (0x227C), skipped without one or while the byte at
 // 0x21C4 is 1; constants at 00934318 { k0, k1, k2, k3 }, state byte 0x2284, timer 0x2280, the object's weight 0x58.
 //   0: the timer counts down by the time step (0x51C); at or below k1 it is cleared and the state becomes 1.

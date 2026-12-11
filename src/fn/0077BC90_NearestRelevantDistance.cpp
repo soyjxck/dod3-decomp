@@ -1,4 +1,4 @@
-// D3FN 0077BC90 NearestRelevantDistance ret=r3
+// D3FN 0077BC90 NearestRelevantDistance ret=r3 unused=f1
 // (a, view, c, mode, out) (1 caller): *out = FLT_MAX; then over the items of a's entry c->0x118 (36-byte entries at
 // a->0x64: list 0xC, count 0x10 read once) that belong to no view or to this one (item 0x58), pass the mode's test
 // (bit 25/24/23/22 of the item's flag word in the view's 156-byte entry c->0x118 at view->0x7E4, words at 0x90; mode 1

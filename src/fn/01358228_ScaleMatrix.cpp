@@ -1,4 +1,4 @@
-// D3FN 01358228 ScaleMatrix ret=none
+// D3FN 01358228 ScaleMatrix ret=none unused=f1
 // FScaleMatrix (out, &scale) (1 caller): the scale on the diagonal, 1.0 in the last place, zeros elsewhere.
 #include "cpu/decomp.h"
 

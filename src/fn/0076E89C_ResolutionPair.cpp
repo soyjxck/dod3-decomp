@@ -1,4 +1,4 @@
-// D3FN 0076E89C ResolutionPair ret=none depth=2
+// D3FN 0076E89C ResolutionPair ret=none unused=r3 depth=2
 // (out pair, object, alternate) (51 callers): with flag 0x20000000 of the object's 0x4E0 the pair from 00764414, else
 // with the alternate set the one from 007644F8 (both given 01A247F0 and a frame buffer, copied out); else for an object
 // without 0x4DC, with flag 0x4000000 of 0x4E0 and its 8 -> 0x158 byte 3: both halves the word at 01A13120 capped by

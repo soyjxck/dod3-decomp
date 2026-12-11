@@ -1,4 +1,4 @@
-// D3FN 002AA180 RefreshLightEntries ret=none depth=2
+// D3FN 002AA180 RefreshLightEntries ret=none unused=f1,r3 depth=2
 // (owner) (1 caller): for each allocated 48-byte entry of its sparse array at 0x9C (d3/tset.h's set-bit walk, the
 // array's words read again as the original reads them): 002AA0D4 (owner, entry + 4) first when the entry's flags (0x24)
 // have 0x80000000 without 0x40000000 and its object (0) has no 0x80000000 in 0x50; then the entry takes the object's

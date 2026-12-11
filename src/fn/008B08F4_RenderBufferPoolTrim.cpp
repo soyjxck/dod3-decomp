@@ -1,4 +1,4 @@
-// D3FN 008B08F4 RenderBufferPoolTrim ret=none depth=2
+// D3FN 008B08F4 RenderBufferPoolTrim ret=none unused=r3 depth=2
 // (20 callers, render thread): unless 01A2A158 is set: the current buffer (01A54CBC) with slots in use (0xFA0) and not
 // yet fenced (0xFA8) is fenced (0xFA8 = 1, 00E210C4 (the GCM context, its label 0xFAC, 0), fence 0xFA4 = the device's
 // (0199E594) 0x4C + 1); the pool's buffers (01A54CB0, count 0x4, max 0x8) from the 7th on that are neither fenced nor

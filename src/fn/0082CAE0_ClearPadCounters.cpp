@@ -1,4 +1,4 @@
-// D3FN 0082CAE0 ClearPadCounters ret=none
+// D3FN 0082CAE0 ClearPadCounters ret=none unused=r3
 // The halfword at 0x6C of each of the four 112-byte records at 01A28460 set to 0 where it is not already.
 #include "cpu/decomp.h"
 

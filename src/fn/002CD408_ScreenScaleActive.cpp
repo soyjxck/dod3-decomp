@@ -1,4 +1,4 @@
-// D3FN 002CD408 ScreenScaleActive ret=r3
+// D3FN 002CD408 ScreenScaleActive ret=r3 unused=f1
 // (object) (5 callers): 1 when 0x35C is set, its scale (0x358) is below the constant at 002CD400 and 0x420 is 0;
 // else 0 (a NaN scale passes the compare).
 #include "cpu/decomp.h"

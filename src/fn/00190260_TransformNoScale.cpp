@@ -1,4 +1,4 @@
-// D3FN 00190260 TransformNoScale ret=none
+// D3FN 00190260 TransformNoScale ret=none unused=r3,v2
 // (component, out matrix, out scale): the component's scale (its uniform scale at 0x1B8 times the 3D scale at 0x1BC,
 // and, unless its flags at 0x12C have bit 6, its owner's draw scale at 0x6C times 0x70) into `out scale`, and its
 // local-to-world matrix (0x90) with that scale divided out of the first three rows into `out matrix`. When all three

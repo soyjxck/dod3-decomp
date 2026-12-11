@@ -1,4 +1,4 @@
-// D3FN 00E24420 StartBlendTo ret=none
+// D3FN 00E24420 StartBlendTo ret=none unused=f1
 // (blend, f1 = target) (2 callers): the target clamped to [0, the TOC's float at -0x1F80]; unless it equals the
 // current value (0xD8): from 0xAE0 the target, the start time (the current time 0xABC), the start value, and the end
 // time = start + |target - current| * (length - p) + p, p = the length (0) times the TOC's float at -0x1F7C. Steps as the

@@ -1,4 +1,4 @@
-// D3FN 00A21F74 RandomInRange ret=r3
+// D3FN 00A21F74 RandomInRange ret=r3,f1
 // (-, low, high) (1 caller): low when high is not above 0; else the game's LCG (019BD6A0 = seed * 0x0BB38435 +
 // 0x3619636B) gives a float in [1, 2) whose fraction (less its fctidz truncation) scales high - low, truncated (fctiwz)
 // after adding low. Returned in r3 and as a float in f1. Steps as the lifted code computes them.

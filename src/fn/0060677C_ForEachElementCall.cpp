@@ -1,4 +1,4 @@
-// D3FN 0060677C ForEachElementCall ret=none depth=2
+// D3FN 0060677C ForEachElementCall ret=none unused=r3 depth=2
 // (proxy) (5 callers): for each element of its mesh (4: 12-byte entries at 0x14, count 0xD4, read again each time)
 // 008B593C is called with (index, the element's material's 0x14, its 0x18, 0, its 0x1C, the mesh's 0x1BC and 0x1C0).
 // D3ALSO 008B593C

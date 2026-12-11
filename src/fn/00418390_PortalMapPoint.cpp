@@ -1,4 +1,4 @@
-// D3FN 00418390 PortalMapPoint ret=none depth=2
+// D3FN 00418390 PortalMapPoint ret=none unused=f1,r3 depth=2
 // (out, world, a, b) (2 callers, UAudioComponent slot 0x168 among them): the first volume of the world's list (0x394,
 // count 0x398) that holds point a, and the one that holds b (004E1F54 (volume, point, extent 0) for each; point and
 // extent go by value in r4..r7 as the original packs them, the fourth words being whatever its frame holds there). When

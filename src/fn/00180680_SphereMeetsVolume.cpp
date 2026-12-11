@@ -1,4 +1,4 @@
-// D3FN 00180680 SphereMeetsVolume ret=r3
+// D3FN 00180680 SphereMeetsVolume ret=r3 unused=v2
 // (convex volume, centre, &radius): 1 when the sphere is not wholly beyond any of the volume's planes, else 0.
 #include "d3/convex_volume.h"
 

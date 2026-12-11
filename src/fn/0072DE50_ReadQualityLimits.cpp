@@ -1,4 +1,4 @@
-// D3FN 0072DE50 ReadQualityLimits ret=none depth=2
+// D3FN 0072DE50 ReadQualityLimits ret=none unused=f1,r3 depth=2
 // (limits) (2 callers): from the settings object 005E54E8 finds (0199B880's word, 0): 4 = the top bit of its 0x5E8;
 // 0xC = its 0x5EC held to [0, 20000]; 8 = 20000 when its 0x5F0 is above that, else the larger of it and 0xC; 0x10 =
 // its 0x5FC held between the constants at 0072DE48 and 0072DE44 (fsel); 0x30 = 8, then (when found again) floor(pct *

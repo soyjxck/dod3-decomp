@@ -1,4 +1,4 @@
-// D3FN 002C2E5C FlushPendingList ret=none depth=2
+// D3FN 002C2E5C FlushPendingList ret=none unused=r3 depth=2
 // (1 caller): with the flag at 0199F150 set, each item of the list at 019999A4 (nodes { item, next }, the next read
 // first) gets its virtual slot 0, and a linked one (0x10) is unlinked from its neighbours (prev 8, next 0xC: next's 0 =
 // prev, prev's 8 = next) and cleared; then the flag cleared.

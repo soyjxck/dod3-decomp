@@ -1,4 +1,4 @@
-// D3FN 00766430 PrimitiveDrawCost ret=f1 depth=2
+// D3FN 00766430 PrimitiveDrawCost ret=f1 unused=r3 depth=2
 // (proxy, object) (1 caller, render thread): the scale at 01A13148 times the constant c0 at 00766420 over the larger of
 // 0x4BC and 0x4C0 (as float); without flag 0x04000000 of 0x4E0 plus the object's slot 0 answer's slot 0xDC; plus c1
 // when the kind byte (0x8 -> 0x15A) needs a pass (0016AD80, done in place: 01A13130 and 01A12AC4 set, or kind 0 with

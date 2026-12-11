@@ -1,4 +1,4 @@
-// D3FN 008B4FA0 UploadViewConstants ret=none depth=2
+// D3FN 008B4FA0 UploadViewConstants ret=none unused=f1,r3,v2 depth=2
 // (view) (25 callers): three vertex constant uploads through 00E1EFD4 on the GCM context at 01AC3E38 (read again for
 // each): registers 0..3 from the matrix at 0x1D0, register 4 = { the point at 0x370 + the one at 0x250, the float at
 // 0x37C }, register 5 = { the point at 0x250, 1 } (both built in the frame at 0x70 and 0x80); then the matrix copied to

@@ -1,4 +1,4 @@
-// D3FN 0072108C EnqueueObjectCommand ret=none depth=2
+// D3FN 0072108C EnqueueObjectCommand ret=none unused=r3 depth=2
 // (object, value) (2 callers): with the rendering thread on (01A12A2C), a 12-byte command { vtable 016E268C, object,
 // value } is put in its ring (01A12A10) through the ring's allocation context in the frame at 0x70 (000B4474, commit
 // 000B4520); when the space before the ring's end is too small, a skip command { 01639F24, size } fills it first

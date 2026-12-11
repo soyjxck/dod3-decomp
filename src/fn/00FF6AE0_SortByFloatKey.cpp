@@ -1,4 +1,4 @@
-// D3FN 00FF6AE0 SortByFloatKey ret=none
+// D3FN 00FF6AE0 SortByFloatKey ret=none unused=f1,r3
 // (array, count): sorts an array of object addresses by each object's float at 0x14, as the game's own quicksort does
 // it, move for move (the order of near-equal keys is its result). Its comparisons are differences against the constant
 // at 0008B6F0: ranges of more than 8 are split around their middle entry (swapped to the front first), the larger part

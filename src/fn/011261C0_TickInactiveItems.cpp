@@ -1,4 +1,4 @@
-// D3FN 011261C0 TickInactiveItems ret=none depth=2
+// D3FN 011261C0 TickInactiveItems ret=none unused=r3 depth=2
 // (-, owner, f1 = time) (1 caller): each item of the owner's list (0x54, count 0x58) whose virtual slot 0x30 says 0
 // gets 002CDCD0 (item, time).
 // D3ALSO 002CDCD0

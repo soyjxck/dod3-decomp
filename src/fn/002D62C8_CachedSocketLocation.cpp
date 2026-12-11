@@ -1,4 +1,4 @@
-// D3FN 002D62C8 CachedSocketLocation ret=none
+// D3FN 002D62C8 CachedSocketLocation ret=none unused=f1
 // (out, cache) (27 callers): a location relative to a component, cached. Without a component (cache 0) out = the offset
 // (cache 4). Otherwise, when the component's location (0x54) and rotation (0x60, three ints) still match the cached
 // ones (0x10, 0x1C; floats compared, NaN never matching), out = the cached result (0x28). Else both are stored again

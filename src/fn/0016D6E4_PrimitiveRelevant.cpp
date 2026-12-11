@@ -1,4 +1,4 @@
-// D3FN 0016D6E4 PrimitiveRelevant ret=r3
+// D3FN 0016D6E4 PrimitiveRelevant ret=r3 unused=f1
 // (primitive's scene info, view): is the primitive drawn in this view? (slot 0x2C of 22 scene-proxy vtables.)
 // Not unless its component's flags (word 0x34) have bit 26 or 30. A proxy whose flags at 0x74 have the top bit, or one
 // limited to (bit 28) or hidden from (bit 27) the views listed at 0x78 (count 0x7C) that this one (its key at 0x14) is

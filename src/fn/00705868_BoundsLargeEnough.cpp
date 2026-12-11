@@ -1,4 +1,4 @@
-// D3FN 00705868 BoundsLargeEnough ret=r3
+// D3FN 00705868 BoundsLargeEnough ret=r3 unused=f1
 // (a, b, c): 1 when a's factor (8) is above 0 and c's radius (0x18) squared exceeds factor * |c - b's point (0x370)|^2 *
 // b's scale (0x4F0) squared; 0 otherwise (a NaN factor or product passes, as the original's compares let it).
 #include "d3/vec3_exact.h"

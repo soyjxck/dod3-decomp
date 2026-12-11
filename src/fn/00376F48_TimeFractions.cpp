@@ -1,4 +1,4 @@
-// D3FN 00376F48 TimeFractions ret=none
+// D3FN 00376F48 TimeFractions ret=none unused=f1
 // (object) (2 callers): for the four end times (doubles at 0x288, 0x290, 0x298, 0x2A0; start 0x280) the fraction of
 // the way the clock (the double at 019BD690, read again each time) has come: 0 (constant at 00089B90) before the start,
 // 1 (00089B94) at or past the end, else (now - start) / (end - start) rounded to a float; into 0x2A8, 0x2B0, 0x2AC,

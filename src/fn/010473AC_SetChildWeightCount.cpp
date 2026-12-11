@@ -1,4 +1,4 @@
-// D3FN 010473AC SetChildWeightCount ret=none depth=2
+// D3FN 010473AC SetChildWeightCount ret=none unused=r3 depth=2
 // (blend node, count) (1 caller): 0xD0 cleared; a new count (0xD4) above 6 gets count * 32 bytes from the game
 // thread's memory stack (16-byte aligned; d3/mem_stack.h) at 0xC0. (The original's two arms, with and without an
 // earlier block, are the same.)

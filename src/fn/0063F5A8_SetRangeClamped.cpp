@@ -1,4 +1,4 @@
-// D3FN 0063F5A8 SetRangeClamped ret=none
+// D3FN 0063F5A8 SetRangeClamped ret=none unused=f1
 // (out, f1, f2, f3) (3 callers): f1 and f2 to 0x50 and 0x54; to 0x58 the constant at 0041EE64 when the one at 0041EE60
 // minus f3 is not below 0 (in double, fsub; fsel), else f3.
 #include "cpu/decomp.h"

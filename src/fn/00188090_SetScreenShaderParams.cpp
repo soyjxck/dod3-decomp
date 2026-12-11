@@ -1,4 +1,4 @@
-// D3FN 00188090 SetScreenShaderParams ret=none depth=2
+// D3FN 00188090 SetScreenShaderParams ret=none unused=r3 depth=2
 // (parameter, shader, values) (83 callers): two pixel shader parameter blocks set through 008B4E20 on the shader's
 // 0x2C, at the register in the parameter's halfwords 0 and 4 for the counts (at most 16) in 2 and 6. Nothing when
 // both counts are 0. The blocks, built in the frame at 0x70 and 0x80: { v0, k/v1, v2, v4 clamped to [k0, k] },

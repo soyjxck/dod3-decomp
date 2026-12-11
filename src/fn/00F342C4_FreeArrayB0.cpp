@@ -1,4 +1,4 @@
-// D3FN 00F342C4 FreeArrayB0 ret=none depth=2
+// D3FN 00F342C4 FreeArrayB0 ret=none unused=r3 depth=2
 // (object) (1 caller): the array at 0xB0 emptied (0xC0, 0xC4 cleared) and its data freed (00010230).
 // D3ALSO 00010230
 #include "cpu/decomp.h"

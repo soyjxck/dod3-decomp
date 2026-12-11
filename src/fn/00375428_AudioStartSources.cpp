@@ -1,4 +1,4 @@
-// D3FN 00375428 AudioStartSources ret=none depth=2
+// D3FN 00375428 AudioStartSources ret=none unused=r3 depth=2
 // (audio device, wave instances, first, force) (UAudioDevice slot 0x13C's helper): from the first, each wave instance
 // (unless forced: only one whose 8 -> 0x78 has 0x20000000, and none while bit 1 of 01A15C40 is set) already playing
 // on a source (the device's map at 0xA0: 16-byte pairs { instance, source, next, - }, its hash at 0xD4 or inline at

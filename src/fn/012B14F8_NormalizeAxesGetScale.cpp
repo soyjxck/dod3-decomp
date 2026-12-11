@@ -1,4 +1,4 @@
-// D3FN 012B14F8 NormalizeAxesGetScale ret=none
+// D3FN 012B14F8 NormalizeAxesGetScale ret=none unused=f1
 // (out scale, matrix, f1 = tolerance) (1 caller): each of the matrix's three axis rows (0, 0x10, 0x20) whose squared
 // length exceeds the tolerance is scaled to unit length by frsqrte and three Newton steps (constants at 011896EC /
 // 011896F0) and its length (fsqrts) written to out; other axes write the constant at 011896E8. The first row's test is

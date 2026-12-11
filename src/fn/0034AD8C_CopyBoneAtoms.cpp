@@ -1,4 +1,4 @@
-// D3FN 0034AD8C CopyBoneAtoms ret=none
+// D3FN 0034AD8C CopyBoneAtoms ret=none unused=v2
 // (out bones, indices, source): for each bone index (a byte array: data, count), the source bone (80 bytes each) gives
 // the output bone (32 bytes each): its quadword at 16 as is, then the 16 bytes at 32, read as the original's unaligned
 // load does (aligned blocks at +32 and +43, permuted), with the bits of the mask at 01A57110 taken from the

@@ -1,4 +1,4 @@
-// D3FN 005E68C8 RotationTranslationMatrix ret=none
+// D3FN 005E68C8 RotationTranslationMatrix ret=none unused=f1
 // (out, transform) (1 caller): a 4x4 matrix from a 3x3 rotation (0..0x20, transposed into the rows) and a translation
 // (0x24..0x2C) scaled by the constant at 005E68C0 (fmuls), with the last column 0, 0, 0, 1.
 #include "cpu/decomp.h"

@@ -1,4 +1,4 @@
-// D3FN 00EC1FE0 StringSetFindId80 ret=none depth=2
+// D3FN 00EC1FE0 StringSetFindId80 ret=none unused=r3 depth=2
 // (out id, set, string) (15 callers): TSet::FindId for an FString key (d3/string_set.h), 80-byte elements with the
 // next index at 0x48. *out = the element's index, or -1.
 // D3ALSO 008AEDF0

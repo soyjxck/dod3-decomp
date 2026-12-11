@@ -1,4 +1,4 @@
-// D3FN 01146F38 EmptyKeepingSlack ret=none depth=2
+// D3FN 01146F38 EmptyKeepingSlack ret=none unused=r3 depth=2
 // (lists) (1 caller): eight word arrays (data, count, max at 0, 0xC, ..., 0x54) emptied with a capacity of their count
 // but at least 500 (the even ones) or 2000 (the odd ones): count 0, and when the max differs it is set and the data
 // reallocated to it (APP_REALLOC) unless both are 0.

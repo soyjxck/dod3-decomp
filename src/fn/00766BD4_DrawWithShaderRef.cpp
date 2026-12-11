@@ -1,4 +1,4 @@
-// D3FN 00766BD4 DrawWithShaderRef ret=none depth=2
+// D3FN 00766BD4 DrawWithShaderRef ret=none unused=r3 depth=2
 // (a, object, b) (2 callers, render thread): 00606528 (object, &ref, &word) fills a ref-counted pointer and a word in
 // the frame at 0x70/0x74 (the word replaced by b when given); then 008B88DC (a, the pointer, &word, the object's 0x18
 // -> 0x2C, its 0x20's 0x30 or 0, 0) and the pointer released (its count at 4; slot 1 at 0). The original's calls of the

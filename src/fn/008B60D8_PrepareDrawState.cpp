@@ -1,4 +1,4 @@
-// D3FN 008B60D8 PrepareDrawState ret=none depth=2
+// D3FN 008B60D8 PrepareDrawState ret=none unused=r3 depth=2
 // (object) (7 callers): 008B10C4 (object) first unless its word at 0x24 is set; then its state record (0x2C) gets 48
 // at the halfword 0xE and the top byte of its word at 4 cleared.
 // D3ALSO 008B10C4

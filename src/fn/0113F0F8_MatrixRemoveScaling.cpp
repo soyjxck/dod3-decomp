@@ -1,4 +1,4 @@
-// D3FN 0113F0F8 MatrixRemoveScaling ret=none
+// D3FN 0113F0F8 MatrixRemoveScaling ret=none unused=f1
 // FMatrix::RemoveScaling (matrix, f1 = tolerance) (5 callers): each of the three rows is divided by its length, unless
 // its squared length is below the tolerance (then it is multiplied by the constant at 001D9DA8, 1). The inverse length
 // is the original's: frsqrte, then three Newton steps y += (1 - s*y*y) * (0.5*y) with the constants at 001D9DA8 and

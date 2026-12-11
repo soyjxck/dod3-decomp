@@ -1,4 +1,4 @@
-// D3FN 01047088 EmptyStackArray4 ret=none depth=2
+// D3FN 01047088 EmptyStackArray4 ret=none unused=r3 depth=2
 // (array, slack) (1 caller): empties an inline-allocated array of 4-byte elements on the memory stack (data 0x18,
 // count 0x1C, max 0x20): the count cleared, and when the max changes to above 6, a new block of slack * 4 bytes
 // pushed on the memory stack (d3/mem_stack.h) and taken as the data.

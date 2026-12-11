@@ -1,4 +1,4 @@
-// D3FN 006207EC ResetViewState ret=none
+// D3FN 006207EC ResetViewState ret=none unused=f1
 // (object) (2 callers): two identity matrices (0xF40, 0xF80), a 4x4 block at 0xF00 that is 0 but for 1.0 at 0xF08
 // and 0xF34, the words at 0x1000..0x1008 zero; four slots of { 0 at 0xE70/0xE80/0xE90/0xEF0, FLT_MAX at 0xEA0, the
 // vector at 01A0C2F8 at 0xEB0 }; and flag 0x20000000 of 0xF38 cleared.

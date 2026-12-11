@@ -1,4 +1,4 @@
-// D3FN 01028014 RehashOwnedSet ret=none depth=2
+// D3FN 01028014 RehashOwnedSet ret=none unused=r3 depth=2
 // (owner) (4 callers): with 0x24 and 0x28 set, the set at 0x20 rehashed for its live elements (count 4 less the free
 // count 0x2C), shrinking allowed, keys by UE3's pointer hash: d3/tset.h's conditional_rehash, inlined here by the
 // original in a 0xA0-byte frame.

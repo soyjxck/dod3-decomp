@@ -1,4 +1,4 @@
-// D3FN 003A6FF4 ApplyToAttachedAndEmpty ret=none depth=2
+// D3FN 003A6FF4 ApplyToAttachedAndEmpty ret=none unused=r3 depth=2
 // (owner, -, arg, f1 = scale) (6 callers): for each entry of the owner's list (0x13C, count 0x140) that is set, whose
 // bit 0x4000000 of 0xAC differs from the owner's 0x14C, without bit 0x8000000 of 0xAC or bit 0x20000000 of 8: its slot
 // 0x194 (entry, -, arg, f1 = scale * its 0x8C); when that answers 1, 003A6990 (entry, -, arg, 0, the same f1). Then the

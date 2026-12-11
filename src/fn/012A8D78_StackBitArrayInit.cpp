@@ -1,4 +1,4 @@
-// D3FN 012A8D78 StackBitArrayInit ret=none depth=2
+// D3FN 012A8D78 StackBitArrayInit ret=none unused=r3 depth=2
 // TBitArray::Init (bits, value, count) (1 caller) for a bit array on the second memory stack (01A12A34; data 0x10,
 // inline words at 0, count 0x14, max 0x18): a new max over 4 words takes a fresh block from that stack
 // (d3/mem_stack.h) and is zeroed; then the count's words are set to 0xFF bytes or zero (00EA3AD8).

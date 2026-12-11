@@ -1,4 +1,4 @@
-// D3FN 0062A578 HomogeneousDivide ret=none depth=2
+// D3FN 0062A578 HomogeneousDivide ret=none unused=f1 depth=2
 // (out, ...) (11 callers): 00607548 fills a 4-float vector in the frame at 0x70 (the other arguments passed on); out =
 // its x, y, z times 1/w (fdivs of the 1 at 0008C3F0, fmuls) and its w.
 // D3ALSO 00607548

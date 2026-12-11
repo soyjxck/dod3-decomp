@@ -1,4 +1,4 @@
-// D3FN 00605A34 SetupSlotsLoop ret=none depth=2
+// D3FN 00605A34 SetupSlotsLoop ret=none unused=r3 depth=2
 // (object) (14 callers): for each slot i below 0xD4 (12-byte entries from 0x14), 008B593C (i, the entry's 0x14 -> 0x14,
 // its 0x18, 0, its 0x1C, the object's 0x1BC and 0x1C0).
 // D3ALSO 008B593C

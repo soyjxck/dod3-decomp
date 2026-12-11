@@ -1,4 +1,4 @@
-// D3FN 0135D838 BasisMatrix ret=none
+// D3FN 0135D838 BasisMatrix ret=none unused=f1
 // (out, &x, &y, &z, &origin) (2 callers): a 4x4 matrix with the axes as columns (row i = x[i], y[i], z[i], 0, read row
 // by row as the original's loop reads them) and the last row (origin . x, origin . y, origin . z, 1.0), the dot
 // products in the original's fused order from the values read before the loop.
