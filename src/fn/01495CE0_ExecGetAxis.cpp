@@ -1,4 +1,4 @@
-// D3FN 01495CE0 ExecGetAxis ret=f1 depth=2
+// D3FN 01495CE0 ExecGetAxis ret=r3,f1 depth=2
 // USqex03GameInput::execGetAxis (input, stack, result): the byte parameter evaluated as the original does it, through
 // GNatives (0x019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's
 // object) into a byte in the frame at 0x70; the code pointer (0x18) past the parameter end; then *result = the axis
@@ -30,6 +30,7 @@ template <class M> void d3_ExecGetAxis(ppu_context* ctx)
     M::w32(result, M::r32(src));
     // Virtual slot target: the original leaves the value it stored (lfs, so the single as a double) in f1.
     ctx->fpr[1] = (double)v;
+    ctx->gpr[3] = axis;   // and the axis byte it chose by (lbz, so zero-extended) in r3
 }
 template void d3_ExecGetAxis<MemDirect>(ppu_context*);
 template void d3_ExecGetAxis<MemOverlay>(ppu_context*);
