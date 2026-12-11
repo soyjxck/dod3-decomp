@@ -1268,7 +1268,9 @@ template <class M, class S> inline uint32_t op_dynamic_cast(ppu_context* ctx, ui
         out.template reload<M>();
         return code;
     }
-    if (v.v) {
+    if (!cls) {
+        r = v.v;   // a cast to no class passes the object, as UE3's IsA(NULL) (the lifted 000DE77C -> 000DE7A8)
+    } else if (v.v) {
         for (uint32_t c = M::r32(v.v + oClass); c; c = M::r32(c + sSuper))
             if (c == cls) {
                 r = v.v;
