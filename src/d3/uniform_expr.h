@@ -444,8 +444,8 @@ template <class M> bool update(ppu_context* ctx, uint32_t cache, uint32_t set, u
         if (made == frame && made != 0xFFFFFFFFu) return true;
     }
     const int32_t scalars = (int32_t)M::r32(set + 0x10), vectors = (int32_t)M::r32(set + 4), textures = (int32_t)M::r32(set + 0x1C);
-    const int32_t fours = (scalars + 3) / 4;
     if ((uint32_t)scalars > 0xFFFF || (uint32_t)vectors > 0xFFFF || (uint32_t)textures > 0xFFFF) return false;
+    const int32_t fours = (scalars + 3) / 4;   // after the check: a corrupt count would overflow the sum
     if ((int32_t)M::r32(cache + 0xC) != fours || (int32_t)M::r32(cache + 0x18) != vectors || (int32_t)M::r32(cache + 0x24) != textures)
         return false;
     M::w32(cache, frame);
