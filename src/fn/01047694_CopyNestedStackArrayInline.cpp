@@ -1,4 +1,4 @@
-// D3FN 01047694 CopyNestedStackArrayInline ret=none unused=r3 depth=2
+// D3FN 01047694 CopyNestedStackArrayInline ret=none unused=r3,f1 depth=2
 // As 01047ADC (dst, src) (1 caller), the source's outer array with an inline allocator: data at 0x48 or inline at the
 // source itself, count at 0x4C (d3/nested_stack_array.h).
 // D3ALSO 0013D9C0

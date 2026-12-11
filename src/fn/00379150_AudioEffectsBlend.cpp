@@ -1,4 +1,4 @@
-// D3FN 00379150 AudioEffectsBlend ret=none unused=f1 depth=2
+// D3FN 00379150 AudioEffectsBlend ret=none unused=f1,r3 depth=2
 // (effects manager) (from UAudioDevice::Update): two settings blends by time. Reverb (60 bytes: a double time, then
 // floats) at 0x50 from 0x10 to 0x90: alpha = (GCurrentTime (019BD690) - 0x10's time) / (0x90's time - 0x10's time) (in
 // double, rounded to float; 1 when the span is not above the double at 00379148); at least 1 (the float at 00379140)

@@ -1,4 +1,4 @@
-// D3FN 00508868 ViewportFrameRateFlags ret=f1 depth=2
+// D3FN 00508868 ViewportFrameRateFlags ret=r3,f1 depth=2
 // UGameViewportClient slot 0x194 (client, f1 = time): with a game viewport (GEngine 01999164 -> 0x4B0): the frame time
 // = the largest of three counters (01A12A74, 01A101A4, 01A12A80) times the double at 019AD610, at least f1 when f1 is
 // above the double at 00508850; the rate = the constant at 00508858 when that is not below the time, else 0050885C over
@@ -6,6 +6,7 @@
 // is below the viewport's 0x40 (and 0x40 less 00508864) clamped to [0050885C, 00508860], while 019BD670 and 019BD764
 // are 0 and the first player's actor (0x4B4 -> [0] -> 0x40) lacks flag 0x4000 of 0x358. Steps as the lifted code.
 // f1 is left as it came without a game viewport, else the second clamped limit (0x40 less 00508864).
+// r3 is left with GEngine (the word at 01999164) without a game viewport, else the object 005E54E8 found.
 #include "cpu/decomp.h"
 #include "d3/world_info.h"
 #include "d3/ppu_double.h"
@@ -24,6 +25,7 @@ template <class M> void d3_ViewportFrameRateFlags(ppu_context* ctx)
     const auto sel = [](double t, double a, double b) { return t >= 0.0 ? a : b; };
     const double in = ctx->fpr[1];
     uint32_t g = M::r32(0x01999164);
+    ctx->gpr[3] = g;   // the original's r3 when it leaves here; set to 005E54E8's object below otherwise
     if (!M::r32(g + 0x4B0)) return;
     uint32_t x = M::r32(0x01A12A74);
     const uint32_t c = M::r32(0x01A12A80), b = M::r32(0x01A101A4);

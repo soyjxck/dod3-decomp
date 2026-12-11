@@ -1,9 +1,11 @@
-// D3FN 00188090 SetScreenShaderParams ret=none unused=r3 depth=2
+// D3FN 00188090 SetScreenShaderParams ret=f1 unused=r3 depth=2
 // (parameter, shader, values) (83 callers): two pixel shader parameter blocks set through 008B4E20 on the shader's
 // 0x2C, at the register in the parameter's halfwords 0 and 4 for the counts (at most 16) in 2 and 6. Nothing when
 // both counts are 0. The blocks, built in the frame at 0x70 and 0x80: { v0, k/v1, v2, v4 clamped to [k0, k] },
 // { v3 and v5 at most k, k / the screen width and height (the words at 01A248C8 and 01A248CC) }, k and k0 the
 // constants at 00089B94 and 00089B90. Before the first, 00018EF0 (shader) unless the top bit of its 0x10 is set.
+// f1 is left with v5 at most k (the word at 0x84; 00018EF0 and 008B4E20 hand it back as it went in), or as it came
+// when both counts are 0.
 // D3ALSO 008B4E20
 #include "d3/ppc_fp.h"
 
@@ -25,6 +27,7 @@ template <class M> void d3_SetScreenShaderParams(ppu_context* ctx)
     d3_wf<M>(sp + 0x84, fp::sel(fp::Ppc::sub(v5, k), k, v5));
     d3_wf<M>(sp + 0x88, fp::Ppc::div(k, w));
     d3_wf<M>(sp + 0x8C, fp::Ppc::div(k, h));
+    ctx->fpr[1] = fp::sel(fp::Ppc::sub(v5, k), k, v5);   // the original's f1 from here to the end
     ctx->gpr[1] = sp;
     // (the original calls 00018EF0 (shader) here unless the top bit of its 0x10 is set: an empty function)
     const uint32_t target = M::r32(sh + 0x2C);
