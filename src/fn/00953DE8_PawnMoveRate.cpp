@@ -57,7 +57,8 @@ template <class M> void d3_PawnMoveRate(ppu_context* ctx)
         const double t = vcall(0x83C);
         if (!(t < zero)) {
             const double cur = f(p + 0x5A4);
-            if (cur > t || cur != cur || t != t) {
+            // fcmpu: with a NaN on either side neither branch is taken and 0x5A4 is left as it is
+            if (cur > t) {
                 const double v = muls(cur, f(p + 0x13B4));
                 d3_wf<M>(p + 0x5A4, (float)v);
                 if (!(v > t || v == t)) d3_wf<M>(p + 0x5A4, (float)t);

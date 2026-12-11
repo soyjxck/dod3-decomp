@@ -59,6 +59,11 @@ struct Check {
     {
         tame = false;
         if (!at || !box_ok || !even) return false;
+        // `even` is the game's own test (1e-4 apart, absolute); the bone's offset below is measured with one scale for
+        // all three, which is only near enough when they agree relatively too -- a skip must never be wrong, so when
+        // they do not, the body is looked at in full (and `tame` stays off).
+        const float big = __builtin_fmaxf(__builtin_fmaxf(__builtin_fabsf(scale.x), __builtin_fabsf(scale.y)), __builtin_fabsf(scale.z));
+        if (!(__builtin_fabsf(scale.x - scale.y) <= 1e-4f * big && __builtin_fabsf(scale.y - scale.z) <= 1e-4f * big)) return false;
         const V4 q = v4_ld<M>(at), t = v4_ld<M>(at + 16), qq = q * q;
         const float len = (qq[0] + qq[1]) + (qq[2] + qq[3]), s = t[3];
         if (!(len > 0.99f && len < 1.01f && s > 0.01f && s < 100.0f && s * s * s * b.det > 4e-4f)) return false;
@@ -78,11 +83,12 @@ struct Check {
         // the sums of each row's sizes, at once
         const V4 a0 = vabs(sh.e[0]), a1 = vabs(sh.e[1]), a2 = vabs(sh.e[2]), a3 = vabs(sh.e[3]);
         const V4 lo0 = V4_SHUF(a0, a1, 0, 1, 4, 5), lo1 = V4_SHUF(a2, a3, 0, 1, 4, 5), hi0 = V4_SHUF(a0, a1, 2, 3, 6, 7), hi1 = V4_SHUF(a2, a3, 2, 3, 6, 7);
-        const V4 w = V4_SHUF(hi0, hi1, 1, 3, 5, 7);
+        // the matrix's last column, signed: a -1 in the corner is not a plain place (the centre would be the other way)
+        const V4 w = (V4){ sh.e[0][3], sh.e[1][3], sh.e[2][3], sh.e[3][3] };
         if (v4_bits((V4u)(w != (V4){ 0.0f, 0.0f, 0.0f, 1.0f })) || least != 0.0001) return false;
         const V4 sum = V4_SHUF(lo0, lo1, 0, 2, 4, 6) + V4_SHUF(lo0, lo1, 1, 3, 5, 7) + V4_SHUF(hi0, hi1, 0, 2, 4, 6);
         V4 size = vabs(sh.half);
-        size[3] = __builtin_fabsf(scale.x);
+        size[3] = big;              // the largest of the three scales, so the reach is never short
         const V4 part = sum * size;
         const float reach = (part[0] + part[1] + part[2] + part[3]) * 1.001f;
         const V4 edge = (v4_splat(reach) + vabs(box.size)) + v4_splat(1e-5f) * (vabs(at3) + vabs(box.at)) + v4_splat(0.01f);
