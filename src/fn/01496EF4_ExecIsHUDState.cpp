@@ -1,4 +1,4 @@
-// D3FN 01496EF4 ExecIsHUDState ret=none depth=2
+// D3FN 01496EF4 ExecIsHUDState ret=r3 depth=2
 // USqex03GameHUDBase::execIsHUDState (hud, stack, result): the byte parameter evaluated through GNatives (019BF2F0:
 // { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's object) into the
 // frame at 0x70, P_FINISH, then *result = slot 0x12C (hud, the byte).

@@ -1,4 +1,4 @@
-// D3FN 01486650 ExecIsPlayer ret=none
+// D3FN 01486650 ExecIsPlayer ret=r3
 // ASqex03GamePawn::execIsPlayer (pawn, stack, result): P_FINISH (the stack's code pointer 0x18 steps past the end of
 // parameters), then *result = 1 for forms (byte 0x5E0) 1, 2, 3 and 6, else 0.
 #include "cpu/decomp.h"

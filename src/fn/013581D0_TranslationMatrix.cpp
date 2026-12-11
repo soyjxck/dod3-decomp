@@ -1,5 +1,6 @@
-// D3FN 013581D0 TranslationMatrix ret=none
+// D3FN 013581D0 TranslationMatrix ret=f1
 // FTranslationMatrix (out, vector) (2 callers): the identity with the vector in the fourth row.
+// Hands back the original's f1, the vector's x as a double, since not every caller can be known.
 #include "cpu/decomp.h"
 
 template <class M> void d3_TranslationMatrix(ppu_context* ctx)
@@ -11,6 +12,9 @@ template <class M> void d3_TranslationMatrix(ppu_context* ctx)
     M::w32(o + 0x34, y);
     M::w32(o + 0x38, z);
     M::w32(o + 0x3C, 0x3F800000u);
+    float fx;
+    memcpy(&fx, &x, 4);
+    ctx->fpr[1] = (double)fx;
 }
 template void d3_TranslationMatrix<MemDirect>(ppu_context*);
 template void d3_TranslationMatrix<MemOverlay>(ppu_context*);

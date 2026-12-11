@@ -1,4 +1,4 @@
-// D3FN 014977E8 ExecSetHpGageParam ret=none depth=2
+// D3FN 014977E8 ExecSetHpGageParam ret=r3,f1 depth=2
 // USqex03GameHUD_HPGage::execSetHpGageParam (gauge, stack, -): the float parameter evaluated through GNatives
 // (019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's object)
 // into the frame at 0x70, P_FINISH, then slot 0x154 (gauge, f1 = it).

@@ -1,8 +1,10 @@
-// D3FN 013B4BE8 MeshFadeShaderParameters ret=none depth=2
+// D3FN 013B4BE8 MeshFadeShaderParameters ret=r3,f1 depth=2
 // Sets a mesh draw's vertex shader constants: (parameters, shader, transforms, view, proxy). The local-to-world matrix
 // with the view's pre-translation added to its last row, the next 64 bytes of the transforms, 32 bytes of the proxy,
 // and two fade factors from the distance between the view origin and the proxy's bounding box. Each parameter is
-// { offset, bytes } in u16; what the shader does not use has 0 bytes.
+// { offset, bytes } in u16; what the shader does not use has 0 bytes. A pointer target, so r3 and f1 are handed back
+// as the original leaves them: f1 the first translation sum (x), or with a fade the second fade, unless a slow
+// 008B4D64 call changed it; r3 0 without a fade, else 008B4D64's r3 (the GCM context word when it had room).
 // D3ALSO 008B4D64 00018EF0 00E9740C
 #include "d3/vertex_constants.h"
 #include "d3/vec3_exact.h"
@@ -28,7 +30,10 @@ template <class M> void d3_MeshFadeShaderParameters(ppu_context* ctx)
         ctx->gpr[5] = offset;
         ctx->gpr[6] = bytes;
         ctx->gpr[7] = data;
-        if (vertex_constants::set<M>(ctx)) return;
+        if (vertex_constants::set<M>(ctx)) {
+            ctx->gpr[3] = M::r32(gcm::kContext);  // 008B4D64 -> 00E1EFD4 with room hands back the context it was given
+            return;
+        }
         ctx->gpr[8] = ~0ull;
         D3_CALL(M, ctx, 008B4D64);
     };
@@ -39,14 +44,17 @@ template <class M> void d3_MeshFadeShaderParameters(ppu_context* ctx)
 
     // The local-to-world matrix, its translation moved by the view's pre-translation.
     for (uint32_t k = 0; k < 12; k++) M::w32(f + 0x70 + 4 * k, M::r32(xf + 4 * k));
-    d3_wf<M>(f + 0xA0, d3_rf<M>(xf + 0x30) + d3_rf<M>(view + 0x250));
+    const float tx = d3_rf<M>(xf + 0x30) + d3_rf<M>(view + 0x250);
+    d3_wf<M>(f + 0xA0, tx);
     d3_wf<M>(f + 0xA4, d3_rf<M>(xf + 0x34) + d3_rf<M>(view + 0x254));
     d3_wf<M>(f + 0xA8, d3_rf<M>(xf + 0x38) + d3_rf<M>(view + 0x258));
     M::w32(f + 0xAC, M::r32(xf + 0x3C));
+    ctx->fpr[1] = (double)tx;  // the original's f1 here; the fast sends keep it
     parameter(4, f + 0x70, 64);
     parameter(8, xf + 0x40, 64);
     parameter(0xC, proxy + 0x20, 64);
     if (!M::r16(self + 0x16)) {
+        ctx->gpr[3] = 0;  // the original's test of the fade parameter's size
         ctx->gpr[1] = entry;
         return;
     }
@@ -97,6 +105,7 @@ template <class M> void d3_MeshFadeShaderParameters(ppu_context* ctx)
     ra = ra * c3;
     d3_wf<M>(f + 0xB0, rb);
     d3_wf<M>(f + 0xB4, ra);
+    ctx->fpr[1] = (double)ra;
     parameter(0x14, f + 0xB0, 8);
     ctx->gpr[1] = entry;
 }
