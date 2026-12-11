@@ -1,10 +1,11 @@
-// D3FN 00508868 ViewportFrameRateFlags ret=none depth=2
+// D3FN 00508868 ViewportFrameRateFlags ret=f1 depth=2
 // UGameViewportClient slot 0x194 (client, f1 = time): with a game viewport (GEngine 01999164 -> 0x4B0): the frame time
 // = the largest of three counters (01A12A74, 01A101A4, 01A12A80) times the double at 019AD610, at least f1 when f1 is
 // above the double at 00508850; the rate = the constant at 00508858 when that is not below the time, else 0050885C over
 // it. Then two bits of the object 005E54E8 (0199B880's word, 0) finds (0x330: 0x80000 and 0x40000) say whether the rate
 // is below the viewport's 0x40 (and 0x40 less 00508864) clamped to [0050885C, 00508860], while 019BD670 and 019BD764
 // are 0 and the first player's actor (0x4B4 -> [0] -> 0x40) lacks flag 0x4000 of 0x358. Steps as the lifted code.
+// f1 is left as it came without a game viewport, else the second clamped limit (0x40 less 00508864).
 #include "cpu/decomp.h"
 #include "d3/world_info.h"
 #include "d3/ppu_double.h"
@@ -61,6 +62,7 @@ template <class M> void d3_ViewportFrameRateFlags(ppu_context* ctx)
     lim = sel(v - c12, sel(v - c16, c16, v), c12);
     w = (w & ~0x40000u) | below(lim) << 18;
     M::w32(o + 0x330, w);
+    ctx->fpr[1] = lim;
 }
 template void d3_ViewportFrameRateFlags<MemDirect>(ppu_context*);
 template void d3_ViewportFrameRateFlags<MemOverlay>(ppu_context*);

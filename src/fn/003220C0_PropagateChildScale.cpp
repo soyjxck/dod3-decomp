@@ -1,10 +1,11 @@
-// D3FN 003220C0 PropagateChildScale ret=none depth=2
+// D3FN 003220C0 PropagateChildScale ret=r3 depth=2
 // (owner, node, parent data) (2 callers, itself one of them): for each child key of the node (64-bit keys at 0x5C,
 // count 0x60 read each time), the child object from the owner's first map (20-byte pairs at 0xF8 { key, value 8,
 // next 0xC }, heads 0x12C or inline 0x128, size 0x130) and its data from the second (48-byte elements at 0x1AC { key,
 // data 8, next 0x28 }, heads 0x1E0 or inline 0x1DC, size 0x1E4); both hash a key by its high word. When both are
 // there: the child's top bit of 0x68 set, its data's two floats scaled by the parent's (PPC NaN steps), flags 0x20000000
 // and 0x10000000 of the parent's 0x1C added to its 0x1C, and the same done for the child's own children.
+// r3 is left as the original leaves it: the node's count (0x60) as read by the loop's last test.
 // D3ALSO 003220C0
 #include "d3/ppc_fp.h"
 
@@ -28,7 +29,8 @@ template <class M> void d3_PropagateChildScale(ppu_context* ctx)
 {
     const uint32_t s = (uint32_t)ctx->gpr[3], node = (uint32_t)ctx->gpr[4], parent = (uint32_t)ctx->gpr[5];
     const uint64_t entry = ctx->gpr[1];
-    for (uint32_t i = 0, off = 0; (int32_t)i < (int32_t)M::r32(node + 0x60); i++, off += 8) {
+    uint32_t n = 0;
+    for (uint32_t i = 0, off = 0; (int32_t)i < (int32_t)(n = M::r32(node + 0x60)); i++, off += 8) {
         const uint64_t key = M::r64(M::r32(node + 0x5C) + off);
         const uint64_t a = find64<M>(M::r32(s + 0xF8), M::r32(s + 0x12C), s + 0x128, M::r32(s + 0x130), 20, 0xC, key);
         const uint32_t child = (uint32_t)a ? M::r32((uint32_t)a + 8) : 0;
@@ -50,6 +52,7 @@ template <class M> void d3_PropagateChildScale(ppu_context* ctx)
         D3_CALL(M, ctx, 003220C0);
         ctx->gpr[1] = entry;
     }
+    ctx->gpr[3] = n;
 }
 template void d3_PropagateChildScale<MemDirect>(ppu_context*);
 template void d3_PropagateChildScale<MemOverlay>(ppu_context*);

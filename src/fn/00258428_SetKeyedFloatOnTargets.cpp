@@ -1,8 +1,9 @@
-// D3FN 00258428 SetKeyedFloatOnTargets ret=r3 depth=2
+// D3FN 00258428 SetKeyedFloatOnTargets ret=r3,f1 depth=2
 // (slot 0x8 of vtable 0165AAF4) (command { -, owner 4, key 8/0xC, value 0x10 }): for the owner's three targets
 // (0x1F8, always there; 0x1FC and 0x200 when set), the 12-byte entry of the target's array (0x80, count 0x84, max 0x88)
 // with the 64-bit key gets the value, or a new entry is added (TArray growth through 00010390 and APP_REALLOC).
-// Returns the command's size, 20.
+// Returns the command's size, 20. f1 is left as the original leaves it: the value, from the last target whose key was
+// found, or what a later growth call (00010390, APP_REALLOC) left; unchanged when neither happened.
 // D3ALSO 00010390 0001028C
 #include "cpu/decomp.h"
 
@@ -17,7 +18,9 @@ template <class M> void d3_SetKeyedFloatOnTargets(ppu_context* ctx)
         for (int32_t i = 0; i < n; i++) {
             const uint32_t e = M::r32(t + 0x80) + (uint32_t)i * 12u;
             if (M::r64(e) == key) {
-                d3_wf<M>(e + 8, d3_rf<M>(c + 0x10));
+                const float v = d3_rf<M>(c + 0x10);
+                d3_wf<M>(e + 8, v);
+                ctx->fpr[1] = (double)v;
                 return true;
             }
         }

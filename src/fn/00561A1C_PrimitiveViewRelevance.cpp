@@ -1,10 +1,11 @@
-// D3FN 00561A1C PrimitiveViewRelevance ret=none depth=2
+// D3FN 00561A1C PrimitiveViewRelevance ret=r3 depth=2
 // vt_016A2FE8 slot 0x2C (&out, proxy, view) (render thread): a 32-bit relevance word built and stored. It starts as
 // the original leaves its uninitialised bitfield struct: the out pointer's low five bits, all others clear but
 // 0x00200000. When the proxy is shown in the view (0016D828): 0x40000200, a depth group (0x74 >> 18 & 7, or >> 15 & 7
 // when flag 0x00400000 and the view's 0x14 is in the proxy's list at 0x78, count 0x7C) as 0x02000000 >> group for
 // groups 0..3, 0x00800000 with 0x20000000 of 0xAC, and 0018E848 / 0018E884's bit 0 at 0x08000000 / 0x04000000. Then
-// 0x10000000 when 0016D6E4 says so, and fourteen flags copied from the proxy's 0xB0 (see the code).
+// 0x10000000 when 0016D6E4 says so, and fourteen flags copied from the proxy's 0xB0 (see the code). r3 is left as
+// 0016D6E4 leaves it (the original's early exit tests (view -> [0] -> 0x18 | 1) & 1 against 0: never taken).
 // D3ALSO 0016D828 0018E848 0018E884 0016D6E4
 #include "cpu/decomp.h"
 

@@ -1,8 +1,9 @@
-// D3FN 004038B8 PawnTickTimers ret=none depth=2
+// D3FN 004038B8 PawnTickTimers ret=r3 depth=2
 // APawn slot 0x1DC (pawn, f1 = time) (APawn and 27 more classes): in physics 3 (byte 0x92) a timer at 0x2E4 above the
 // constant at 004038B0 counts down (fsubs) and, below the one at 004038B4, is cleared and fires the event named at
 // 01A15DD4 (000C8ED4, then ProcessEvent: slot 0x100, no parameters); without 0x90, the 0x1E8's 0x1FC counts down;
-// 0052F7F8 (pawn, time); then with flag 0x80000000 of 0x1FC the event named at 01A16C2C with the time.
+// 0052F7F8 (pawn, time); then with flag 0x80000000 of 0x1FC the event named at 01A16C2C with the time. r3 is 0
+// without that flag (the original's tested bit), else what ProcessEvent left.
 // D3ALSO 000C8ED4 0052F7F8
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
@@ -54,6 +55,8 @@ template <class M> void d3_PawnTickTimers(ppu_context* ctx)
     if (M::r32(p + 0x1FC) >> 31) {
         d3_wf<M>(fr + 0x70, (float)dt);
         event(0x01A16C2C, fr + 0x70);
+    } else {
+        ctx->gpr[3] = 0;
     }
     ctx->gpr[1] = sp;
 }

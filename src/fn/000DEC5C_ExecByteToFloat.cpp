@@ -1,7 +1,8 @@
-// D3FN 000DEC5C ExecByteToFloat ret=none depth=2
+// D3FN 000DEC5C ExecByteToFloat ret=r3,f1 depth=2
 // UObject::execByteToFloat (-, stack, result): the byte expression evaluated as the original does it, through GNatives
 // (019BF2F0: { function, this adjust } by opcode; an odd function value is a virtual slot + 1 of the stack's object)
-// into a byte in the frame at 0x70, then *result = that byte as a float.
+// into a byte in the frame at 0x70, then *result = that byte as a float. As the original leaves them: r3 = the byte,
+// f1 = the byte as a float.
 #include "cpu/decomp.h"
 
 template <class M> void d3_ExecByteToFloat(ppu_context* ctx)
@@ -22,7 +23,10 @@ template <class M> void d3_ExecByteToFloat(ppu_context* ctx)
     ctx->gpr[5] = (uint64_t)sp + 0x70;
     d3_icall<M>(ctx, M::r32(fn));
     ctx->gpr[1] = entry;
-    d3_wf<M>(result, (float)M::r8(sp + 0x70));
+    const uint32_t b = M::r8(sp + 0x70);
+    d3_wf<M>(result, (float)b);
+    ctx->gpr[3] = b;
+    ctx->fpr[1] = (double)(float)b;
 }
 template void d3_ExecByteToFloat<MemDirect>(ppu_context*);
 template void d3_ExecByteToFloat<MemOverlay>(ppu_context*);

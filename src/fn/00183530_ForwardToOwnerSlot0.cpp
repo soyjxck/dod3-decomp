@@ -1,6 +1,6 @@
-// D3FN 00183530 ForwardToOwnerSlot0 ret=none depth=2
+// D3FN 00183530 ForwardToOwnerSlot0 ret=r3 depth=2
 // (object): its owner's (0x58) virtual slot 0 called on the owner (the caller's TOC, r4 = the code, as in the
-// original); its result is the result.
+// original); its result is the result: r3 is what the slot left there, untouched after the call.
 #include "cpu/decomp.h"
 
 template <class M> void d3_ForwardToOwnerSlot0(ppu_context* ctx)

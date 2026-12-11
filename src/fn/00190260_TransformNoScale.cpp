@@ -1,9 +1,11 @@
-// D3FN 00190260 TransformNoScale ret=none unused=r3,v2
+// D3FN 00190260 TransformNoScale ret=f1 unused=r3,v2
 // (component, out matrix, out scale): the component's scale (its uniform scale at 0x1B8 times the 3D scale at 0x1BC,
 // and, unless its flags at 0x12C have bit 6, its owner's draw scale at 0x6C times 0x70) into `out scale`, and its
 // local-to-world matrix (0x90) with that scale divided out of the first three rows into `out matrix`. When all three
 // scales are below the constant at 00190254 (or not numbers), `out matrix` is the matrix at 01A0C4C0 instead.
 // The division is the vector code's: an estimate 1/x refined three times, r = r * (2 - r * x), each step fused.
+// f1 is left holding the third scale (single, as stored), made absolute when the first two were both small (the
+// original takes its absolute value in place, in f1, only when it gets to the third test).
 #include "cpu/decomp.h"
 #include <math.h>
 
@@ -47,7 +49,9 @@ template <class M> void d3_TransformNoScale(ppu_context* ctx)
         d3_wf<M>(scale + 8, sz);
     }
     const float small = d3_rf<M>(kSmall);
-    if (!(fabsf(sx) >= small) && !(fabsf(sy) >= small) && !(fabsf(sz) >= small)) {
+    const bool small_xy = !(fabsf(sx) >= small) && !(fabsf(sy) >= small);
+    ctx->fpr[1] = (double)(small_xy ? fabsf(sz) : sz);
+    if (small_xy && !(fabsf(sz) >= small)) {
         for (uint32_t k = 0; k < 64; k += 4) M::w32(out + k, M::r32(kIdentity + k));
         return;
     }

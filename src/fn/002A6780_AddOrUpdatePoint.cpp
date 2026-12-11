@@ -1,8 +1,10 @@
-// D3FN 002A6780 AddOrUpdatePoint ret=none unused=r3 depth=2
+// D3FN 002A6780 AddOrUpdatePoint ret=f1 unused=r3 depth=2
 // (array, &point, f1 = a, f2 = b, f3 = c, f4 = d, key in r8) (2 callers): every 32-byte entry (point 0, a 0xC, b 0x10,
 // c 0x14, d 0x18, key 0x1C) whose point is within the constant at 002A6774 and a, b within the one at 002A6778, with
 // the key, takes d, and c unless c is within that of the one at 002A677C; with none, a new entry is added (TArray
 // growth through 00010390 and APP_REALLOC). Differences as the lifted fsubs compute them.
+// f1, as the original leaves it: each test puts |difference| in f1, so after the search it holds the last one tested
+// (|c - k3| when there are no entries); a growth call may leave its own; a new entry leaves the point's z in it.
 // D3ALSO 00010390 0001028C
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
@@ -15,11 +17,13 @@ template <class M> void d3_AddOrUpdatePoint(ppu_context* ctx)
     const double a = ctx->fpr[1], b = ctx->fpr[2], c = ctx->fpr[3], d = ctx->fpr[4];
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
     const double near_p = f(0x002A6774), near_v = f(0x002A6778), k3 = f(0x002A677C);
-    const auto far_ = [](double x, double lim) {
+    const double cdiff = fabs(subs(c, k3));
+    double last = cdiff;    // what f1 holds
+    const auto far_ = [&last](double x, double lim) {
         const double v = fabs(x);
+        last = v;
         return v > lim || v == lim;
     };
-    const double cdiff = fabs(subs(c, k3));
     const bool keep_c = cdiff < near_v;
     bool add = true;
     for (int32_t i = 0; i < (int32_t)M::r32(arr + 4); i++) {
@@ -33,6 +37,7 @@ template <class M> void d3_AddOrUpdatePoint(ppu_context* ctx)
         add = false;
         d3_wf<M>(e + 0x14, nc);
     }
+    ctx->fpr[1] = last;
     if (!add) return;
     const uint32_t n = M::r32(arr + 4), max = M::r32(arr + 8);
     M::w32(arr + 4, n + 1);
@@ -59,6 +64,7 @@ template <class M> void d3_AddOrUpdatePoint(ppu_context* ctx)
     d3_wf<M>(e, d3_rf<M>(pt));
     d3_wf<M>(e + 4, d3_rf<M>(pt + 4));
     const float z = d3_rf<M>(pt + 8);
+    ctx->fpr[1] = (double)z;
     d3_wf<M>(e + 0xC, (float)a);
     d3_wf<M>(e + 8, z);
     d3_wf<M>(e + 0x10, (float)b);

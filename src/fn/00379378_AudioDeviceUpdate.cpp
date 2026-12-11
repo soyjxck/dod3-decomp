@@ -1,9 +1,9 @@
-// D3FN 00379378 AudioDeviceUpdate ret=none depth=2
+// D3FN 00379378 AudioDeviceUpdate ret=r3 depth=2
 // UAudioDevice::Update (slot 0x13C) (device, game ticking): the frame count (0xF0, 64 bits) on; 00375020 (device,
 // ticking), 00379150 (0x224), 00376828 and 00376F48 (device); each component of 0x88 (count 0x8C) whose slot 0x1C says
 // so gets its slot 0x14; then the wave instances gathered into an array in the frame at 0x70 (002A3AF0 (device, &array,
 // ticking) gives the first to start), 003751A8 (device, &array, first), 00375428 (device, &array, first, ticking); the
-// two low bits of 01A15C44 cleared and the array's storage freed (00010230).
+// two low bits of 01A15C44 cleared and the array's storage freed (00010230). r3: 0 without storage, else 00010230's.
 // D3ALSO 00375020 00379150 00376828 00376F48 002A3AF0 003751A8 00375428 00010230
 #include "cpu/decomp.h"
 
@@ -54,10 +54,10 @@ template <class M> void d3_AudioDeviceUpdate(ppu_context* ctx)
     D3_CALL(M, ctx, 00375428);
     M::w32(0x01A15C44, M::r32(0x01A15C44) & ~3u);
     const uint32_t data = M::r32(arr);
+    ctx->gpr[3] = data;
     if (data) {
         M::w32(arr + 4, 0);
         M::w32(arr + 8, 0);
-        ctx->gpr[3] = data;
         D3_CALL(M, ctx, 00010230);
     }
     ctx->gpr[1] = sp;

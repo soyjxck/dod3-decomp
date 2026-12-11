@@ -1,8 +1,9 @@
-// D3FN 0020BC68 MaterialInstanceScalarParam ret=r3 depth=2
+// D3FN 0020BC68 MaterialInstanceScalarParam ret=r3,f1 depth=2
 // ULandscapeMaterialInstanceConstant slot 0x13C (GetScalarParameterValue: instance, 64-bit name, &value): 0 while the
 // reentrancy flag (0x20000000 of 0x1E4) is set. The first of its scalar parameters (28 bytes each at 0x22C, count
 // 0x230) with that name gives *value (its float at 8) and 1. Otherwise the parent's (0x1D0) slot 0x13C with the flag
-// set around the call, or 0 without a parent.
+// set around the call, or 0 without a parent. f1 is left holding the value found, or what the parent's call left,
+// and is unchanged otherwise.
 #include "cpu/decomp.h"
 
 template <class M> void d3_MaterialInstanceScalarParam(ppu_context* ctx)
@@ -20,6 +21,7 @@ template <class M> void d3_MaterialInstanceScalarParam(ppu_context* ctx)
         if (M::r64(data + (uint32_t)i * 28u) != name) continue;
         const uint32_t e = data + (uint32_t)i * 28u;
         if (!e) break;
+        ctx->fpr[1] = (double)d3_rf<M>(e + 8);
         M::w32(outp, M::r32(e + 8));
         ctx->gpr[3] = 1;
         return;

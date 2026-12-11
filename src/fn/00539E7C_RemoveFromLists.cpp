@@ -1,9 +1,10 @@
-// D3FN 00539E7C RemoveFromLists ret=none depth=3
+// D3FN 00539E7C RemoveFromLists ret=r3 depth=3
 // (-, object): takes the object out of every list it is in. The object holds those lists' addresses (TArray at 0x130:
 // data, count, room); each list is a TArray of object addresses. An entry equal to the object gets the list's last
 // entry in its place (RemoveSwap), and the list's room shrinks as TArray's does: (count / 4) * 4 + 4, or 0 when the
 // list is empty and had no spare room; a change of room reallocates the data (appRealloc, alignment 8). Then the
-// object's own array of lists is emptied and freed.
+// object's own array of lists is emptied and freed. r3 is 0 when that array had no room or no data, else what the
+// freeing appRealloc left.
 // D3ALSO 0001028C 00E9740C
 #include "cpu/decomp.h"
 
@@ -47,6 +48,7 @@ template <class M> void d3_RemoveFromLists(ppu_context* ctx)
     }
     const uint32_t room = M::r32(obj + 0x138);
     M::w32(obj + 0x134, 0);
+    ctx->gpr[3] = 0;
     if (!room) return;
     const uint32_t data = M::r32(obj + 0x130);
     M::w32(obj + 0x138, 0);

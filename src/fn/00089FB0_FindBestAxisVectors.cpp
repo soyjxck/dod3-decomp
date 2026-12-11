@@ -1,8 +1,9 @@
-// D3FN 00089FB0 FindBestAxisVectors ret=none
+// D3FN 00089FB0 FindBestAxisVectors ret=f1
 // FVector::FindBestAxisVectors (v, &axis1, &axis2) (10 callers): axis1 = (1,0,0) when |z| is above |x| and |y|, else
 // (0,0,1) (1 and 0 at 00089F9C/00089FA0), stored, then made perpendicular to v (axis1 - v * (axis1 . v)) and
 // normalised as SafeNormal does (as is at length 1; frsqrte and three Newton steps, h at 00089FA8; 0 below the
 // small number at 00089FA4); axis2 = axis1 x v, v read again after the stores. Every step as the lifted code's.
+// f1 is left with axis2's x (the last fmsubs), as the original leaves it.
 #include "cpu/decomp.h"
 #include "d3/rsqrt_newton.h"
 
@@ -39,6 +40,7 @@ template <class M> void d3_FindBestAxisVectors(ppu_context* ctx)
     d3_wf<M>(o2 + 4, (float)cy);
     d3_wf<M>(o2, (float)cx);
     d3_wf<M>(o2 + 8, (float)cz);
+    ctx->fpr[1] = cx;
 }
 template void d3_FindBestAxisVectors<MemDirect>(ppu_context*);
 template void d3_FindBestAxisVectors<MemOverlay>(ppu_context*);

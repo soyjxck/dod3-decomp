@@ -1,10 +1,12 @@
-// D3FN 002E1A48 ActorComponentsBox ret=none depth=2
+// D3FN 002E1A48 ActorComponentsBox ret=r3,f1 depth=2
 // AActor::GetComponentsBoundingBox (slot 0x1BC of AActor and 224 more classes) (&out box, actor, non-colliding too):
 // an FBox in the frame at 0x70 (min, max, valid byte at 0x88) grows by each attached (0x50 0x80000000) primitive
 // component (IsA the class at 01990DD4, registered on first use: 00166098 ('Engine'), 00165FEC) of the actor's list
 // (0x3C, count 0x40) that collides (0x12C 0x10000000) or with non-colliding asked: its bounds (origin 0x5C, extent
 // 0x68) as a box built at 0xA8 and copied to 0x8C (as memcpy does, 25 bytes), taken whole into an invalid box or by
 // fsel min/max. Then 28 bytes of the frame box go to out (its padding bytes as the stack holds them, as there).
+// As the original leaves them: r3 = the box's max y word; f1 = the last box's max x (fadds), or the max z of the last
+// min/max merge after it, or f1 as it came in (or as the class calls left it) with no box built.
 // D3ALSO 00166098 00165FEC
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
@@ -44,7 +46,9 @@ template <class M> void d3_ActorComponentsBox(ppu_context* ctx)
         d3_wf<M>(tmp, (float)subs(ox, ex));
         d3_wf<M>(tmp + 4, (float)subs(oy, ey));
         d3_wf<M>(tmp + 8, (float)subs(oz, ez));
-        d3_wf<M>(tmp + 0xC, (float)adds(ox, ex));
+        const double mx = adds(ox, ex);
+        ctx->fpr[1] = mx;
+        d3_wf<M>(tmp + 0xC, (float)mx);
         d3_wf<M>(tmp + 0x10, (float)adds(oy, ey));
         d3_wf<M>(tmp + 0x14, (float)adds(oz, ez));
         const uint32_t w = M::r32(fr + 0xDC);   // the valid byte stored the original's way: a word with its top byte 1
@@ -60,12 +64,16 @@ template <class M> void d3_ActorComponentsBox(ppu_context* ctx)
             const double a = f(acc + k), bb = f(b2 + k);
             d3_wf<M>(acc + k, (float)(subs(a, bb) >= 0.0 ? bb : a));
         }
+        double r = 0;
         for (uint32_t k = 12; k < 24; k += 4) {
             const double a = f(acc + k), bb = f(b2 + k);
-            d3_wf<M>(acc + k, (float)(subs(a, bb) >= 0.0 ? a : bb));
+            r = subs(a, bb) >= 0.0 ? a : bb;
+            d3_wf<M>(acc + k, (float)r);
         }
+        ctx->fpr[1] = r;
     }
     M::move(out, acc, 28);
+    ctx->gpr[3] = M::r32(acc + 0x10);
 }
 template void d3_ActorComponentsBox<MemDirect>(ppu_context*);
 template void d3_ActorComponentsBox<MemOverlay>(ppu_context*);

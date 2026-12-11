@@ -1,8 +1,9 @@
-// D3FN 002CE184 MarkTransformDirty ret=none depth=2
+// D3FN 002CE184 MarkTransformDirty ret=r3 depth=2
 // (component) (24 callers: SetTranslation, SetRotation, SetScale ...): flag 0x10000000 of 0x50 set; with an owner
 // (0x4C) whose 0xAC has 0x80000000 and 0x40000000, or 0x01000000, and not 0x08000000, and whose object flags (8, 64
 // bits) have neither bit 61 nor 0x600: the owner's slot 0x330 (owner, 0); without an owner, with flag 0x80000000 of
 // 0x50: the component's slot 0x130.
+// r3 is left as the original leaves it: the slot's r3 when one is called, else the owner, or 0 with no owner.
 #include "cpu/decomp.h"
 
 template <class M> void d3_MarkTransformDirty(ppu_context* ctx)
@@ -13,6 +14,7 @@ template <class M> void d3_MarkTransformDirty(ppu_context* ctx)
     const uint32_t o = M::r32(c + 0x4C);
     uint32_t t, slot;
     if (o) {
+        ctx->gpr[3] = o;
         const uint32_t a = M::r32(o + 0xAC);
         if (!((a >> 31 & 1) && (a >> 30 & 1)) && !(a >> 24 & 1)) return;
         if (a >> 27 & 1) return;
@@ -22,7 +24,10 @@ template <class M> void d3_MarkTransformDirty(ppu_context* ctx)
         slot = 0x330;
         ctx->gpr[4] = 0;
     } else {
-        if (!(f >> 31)) return;
+        if (!(f >> 31)) {
+            ctx->gpr[3] = 0;
+            return;
+        }
         t = c;
         slot = 0x130;
     }

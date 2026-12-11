@@ -1,10 +1,11 @@
-// D3FN 000D44B0 ExecDefaultVariable ret=none depth=2
+// D3FN 000D44B0 ExecDefaultVariable ret=r3 depth=2
 // UObject::execDefaultVariable (script opcode 0x02) (object, stack, result): the property (the 8-byte reference at the
 // stack's code pointer 0x18, which moves past it) becomes GProperty (0197FFB4); its data is read from the object itself
 // when the object is a class default (flag 0x200 of its 64-bit flags at 8), else from its archetype (0x38) when the
 // property's offset (0x54) lies within that one's class size (0x34 -> 0x48), else from the class's default object
 // (00031748 (class 0x34, 0)). GPropObject (0197FFD8) = 0, GPropAddr (0197FFD4) = the data's address, and with a result
 // the property's CopyCompleteValue (virtual 0x15C: property, result, address, 0, 0, 0).
+// r3 is left with that call's r3, or without a result with the property (GProperty as last read), as the original.
 // D3ALSO 00031748
 #include "cpu/decomp.h"
 
@@ -34,7 +35,10 @@ template <class M> void d3_ExecDefaultVariable(ppu_context* ctx)
     const uint32_t addr = base + M::r32(prop + 0x54);
     M::w32(0x0197FFD8, 0);
     M::w32(0x0197FFD4, addr);
-    if (!result) return;
+    if (!result) {
+        ctx->gpr[3] = prop;
+        return;
+    }
     const uint32_t f = M::r32(M::r32(M::r32(prop) + 0x15C));
     ctx->gpr[1] = entry - 0x80;
     ctx->gpr[3] = prop;

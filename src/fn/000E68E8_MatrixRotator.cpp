@@ -1,9 +1,10 @@
-// D3FN 000E68E8 MatrixRotator ret=none
+// D3FN 000E68E8 MatrixRotator ret=r3,f1
 // FMatrix::Rotator (&out, matrix) (56 callers): pitch = round(atan2(X.z, sqrt(X.x^2 + X.y^2)) * c * k), yaw =
 // round(atan2(X.y, X.x) * c * k) (atan2f 00A8C07C, the rounding 00A8B574; c the float at 000E68D8, k the double at
 // 000E68E0); the rotation matrix's Y axis for them with roll 0 (sines from GMath's table at 019AD65C by angle >> 2;
 // the roll's sine and cosine read from the table as the original does), and roll = round(atan2(Z . SY, Y . SY) * c
-// * k). Stored as words (fctiwz). Every step as the lifted code's.
+// * k). Stored as words (fctiwz). Every step as the lifted code's. As the original leaves them: r3 = 4 (the yaw's
+// offset), f1 = the roll's fctiwz result (the word sign-extended in the register's 64 bits).
 // D3ALSO 00A8C07C 00A8B574
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
@@ -51,7 +52,10 @@ template <class M> void d3_MatrixRotator(ppu_context* ctx)
     ctx->gpr[1] = sp;
     M::w32(out, (uint32_t)f2i32(pitch));
     M::w32(out + 4, (uint32_t)f2i32(yaw));
-    M::w32(out + 8, (uint32_t)f2i32(roll));
+    const int64_t ri = (int32_t)f2i32(roll);
+    M::w32(out + 8, (uint32_t)ri);
+    memcpy(&ctx->fpr[1], &ri, 8);
+    ctx->gpr[3] = 4;
 }
 template void d3_MatrixRotator<MemDirect>(ppu_context*);
 template void d3_MatrixRotator<MemOverlay>(ppu_context*);
