@@ -2,6 +2,8 @@
 // FParticleEmitterInstance::Spawn(DeltaTime): how many particles are due, makes them, and gives back the fraction of one
 // that is left over. Here only the common call in which none is due, which writes nothing: the rate out of two tables
 // (00108DC0, 00105B78) and no burst that is due (00726300). Anything else is left to the lifted body, from the start.
+// r3 stays unused=: with none due the original leaves 2 (the detail mode) when the rate is not above 0, else the template
+// (+4); nothing_due does not hand back which of the two it was.
 #include "d3/gcm.h"
 #include "d3/particle.h"
 D3_LIFTED_DECL(00727550);

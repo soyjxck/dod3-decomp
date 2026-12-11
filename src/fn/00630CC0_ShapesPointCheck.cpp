@@ -2,6 +2,7 @@
 // FKAggregateGeom::PointCheck: does a standing box (r7 its middle, r8 its half sizes) overlap one of a set of shapes (r3;
 // r5 its matrix, r6 its scale), and which way is out? Boxes first, then convex bodies in the set's own space; the last
 // one hit counts. r4: the result (08 place, 14 direction). With it 005E7DA0, 0120D2E0, 0062D7F8, 012AB968, 00104450.
+// f1 stays unused=: past the scale test the original's is scratch of 005E7DA0 (box_check.h) or of a body's bounds and tests.
 #include "d3/box_check.h"
 #include "d3/kconvex.h"
 

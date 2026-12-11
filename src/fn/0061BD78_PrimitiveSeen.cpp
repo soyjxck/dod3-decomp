@@ -1,6 +1,7 @@
 // D3FN 0061BD78 PrimitiveSeen ret=r3 unused=f1 depth=3
 // A primitive is seen in a view: (renderer, which view, the word of views that see it, compact info, -, "certainly not
 // occluded", f1 the squared distance). Its relevance, static meshes, decals and lights go into the view's lists.
+// f1 stays unused=: the original's is the last of many scratch values (fade, distances, callees') inside visibility.h.
 #include "d3/visibility.h"
 
 template <class M> void d3_PrimitiveSeen(ppu_context* ctx)

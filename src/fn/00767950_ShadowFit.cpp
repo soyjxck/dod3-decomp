@@ -1,6 +1,8 @@
-// D3FN 00767950 ShadowFit ret=r3 unused=f1,v2 depth=1
+// D3FN 00767950 ShadowFit ret=r3,f1 unused=v2 depth=1
 // The smallest rectangle around a hull as a light sees it: for each edge of the hull (points at r4, pairs of point numbers at
 // r5), the rectangle along that edge. Writes its matrix (r7) and the ratio of its sides (r6); 0 when none is big enough.
+// f1 as the original leaves it: the first constant (k.big) when it gives 0, the direction's z when it gives 1.
+// v2 stays unused=: when no edge gives a rectangle the original's is scratch of its edge loop (measure/choose in shadow_fit.h).
 #include "d3/shadow_fit.h"
 
 D3_LIFTED_DECL(00767950);
@@ -16,6 +18,7 @@ template <class M> void d3_ShadowFit(ppu_context* ctx)
     const int32_t np = (int32_t)M::r32(hull + 0x64), ne = (int32_t)M::r32(pairs + 0x34);
     if (ne <= 0) {
         ctx->gpr[3] = 0;
+        ctx->fpr[1] = d3_rf<M>(0x007678C0);
         return;
     }
     if (np > 64) {
@@ -47,12 +50,14 @@ template <class M> void d3_ShadowFit(ppu_context* ctx)
     }
     if (!t.any) {
         ctx->gpr[3] = 0;
+        ctx->fpr[1] = k.big;
         return;
     }
     V4 m[4];
     d3_wf<M>((uint32_t)ctx->gpr[6] & ~3u, finish<M>(k, d, t, m));
     if (!(t.area > k.least)) {
         ctx->gpr[3] = 0;
+        ctx->fpr[1] = k.big;
         return;
     }
     for (int i = 0; i < 4; i++) {
@@ -60,6 +65,7 @@ template <class M> void d3_ShadowFit(ppu_context* ctx)
         M::wr((out & ~3u) + i * 16, &b, 16);
     }
     ctx->gpr[3] = 1;
+    ctx->fpr[1] = d[2];
 }
 template void d3_ShadowFit<MemDirect>(ppu_context*);
 template void d3_ShadowFit<MemOverlay>(ppu_context*);

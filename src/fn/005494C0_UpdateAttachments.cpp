@@ -1,4 +1,4 @@
-// D3FN 005494C0 UpdateAttachments ret=none unused=r3 depth=3
+// D3FN 005494C0 UpdateAttachments ret=r3 depth=3
 // USkeletalMeshComponent::UpdateChildTransforms: every attached component gets the matrix (its place on the bone) * (the
 // bone) * (the component's). MatchRefBone (004C32C4) is written in.
 #include "d3/v4.h"
@@ -130,6 +130,7 @@ template <class M> void d3_UpdateAttachments(ppu_context* ctx)
         ctx->gpr[1] = sp;
     }
     saved.back();
+    ctx->gpr[3] = M::r32(self + 0x328);     // the original leaves the count its loop ended on
 }
 template void d3_UpdateAttachments<MemDirect>(ppu_context*);
 template void d3_UpdateAttachments<MemOverlay>(ppu_context*);

@@ -2,6 +2,7 @@
 // Sets the vertex shader constants of a particle sprite draw: (parameters, shader, vertex factory, view). Each parameter
 // is { offset, bytes } in u16; what the shader does not use has 0 bytes. The camera's axes come from the view, or from
 // the locked axes of the emitter.
+// r3, f1 stay unused=: r3 is 00E1EFD4's (vertex_constants.h stands in for it), f1 in mode 2 the inner block's 1 / sqrt.
 // D3ALSO 008B4D64 00018EF0
 #include "d3/vertex_constants.h"
 #include "d3/vec3_exact.h"

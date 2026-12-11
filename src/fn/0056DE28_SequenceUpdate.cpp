@@ -1,4 +1,4 @@
-// D3FN 0056DE28 SequenceUpdate ret=r3 unused=f1,v2 depth=3
+// D3FN 0056DE28 SequenceUpdate ret=r3,f1,v2 depth=3
 // USequence::UpdateOp: the level scripts' sequences, each with the sequences inside it. Nearly all of them have nothing to
 // do, so 0056CA50 (which runs the operations) is only called when there is something for it, and a sequence inside is a
 // plain call. One with events still to register goes to the lifted body.
@@ -35,6 +35,7 @@ template <class M> void update(ppu_context* ctx, uint32_t self, double dt, uint6
         D3_LIFTED(M, ctx, 0056DE28);
         return;
     }
+    ctx->fpr[1] = dt;       // f1 as the original leaves it unless a call below changes it (0056DDD0 and an idle 0056CA50 keep it)
     if (!enabled<M>(self)) return;
     const uint64_t inner = sp - 0xA0;
     ctx->gpr[1] = inner;

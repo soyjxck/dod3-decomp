@@ -2,6 +2,7 @@
 // FDynamicSpriteEmitterData::GetVertexAndIndexData(this, vertices, indices, order): four vertices a sprite (17 floats
 // each, 21 with the dynamic parameter) and, when asked, six indices.
 // Emitters with a camera offset (+0xFC) are left to the lifted body: no recording has one.
+// f1, v2 stay unused=: the original's are the last sprite's scratch in its loop, which this does not keep.
 #include "d3/particle.h"
 
 void func_007079E0_lifted(ppu_context*);

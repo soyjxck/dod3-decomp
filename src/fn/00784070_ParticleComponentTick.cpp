@@ -1,8 +1,12 @@
-// D3FN 00784070 ParticleComponentTick ret=none unused=r3,f1,v2 depth=2
+// D3FN 00784070 ParticleComponentTick ret=r3 unused=f1,v2 depth=2
 // UParticleSystemComponent::Tick(DeltaTime): decides whether the system is to be ticked at all (off, out of sight, the
 // wrong detail level), moves it with its owner, ticks its emitters, and asks whether it has ended. Written into it: the
 // emitters' tick and what it calls (emitter_tick.h), HasCompleted (0077FABC), the emitter's box (00725A64), and the
 // matrix of the owner's transform.
+// A virtual slot, so r3 is what the original leaves: the flag or word it last tested, or what the last call gives back.
+// f1 and v2 stay unused=: the velocity's z, the original's f1 after it stores the velocity, is handed into 00750B20 and
+// 0135A0E4 as there, but at the end f1 and v2 are scratch of the owner's matrix and the emitters' tick (owner_matrix.h,
+// emitter_tick.h).
 #include "d3/emitter_tick.h"
 #include "d3/owner_matrix.h"
 #include <initializer_list>
@@ -38,10 +42,16 @@ template <class M> inline void empty_array(ppu_context* ctx, uint32_t at)
 {
     const uint32_t max = M::r32(at + 8);
     M::w32(at + 4, 0);
-    if (!max) return;
+    if (!max) {
+        ctx->gpr[3] = 0;            // r3: the word tested, as the original leaves it
+        return;
+    }
     const uint32_t data = M::r32(at);
     M::w32(at + 8, 0);
-    if (!data) return;
+    if (!data) {
+        ctx->gpr[3] = 0;
+        return;
+    }
     ctx->gpr[3] = data;
     ctx->gpr[4] = 0;
     ctx->gpr[5] = 8;
@@ -108,8 +118,14 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
     uint32_t flags = M::r32(comp + 0x224);
     uint32_t tmpl = M::r32(comp + 0x1D8);
     const uint32_t emitters = M::r32(comp + 0x1EC);
-    if (!bit(flags, 24) && !bit(flags, 31)) return;
-    if (!tmpl || !emitters || !M::r32(tmpl + 0x58)) return;
+    if (!bit(flags, 24) && !bit(flags, 31)) {
+        ctx->gpr[3] = 0;
+        return;
+    }
+    if (!tmpl || !emitters || !M::r32(tmpl + 0x58)) {
+        ctx->gpr[3] = !tmpl || !emitters ? (bit(flags, 24) ? emitters : 1) : 0;
+        return;
+    }
     const uint64_t entry = ctx->gpr[1];
     const uint64_t sp = entry - 0x2C0;
     const uint32_t frame = (uint32_t)sp;
@@ -123,13 +139,22 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
     if (!bit(flags, 26)) {
         // 00656C9C: does the world (of the engine's first player) stand still?
         const uint32_t world = M::r32(M::r32(M::r32(M::r32(kEngine) + 0x50) + 0x3C));
-        if (M::r8(world + 0x408) == 1) return;
+        if (M::r8(world + 0x408) == 1) {
+            ctx->gpr[3] = 1;
+            return;
+        }
     }
     if ((int32_t)M::r8(comp + 0x122) > (int32_t)M::r32(kDetail)) {
-        if (!bit(flags, 24)) return;
+        if (!bit(flags, 24)) {
+            ctx->gpr[3] = 0;
+            return;
+        }
         ctx->gpr[3] = comp;
         D3_CALL(M, ctx, 0074E6A0);
-        if (M::r32(0x019BD6BC) || !comp) return;
+        if (M::r32(0x019BD6BC) || !comp) {
+            ctx->gpr[3] = M::r32(0x019BD6BC);
+            return;
+        }
         return add_pending<M>(ctx, comp, frame + 0xB8, frame + 0xC4);
     }
     uint32_t next = flags;
@@ -351,13 +376,17 @@ template <class M> void d3_ParticleComponentTick(ppu_context* ctx)
     for (int k = 0; k < 3; k++) d3_wf<M>(comp + 0x234 + 4 * k, now[k]);
     flags = M::r32(comp + 0x224);
     for (int k = 0; k < 3; k++) d3_wf<M>(comp + 0x240 + 4 * k, mul(sub(now[k], was[k]), per));
+    ctx->fpr[1] = (double)d3_rf<M>(comp + 0x248);   // the original's f1 from here: the velocity's z, which 00750B20 and 0135A0E4 get
     if (bit(flags, 13)) {
         ctx->gpr[3] = comp;
         ctx->gpr[4] = 0;
         D3_CALL(M, ctx, 00750B20);
         flags = M::r32(comp + 0x224);
     }
-    if (bit(flags, 19) || M::r32(0x019BD6BC) || !comp) return;
+    if (bit(flags, 19) || M::r32(0x019BD6BC) || !comp) {
+        ctx->gpr[3] = bit(flags, 19) ? 1 : M::r32(0x019BD6BC);
+        return;
+    }
     add_pending<M>(ctx, comp, frame + 0xB0, frame + 0xBC);
 }
 template void d3_ParticleComponentTick<MemDirect>(ppu_context*);

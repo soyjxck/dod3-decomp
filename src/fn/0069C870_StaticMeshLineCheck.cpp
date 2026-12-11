@@ -4,6 +4,7 @@
 // box, and hands everything on in memory; here once, and in variables (d3/kdop_walk.h has the walks).
 // Left to the lifted code: the simple collision shapes, meshes with several instances, and a component whose matrix
 // does not come from where it usually does.
+// f1 stays unused=: on a miss the original's is what its kDOP walk (012B2A18, 012B32D0) leaves, inside kdop_walk.h.
 #include "d3/simd.h"
 #include "d3/kdop_walk.h"
 

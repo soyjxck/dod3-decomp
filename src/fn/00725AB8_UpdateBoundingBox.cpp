@@ -1,6 +1,8 @@
-// D3FN 00725AB8 UpdateBoundingBox ret=none unused=r3,f1 depth=2
+// D3FN 00725AB8 UpdateBoundingBox ret=f1 unused=r3 depth=2
 // FParticleEmitterInstance::UpdateBoundingBox(DeltaTime): moves every active particle by its velocity and rotation rate,
 // and finds the box around them all. FBox::TransformBy (00104450) is written into it for emitters in local space.
+// f1 is left as the original leaves it: DeltaTime, which neither it nor 00E9740C and 00104450 change.
+// r3 stays unused=: with particles but no box the original's is the last particle's truncated turn (loop scratch).
 #include "d3/particle.h"
 
 namespace {

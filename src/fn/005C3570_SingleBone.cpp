@@ -1,8 +1,9 @@
-// D3FN 005C3570 SingleBone ret=none unused=r3,f1,v2 depth=3
+// D3FN 005C3570 SingleBone ret=r3 unused=f1,v2 depth=3
 // USkelControlSingleBone::CalculateNewBoneTransforms: a bone's rotation set, or its place moved, in some space. A rotation
 // added to the bone's own, and a place that is set, go to the lifted body.
 //   the control: +9C flags (31 a move, 30 a rotation, 29 the move is added, 28 the rotation is added), +A0 the move, +AC +AD
 //   their spaces, +B0 +C4 the names of the spaces' bones, +B8 the rotation
+// f1 and v2 stay unused=: on a rotation, scratch of d3_matrix_quat's original (bone_atom.h) and of the place left out here.
 #include "d3/bone_atom.h"
 #include "d3/skel_bones.h"
 D3_LIFTED_DECL(005C3570);
@@ -126,6 +127,7 @@ template <class M> void d3_SingleBone(ppu_context* ctx)
         v4_st<M>(to, q);
         v4_st<M>(to + 16, t);
     }
+    ctx->gpr[3] = to ? 0x10 : at << 5;      // as the original leaves it: its second block's offset, else the slot's
 }
 template void d3_SingleBone<MemDirect>(ppu_context*);
 template void d3_SingleBone<MemOverlay>(ppu_context*);

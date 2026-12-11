@@ -1,6 +1,7 @@
 // D3FN 005601A4 SkelProxyDraw ret=none unused=r3 depth=3
 // FSkeletalMeshSceneProxy::DrawDynamicElements: every section of the level of detail, with 0055FC90 and the mesh object's
 // small functions (005D0C84, 005D0F98, 011FE790) inside.
+// r3 stays unused=: on the depth group return the original's is the owner loop's last word or index, which it does not keep.
 #include "d3/skel_proxy.h"
 
 template <class M> void d3_SkelProxyDraw(ppu_context* ctx)

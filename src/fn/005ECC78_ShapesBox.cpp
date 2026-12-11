@@ -1,6 +1,7 @@
 // D3FN 005ECC78 ShapesBox ret=none unused=r3,f1 depth=2
 // FKAggregateGeom's box: the box around a physics body's spheres, boxes, capsules and convex shapes, at a matrix. With
 // scales that differ by axis only the convex shapes count.
+// f1 stays unused=: the original's is the last shape's box scratch (or its callee's), worked out inside body_boxes.h.
 #include "d3/body_boxes.h"
 
 template <class M> void d3_ShapesBox(ppu_context* ctx)

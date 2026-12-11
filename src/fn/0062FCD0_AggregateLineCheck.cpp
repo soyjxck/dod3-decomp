@@ -1,4 +1,4 @@
-// D3FN 0062FCD0 aggregate_line_check ret=r3 unused=f1,v2 depth=3
+// D3FN 0062FCD0 aggregate_line_check ret=r3,f1 unused=v2 depth=3
 // FKAggregateGeom's line check: a moving box or point (r7 end, r8 start, r9 half sizes) against the set's convex bodies, in
 // the set's own space (r5 its matrix, r6 its scale); the result in r4. With it the test of one body (005E8740), its
 // separating axes (0120D530: four corners at once), the matrix inverse, the box and the normal's way back.
@@ -99,6 +99,7 @@ template <class M> void d3_aggregate_line_check(ppu_context* ctx)
             d3_wf<M>(res + 16, fma1(end.z - start.z, time, start.z));
             if (any) {
                 ctx->gpr[3] = 0;
+                ctx->fpr[1] = d3_rf<M>(res + 8);        // f1 as the original leaves it: the place's x it stored
                 return;
             }
         }
@@ -111,6 +112,7 @@ template <class M> void d3_aggregate_line_check(ppu_context* ctx)
         }
     }
     ctx->gpr[3] = time < one ? 0 : 1;
+    ctx->fpr[1] = d3_rf<M>(res + 0x20);         // f1 as the original leaves it: the time it reads back for r3
 }
 template void d3_aggregate_line_check<MemDirect>(ppu_context*);
 template void d3_aggregate_line_check<MemOverlay>(ppu_context*);

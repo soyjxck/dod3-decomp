@@ -1,8 +1,11 @@
-// D3FN 00642E58 execDrawText ret=none unused=r3,f1 depth=2
-// D3FN 006425A0 execStrLen ret=none unused=r3,f1,v2 depth=2
+// D3FN 00642E58 execDrawText ret=r3 unused=f1 depth=2
+// D3FN 006425A0 execStrLen ret=r3 unused=f1,v2 depth=2
 // D3ALSO 000C4800 003FA928 003FA948 003FC704 003FC7D4
 // UCanvas.DrawText and UCanvas.StrLen: the script's arguments worked out by the interpreter of script_vm.h, the text
-// itself by text.h.
+// itself by text.h. Both leave r3 as the original does: the free's (00010230) when the string has a block, else 0.
+// f1 stays unused= in both: without a font it is what the steps of script_vm.h and the log (0002F0D4) leave, and
+// StrLen's is otherwise TextLength's (006424A4) last scratch inside text.h.
+// v2 stays unused= (StrLen): without a font it is what the script interpreter's calls leave, not reproducible here.
 // The functions the headers call, for try.py: D3_CALL(M, ctx, 0001028C) D3_CALL(M, ctx, 00010230) D3_CALL(M, ctx, 000107DC)
 //   D3_CALL(M, ctx, 00019594) D3_CALL(M, ctx, 005F8DE4) D3_CALL(M, ctx, 01210F34) D3_CALL(M, ctx, 008AF27C)
 //   D3_CALL(M, ctx, 000C8ED4) D3_CALL(M, ctx, 000D3114) D3_CALL(M, ctx, 000D2D1C) D3_CALL(M, ctx, 000179BC)
@@ -78,6 +81,7 @@ template <class M> void d3_execDrawText(ppu_context* ctx)
         ctx->gpr[5] = 0x015E33D4;                          // "DrawText: No font"
         D3_CALL(M, ctx, 0002F0D4);
         free_text<M>(ctx, f, str);
+        if (!M::r32(str)) ctx->gpr[3] = 0;
         ctx->gpr[1] = sp;
         return;
     }
@@ -109,6 +113,7 @@ template <class M> void d3_execDrawText(ppu_context* ctx)
     else nx = d3_rf<M>(obj + 0x50) + (float)(int32_t)M::r32(f + 0xBC);
     d3_wf<M>(obj + 0x50, nx);
     free_text<M>(ctx, f, str);
+    if (!M::r32(str)) ctx->gpr[3] = 0;
     ctx->gpr[1] = sp;
 }
 
@@ -149,6 +154,7 @@ template <class M> void d3_execStrLen(ppu_context* ctx)
         d3_wf<M>(high & ~3u, (float)(int32_t)M::r32(f + 0x7C));
     }
     free_text<M>(ctx, f, str);
+    if (!M::r32(str)) ctx->gpr[3] = 0;
     ctx->gpr[1] = sp;
 }
 

@@ -1,5 +1,6 @@
 // D3FN 0063ECB0 turned_material_tile ret=none unused=r3,v2 depth=5
 // A tile of a material, turned about a point of it.
+// r3 stays unused=: the original's is 0063DE2C's (the pop: slack count or realloc'd array), kept only inside canvas.h.
 #include "d3/canvas.h"
 
 template <class M> void d3_turned_material_tile(ppu_context* ctx)

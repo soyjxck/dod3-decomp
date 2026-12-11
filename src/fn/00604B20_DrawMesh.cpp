@@ -1,4 +1,4 @@
-// D3FN 00604B20 DrawMesh ret=none unused=r3 depth=3
+// D3FN 00604B20 DrawMesh ret=r3 depth=3
 // One element of a mesh is drawn: (-, mesh, element). Nearly always an indexed draw from buffers (008B5C58). Meshes with
 // vertices in memory of their own go to 008B4860 or 008B2228. A mesh with a decal has its scissor rectangle taken off.
 #include "cpu/decomp.h"
@@ -55,6 +55,7 @@ template <class M> void d3_DrawMesh(ppu_context* ctx)
             D3_CALL(M, ctx, 008B4C60);
         }
     }
+    ctx->gpr[3] = M::r32(mesh + 0xD8) >> 16 & 1;   // r3 as the original leaves it unless 008B3080 runs: the decal bit
     if (M::r32(mesh + 0xD8) >> 16 & 1)
         if (const uint32_t decal = M::r32(mesh + 0xDC))
             if (!(M::r32(decal + 0x1A0) >> 22 & 1)) {

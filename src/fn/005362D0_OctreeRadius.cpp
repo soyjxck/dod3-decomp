@@ -1,6 +1,7 @@
 // D3FN 005362D0 OctreeRadius ret=none unused=r3,f1 depth=3
 // The octree's components within a distance of a point (r6: x y z and the distance's square), each actor once. r3 the
 // node, r4 the query, r5 the node's middle and half size.
+// r3 and f1 stay unused=: the original's are those of the last node its recursion visits, walked inside octree_radius.h.
 #include "d3/octree_radius.h"
 
 namespace {

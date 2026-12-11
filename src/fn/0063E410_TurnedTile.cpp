@@ -1,5 +1,6 @@
 // D3FN 0063E410 turned_tile ret=none unused=r3,v2 depth=5
 // A tile of a texture, turned about a point of it: a matrix on the canvas' stack, the tile, the matrix off again.
+// r3 stays unused=: the original's is PopTransform's (0063DE2C) slack or reallocated array, worked out inside canvas.h.
 #include "d3/canvas.h"
 
 template <class M> void d3_turned_tile(ppu_context* ctx)

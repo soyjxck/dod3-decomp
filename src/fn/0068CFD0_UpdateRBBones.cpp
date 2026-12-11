@@ -2,6 +2,7 @@
 // USkeletalMeshComponent::UpdateRBBonesFromSpaceBases: the physics bodies that follow the animation are moved to their
 // bones. A body that is simulated, and has no spring to its bone, needs nothing: the original works its matrix out all
 // the same, this does not.
+// f1, v2 stay unused=: the original's are the last body's matrix scratch or its callees', which this does not work out.
 #include "d3/bone_atom.h"
 // D3ALSO 006791E0 00B680D0 00B683C8 00C751F8
 D3_LIFTED_DECL(0068CFD0);

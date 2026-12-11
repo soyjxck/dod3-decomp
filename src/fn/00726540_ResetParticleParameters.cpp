@@ -1,7 +1,9 @@
-// D3FN 00726540 ResetParticleParameters ret=none unused=r3,f1 depth=3
+// D3FN 00726540 ResetParticleParameters ret=r3 unused=f1 depth=3
 // FParticleEmitterInstance::ResetParticleParameters(DeltaTime): every active particle gets its base velocity, size,
 // rotation rate and colour back, its time moves on, and each orbit payload starts again from its base.
 // The array of the payloads' places is still grown and freed as the game does.
+// r3 is left as the original leaves it: the free's (00010230) when there is an array, else the particle count (+0xD4).
+// f1 stays unused=: the original's is the last float its loop copied (orbit rate, dynamic parameter or time).
 #include "d3/particle.h"
 
 void func_00726540_lifted(ppu_context*);
@@ -128,6 +130,7 @@ template <class M> void d3_ResetParticleParameters(ppu_context* ctx)
         ctx->gpr[3] = array;
         D3_CALL(M, ctx, 00010230);
     }
+    if (!array) ctx->gpr[3] = M::r32(inst + kInstCount);
     ctx->gpr[1] = sp;
 }
 template void d3_ResetParticleParameters<MemDirect>(ppu_context*);

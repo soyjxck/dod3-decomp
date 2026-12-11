@@ -5,6 +5,7 @@
 // D3ALSO 000C4800 003FA928 003FA948 003FC704 003FC7D4
 // The canvas's text (src/d3/text.h): a text drawn in lines, its size, the lines themselves (FString, width, height), and
 // one line's letters. The HUD's scripts draw and measure texts every frame.
+// 00641608: r3, f1 stay unused=: the original's are text::wrap's loop scratch (the letter, count or width that ends it).
 // The functions the headers call, for try.py: D3_CALL(M, ctx, 0001028C) D3_CALL(M, ctx, 00010230) D3_CALL(M, ctx, 000107DC)
 //   D3_CALL(M, ctx, 00019594) D3_CALL(M, ctx, 005F8DE4) D3_CALL(M, ctx, 01210F34)
 #include "d3/text.h"

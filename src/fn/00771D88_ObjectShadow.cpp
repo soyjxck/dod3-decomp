@@ -6,6 +6,8 @@
 // More than two views go to the lifted body. r6: the list of the light's shadows of the whole scene. The frame of the original is
 // kept where called functions read it: +90 what the light says of the shadow (+1A8 its ratio of sides), +1EC the attached
 // objects, +1F8 and +20C how faded for each view, +220 the bounds, +23C the same for the light.
+// f1 stays unused=: the original's is scratch of its size and fade arithmetic, or on later paths what the calls done in
+// shadow_object.h (attached, push) leave.
 #include "d3/shadow_object.h"
 
 D3_LIFTED_DECL(00771D88);

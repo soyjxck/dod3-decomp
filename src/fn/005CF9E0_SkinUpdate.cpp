@@ -1,4 +1,4 @@
-// D3FN 005CF9E0 SkinUpdate ret=none unused=r3,v2 depth=3
+// D3FN 005CF9E0 SkinUpdate ret=r3,v2 depth=3
 // FSkeletalMeshObjectGPUSkin::UpdateDynamicData_RenderThread: the new dynamic data taken over, and the bones of each
 // chunk written as the 3x4 matrices the vertex shader reads.
 #include "d3/v4.h"
@@ -79,6 +79,7 @@ template <class M> inline void matrices(ppu_context* ctx, uint32_t self, uint32_
         if ((int32_t)n <= 0) continue;
         const uint32_t atoms = M::r32(M::r32(self + kDynamic) + kDynAtoms), map = M::r32(chunk + kBoneMap), to = M::r32(array);
         for (uint32_t j = 0; j < n; j++) bone<M>(atoms + ((uint32_t)M::r16(map + j * 2) << 5), to + j * 48);
+        M::rd((to + (n - 1) * 48 + 32) & ~15u, &ctx->vr[2], 16);     // v2 as the original leaves it: the last row it stored
     }
 }
 }  // namespace
@@ -120,8 +121,10 @@ template <class M> void d3_SkinUpdate(ppu_context* ctx)
         const uint32_t now = M::r32(self + kDynamic);
         if ((int32_t)M::r32(now + kDynMorphCount) > 0 || (int32_t)M::r32(group + 16) > 0) matrices<M>(ctx, self, chunks, group, 0x24, 0xC);
     }
+    ctx->gpr[3] = update_morphs;            // r3 as the original leaves it when it does not call 005CF4E0: what it tested
     if (update_morphs) {
         const uint32_t now = M::r32(self + kDynamic);
+        ctx->gpr[3] = M::r32(now + kDynMorphCount);
         if ((int32_t)M::r32(now + kDynMorphCount) > 0) {
             ctx->gpr[3] = lod;
             ctx->gpr[4] = (uint64_t)now + 32;

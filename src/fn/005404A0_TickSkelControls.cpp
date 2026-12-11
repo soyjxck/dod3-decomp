@@ -1,4 +1,4 @@
-// D3FN 005404A0 TickSkelControls ret=none unused=r3,f1 depth=3
+// D3FN 005404A0 TickSkelControls ret=f1 unused=r3 depth=3
 // USkeletalMeshComponent::TickSkelControls: TickSkelControl of every control of the animation tree. The plain one
 // (005B45B8, USkelControlBase) is written here for a control with none of its three special flags.
 #include "d3/v4.h"
@@ -62,7 +62,10 @@ template <class M> void d3_TickSkelControls(ppu_context* ctx)
         const uint32_t control = M::r32(M::r32(self + 0x224) + (uint32_t)i * 4);
         const uint32_t code = M::r32(M::r32(M::r32(control) + 0x138));
         if (code == 0x005B45B8 && !(M::r32(control + 0x58) & 0x41800000u)) {
+            const float left = d3_rf<M>(control + 0x60);
             tick_plain<M>(control, self, dt);
+            // f1 as 005B45B8 leaves it: the floor it stopped at, else the strength it wrote
+            ctx->fpr[1] = left <= d3_rf<M>(0x00089B90) ? (double)d3_rf<M>(0x00089B90) : (double)d3_rf<M>(control + 0x48);
             continue;
         }
         ctx->gpr[3] = control;

@@ -1,8 +1,10 @@
-// D3FN 00726DE8 UpdateOrbitData ret=none unused=r3,f1 depth=3
+// D3FN 00726DE8 UpdateOrbitData ret=r3 unused=f1 depth=3
 // FParticleEmitterInstance::UpdateOrbitData(DeltaTime): for every active particle, the orbit modules' offsets chained
 // (added, multiplied, or linked through rotations) into the last orbit payload's Offset.
 // 00726948 (CalculateOrbitOffset), called only from here, is written into it. The two scratch arrays are still
 // allocated, filled and freed as the game does; what they hold in between is kept in registers.
+// r3 is appFree's, as in the original (or the instance, with no orbit modules).
+// f1 stays unused=: the original's is the last z its sum loop reads back from the scratch offsets, kept here in registers.
 #include "d3/particle.h"
 
 void func_00726DE8_lifted(ppu_context*);

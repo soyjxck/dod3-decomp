@@ -1,4 +1,4 @@
-// D3FN 0054BEB0 SkelMeshSetTransform ret=none unused=r3,f1,v2 depth=3
+// D3FN 0054BEB0 SkelMeshSetTransform ret=r3,v2 unused=f1 depth=3
 // USkeletalMeshComponent::SetTransformedToWorld with 0054B120 (the component's own turn, scale and place, then the mesh's
 // own, times the parent's matrix) inside: the matrix, its determinant, and the same as a bone's atom (quaternion, place,
 // largest scale). A component whose turn or scale is absolute goes to the lifted body.
@@ -163,6 +163,9 @@ template <class M> void d3_SkelMeshSetTransform(ppu_context* ctx)
     v4_st<M>(self + 0x5D0, v4_sel(r3, v4_splat(__builtin_sqrtf(most)), (V4u)v4_ld<M>(0x01A57110)));
     const float det = determinant(r0, r1, r2, r3);
     M::w32(self + 0x80, det == det ? __builtin_bit_cast(uint32_t, det) : 0x7FC00000u);
+    // as the original leaves them (the determinant's call keeps both): r3 the matrix (self + 0x90), v2 the block at 0x5D0
+    ctx->gpr[3] += 0x90;
+    M::rd((self + 0x5D0) & ~15u, &ctx->vr[2], 16);
 }
 template void d3_SkelMeshSetTransform<MemDirect>(ppu_context*);
 template void d3_SkelMeshSetTransform<MemOverlay>(ppu_context*);

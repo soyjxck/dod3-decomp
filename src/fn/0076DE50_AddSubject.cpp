@@ -5,6 +5,8 @@
 // shadows (view +5D0); else the object goes to the list of objects drawn one by one (+518).
 //
 // The material is asked through virtual calls; for the class with the vtable 0163A2A8 they are reads here.
+// f1 stays unused=: the original's is scratch of the view loop's distances or what the material's virtual calls leave,
+// read here through material_lookup.h and mesh_policy.h.
 #include "d3/material_lookup.h"
 #include "d3/mesh_policy.h"
 #include "d3/shadow_object.h"

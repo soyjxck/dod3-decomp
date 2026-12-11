@@ -1,4 +1,4 @@
-// D3FN 00675D30 AssetLineCheck ret=r3 unused=f1 depth=4
+// D3FN 00675D30 AssetLineCheck ret=r3,f1 depth=4
 // UPhysicsAsset::LineCheck: a moving box (r6 from, r7 to, r8 half sizes) against the bodies of an asset (r3) as a
 // component (r5) holds them; r4 the result. Each body: its bone, the bone's matrix with directions of length 1, and the
 // check of its shapes, 0062FCD0. Most bodies are missed by far. Those with one box are sorted out here by the same 15 axes
@@ -6,6 +6,7 @@
 //
 // A miss leaves nothing behind, except for one rule: a box that slides along a side less than 0.01 away may count as
 // touching it. So a body is left out only when no axis can be such a one, or when it is missed whatever touches.
+// f1 is left as the original leaves it: the tolerance at 00675D10 when the scale is not uniform, else the result's time.
 #include "d3/asset_bodies.h"
 
 D3_LIFTED_DECL(00675D30);
@@ -128,6 +129,7 @@ template <class M> void d3_AssetLineCheck(ppu_context* ctx)
     const float tol = d3_rf<M>(0x00675D10);
     if (__builtin_fabsf(s.x - s.y) >= tol || __builtin_fabsf(s.y - s.z) >= tol) {
         ctx->gpr[3] = 1;
+        ctx->fpr[1] = tol;
         return;
     }
     const float zero = d3_rf<M>(0x00675D14);
@@ -228,6 +230,7 @@ template <class M> void d3_AssetLineCheck(ppu_context* ctx)
         }
     }
     ctx->gpr[3] = d3_rf<M>(res + 0x20) < one ? 0 : 1;
+    ctx->fpr[1] = d3_rf<M>(res + 0x20);
 }
 template void d3_AssetLineCheck<MemDirect>(ppu_context*);
 template void d3_AssetLineCheck<MemOverlay>(ppu_context*);
