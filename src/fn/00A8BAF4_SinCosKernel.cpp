@@ -1,4 +1,4 @@
-// D3FN 00A8BAF4 SinCosKernel ret=f1 depth=2
+// D3FN 00A8BAF4 SinCosKernel ret=r3,f1 depth=2
 // The C library's float sine/cosine (f1 = x, quarter turns to add: 0 sine, 1 cosine) (228 callers): x kept as a float
 // in the caller's parameter area (entry + 0x30) and classed as 00A8B9D8 does (done in place); infinity: the domain
 // error (00A8BA44 (0x20000000)) and the NaN at 019AC938; NaN: x; zero: x, or 1 for a cosine; else x outside the doubles

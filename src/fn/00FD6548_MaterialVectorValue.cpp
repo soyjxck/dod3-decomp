@@ -1,9 +1,10 @@
-// D3FN 00FD6548 MaterialVectorValue ret=r3 depth=2
+// D3FN 00FD6548 MaterialVectorValue ret=r3,f1 depth=2
 // UMaterial slot 0x4, its render proxy's GetVectorValue (proxy, name, &out, context): the name kept in the caller's
 // parameter area (entry + 0x38); with the material (0x58)'s slot 0x190 (2) resource whose 0x68 is set, the name
 // at 001837C8 gives GEngine's (01999164) vector at 0x5DC (floats through the FPU) and 1, any other 0; else the
 // answer of slot 1 of the proxy GEngine's 0xE8 slot 0x174 (0x60, 0x64) gives.
 #include "cpu/decomp.h"
+#include <string.h>
 
 template <class M> void d3_MaterialVectorValue(ppu_context* ctx)
 {
@@ -27,12 +28,18 @@ template <class M> void d3_MaterialVectorValue(ppu_context* ctx)
             return;
         }
         const uint32_t g = M::r32(0x01999164);
+        uint32_t last = 0;
         for (uint32_t k = 0; k < 16; k += 4) {
-            uint32_t f = M::r32(g + 0x5DC + k);
+            uint32_t f = last = M::r32(g + 0x5DC + k);
             if ((f & 0x7F800000u) == 0x7F800000u && (f & 0x007FFFFFu)) f |= 0x00400000u;
             M::w32(out + k, f);
         }
         ctx->gpr[3] = 1;
+        // A virtual slot, so hand back what the original leaves in f1 here: the last float it moved (w). The other
+        // paths leave the f1 of the call made last, as the original does.
+        float w;
+        memcpy(&w, &last, 4);
+        ctx->fpr[1] = w;
         return;
     }
     const uint32_t eng = M::r32(M::r32(0x01999164) + 0xE8);

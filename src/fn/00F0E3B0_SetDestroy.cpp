@@ -1,4 +1,4 @@
-// D3FN 00F0E3B0 SetDestroy ret=none depth=2
+// D3FN 00F0E3B0 SetDestroy ret=r3 depth=2
 // TSet's destructor (set) (131 callers), d3/tset.h: the hash freed; the original then walks every allocated element
 // with the set-bit iterator to destroy it, but the destructor is empty and the walk stores nothing outside its own
 // frame, so it is left out; then the rest destroyed.

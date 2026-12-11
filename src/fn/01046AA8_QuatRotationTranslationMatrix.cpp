@@ -1,4 +1,4 @@
-// D3FN 01046AA8 QuatRotationTranslationMatrix ret=none
+// D3FN 01046AA8 QuatRotationTranslationMatrix ret=f1
 // FQuatRotationTranslationMatrix (out, &quat, &origin) (3 callers): the rotation of the quaternion (x 0, y 4, z 8,
 // w 0xC) with the origin as the last row, every product, fused step and difference from 1 (the constant at 0008C3F0)
 // as the lifted code computes it.
@@ -28,11 +28,14 @@ template <class M> void d3_QuatRotationTranslationMatrix(ppu_context* ctx)
     d3_wf<M>(o + 8, (float)m02);
     d3_wf<M>(o + 0x18, (float)m12);
     d3_wf<M>(o + 0x28, (float)subs(one, xxyy));
-    d3_wf<M>(o + 0x38, d3_rf<M>(org + 8));
+    const float oz = d3_rf<M>(org + 8);
+    d3_wf<M>(o + 0x38, oz);
     M::w32(o + 0xC, 0);
     M::w32(o + 0x1C, 0);
     M::w32(o + 0x2C, 0);
     M::w32(o + 0x3C, 0x3F800000u);
+    // Called through pointers, so hand back what the original leaves in f1: the origin's z it loaded last.
+    ctx->fpr[1] = oz;
 }
 template void d3_QuatRotationTranslationMatrix<MemDirect>(ppu_context*);
 template void d3_QuatRotationTranslationMatrix<MemOverlay>(ppu_context*);

@@ -1,4 +1,4 @@
-// D3FN 00F38BC8 RotationMatrix ret=none
+// D3FN 00F38BC8 RotationMatrix ret=f1
 // FRotationMatrix(out, rotator): the 4x4 matrix of a rotator (pitch, yaw, roll in 16-bit turns), sines and cosines from
 // the engine's table (16384 floats at 019AD65C, a quarter turn is 16384), origin row from the vector at 01A0C494, w 1.
 #include "d3/vec3_exact.h"
@@ -33,6 +33,8 @@ template <class M> void d3_RotationMatrix(ppu_context* ctx)
     M::w32(out + 0x34, M::r32(kOrigin + 4));
     M::w32(out + 0x38, M::r32(kOrigin + 8));
     M::w32(out + 0x3C, 0x3F800000u);
+    // Called through pointers, so hand back what the original leaves in f1: the origin's z it loaded last.
+    ctx->fpr[1] = d3_rf<M>(kOrigin + 8);
 }
 template void d3_RotationMatrix<MemDirect>(ppu_context*);
 template void d3_RotationMatrix<MemOverlay>(ppu_context*);
