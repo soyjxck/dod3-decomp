@@ -471,10 +471,11 @@ template <class M> bool update(ppu_context* ctx, uint32_t cache, uint32_t set, u
     if (vectors) {
         uint32_t from = M::r32(set), to = M::r32(cache + 0x10);
         for (int32_t left = vectors; left; left--, from += 4, to += 16) {
-            V4 v = none;
-            const uint32_t wrote = number(e, M::r32(from), sp, v);
-            if (wrote == 15) st<M>(to, v);
-            else M::w32(to, ((V4u)v)[0]);
+            // the original evaluates each expression straight into its slot: lanes an expression does not write (a
+            // FoldedMath that only logs, a texture-class entry, Floor/Ceil/Abs of a one-lane child) keep last frame's
+            V4 v = ld<M>(to);
+            (void)number(e, M::r32(from), sp, v);
+            st<M>(to, v);
         }
     }
     M::w32(cache + 0x20, (uint32_t)textures);
