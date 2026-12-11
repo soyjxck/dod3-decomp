@@ -135,21 +135,34 @@ inline int overlap(const V4* a, V4 c, V4 h, const Place& p, Out& out)
         return (v4_bits(far_ & ~skip) & 7) != 0;
     };
     const auto dot = [&](V4 qx, V4 qy, V4 qz) { return v4_madd2(z, qz, v4_madd2(x, qx, y * qy)); };
-    if (group(1, vabs(a[0]), vabs(a[1]), vabs(a[2]), c, p.size, p.at, one)) return 0;
+    // The world's directions are (1 0 0), (0 1 0), (0 0 1) with +0s (005E7DA0's stack 108..128), multiplied out as any
+    // axis: y, then x, then z. Every step is exact, so only the sign of a 0 can come out other than the raw lane.
+    const V4 ix = { 1.0f, 0.0f, 0.0f, 0.0f }, iy = { 0.0f, 1.0f, 0.0f, 0.0f }, iz = { 0.0f, 0.0f, 1.0f, 0.0f };
+    const auto world = [&](V4 qx, V4 qy, V4 qz) { return iy * qy + ix * qx + iz * qz; };
+    if (group(1, vabs(a[0]), vabs(a[1]), vabs(a[2]), world(cx, cy, cz), world(ex, ey, ez), world(px, py, pz), one)) return 0;
     if (group(0, vabs(dot(V4_SPLAT(a[0], 0), V4_SPLAT(a[0], 1), V4_SPLAT(a[0], 2))), vabs(dot(V4_SPLAT(a[1], 0), V4_SPLAT(a[1], 1), V4_SPLAT(a[1], 2))),
               vabs(dot(V4_SPLAT(a[2], 0), V4_SPLAT(a[2], 1), V4_SPLAT(a[2], 2))), dot(cx, cy, cz),
               v4_madd2(ez, vabs(z), v4_madd2(ex, vabs(x), ey * vabs(y))), dot(px, py, pz), v4_madd2(z, z, v4_madd2(x, x, y * y))))
         return 0;
-    // across a direction of the world one component is 0: u is the one the code multiplies first (y before x before z)
-    const auto across = [&](int g, V4 u, V4 v, int iu, int iv, V4 cu, V4 cv, V4 eu, V4 ev, V4 pu, V4 pv) {
+    // across a direction of the world one component is 0: u is the one the code multiplies first (y before x before z).
+    // The code makes all three as a*w - b*w' (w a world direction), so each is a lane, its negative or 0, with the sign of a
+    // 0 as that gives it, and then multiplies the 0 one (w) in too, where it comes. A step with a 0 product or a 0 added
+    // has nothing to round, so v4_madd is the code's fmadds there. The lengths and the d only lose a sign: as they were.
+    const auto across = [&](int g, V4 u, V4 v, V4 w, int iu, int iv, V4 cu, V4 cv, V4 cw, V4 eu, V4 ev, V4 ew, V4 pu, V4 pv, V4 pw) {
+        const auto sum = [g](V4 su, V4 sv, V4 sw, V4 qu, V4 qv, V4 qw) {
+            if (g == 2) return v4_madd2(sv, qv, v4_madd(sw, qw, su * qu));   // y, x (0), z
+            if (g == 3) return v4_madd2(sv, qv, v4_madd(su, qu, sw * qw));   // y (0), x, z
+            return v4_madd(sw, qw, v4_madd2(sv, qv, su * qu));               // y, x, z (0)
+        };
         V4 d[3];
         for (int j = 0; j < 3; j++) d[j] = vabs(v4_madd2(v, v4_splat(a[j][iv]), u * v4_splat(a[j][iu])));
-        return group(g, d[0], d[1], d[2], v4_madd2(v, cv, u * cu), v4_madd2(ev, vabs(v), eu * vabs(u)), v4_madd2(v, pv, u * pu), v4_madd2(v, v, u * u));
+        return group(g, d[0], d[1], d[2], sum(u, v, w, cu, cv, cw), sum(vabs(u), vabs(v), vabs(w), eu, ev, ew), sum(u, v, w, pu, pv, pw),
+                     v4_madd2(v, v, u * u));
     };
-    const V4 nx = v4_neg(x), ny = v4_neg(y), nz = v4_neg(z);
-    if (across(2, z, ny, 1, 2, cy, cz, ey, ez, py, pz)) return 0;          // (0 z -y)
-    if (across(3, nz, x, 0, 2, cx, cz, ex, ez, px, pz)) return 0;          // (-z 0 x)
-    if (across(4, nx, y, 1, 0, cy, cx, ey, ex, py, px)) return 0;          // (y -x 0): y first
+    const V4 zero = v4_splat(0.0f), x0 = x * zero, y0 = y * zero, z0 = z * zero;
+    if (across(2, z - x0, x0 - y, y0 - z0, 1, 2, cy, cz, cx, ey, ez, ex, py, pz, px)) return 0;   // (0 z -y)
+    if (across(3, y0 - z, x - y0, z0 - x0, 0, 2, cx, cz, cy, ex, ez, ey, px, pz, py)) return 0;   // (-z 0 x)
+    if (across(4, z0 - x, y - z0, x0 - y0, 1, 0, cy, cx, cz, ey, ex, ez, py, px, pz)) return 0;   // (y -x 0): y first
     // The shortest way out, the axes in the code's order. Both ways along an axis are compared with the best one before
     // the axis, so the second may take the place of a shorter first. First with lengths that are right to one part in a
     // million; when two ways are too much alike for that, again as the code does it.
