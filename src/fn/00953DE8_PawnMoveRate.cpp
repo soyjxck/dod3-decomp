@@ -1,4 +1,4 @@
-// D3FN 00953DE8 PawnMoveRate ret=none depth=2
+// D3FN 00953DE8 PawnMoveRate ret=r3,f1 depth=2
 // ASqex03GamePawn slot 0x7B4 (pawn): with a form (0x5EC) whose kind byte (0x12B) is below 18: 0x1228 = slot 0x834; a
 // pending speed (0x1268) above 0 is taken into 0x5A4 (and cleared) unless the form entry (009370CC (pawn, form's
 // 0x11C)) 0x14 is above slot 0x5BC; the kind's handler from the table at 01611F94 ({ function, this adjust }, an odd
@@ -15,7 +15,14 @@ template <class M> void d3_PawnMoveRate(ppu_context* ctx)
     using namespace ppud;
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint32_t form = M::r32(p + 0x5EC);
-    if (!form || M::r8(form + 0x12B) >= 18) return;
+    // ASqex03GamePawn slot 0x7B4 (virtual: not every caller is known), so it hands back what the original leaves: r3 =
+    // the pawn with no form, the form's byte 0x12B when that is 18 or more (f1 as it came in, both); at the end r3 = 0,
+    // or 00953C58's r3 when that is called, and f1 = the value stored at 0x1224
+    if (!form) return;
+    if (const uint32_t kind = M::r8(form + 0x12B); kind >= 18) {
+        ctx->gpr[3] = kind;
+        return;
+    }
     const auto f = [](uint32_t at) { return (double)d3_rf<M>(at); };
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x90;
@@ -85,11 +92,13 @@ template <class M> void d3_PawnMoveRate(ppu_context* ctx)
     d3_wf<M>(p + 0x5A4, (float)v);
     if (M::r32(M::r32(p + 0x5EC) + 0x140) >> 18 & 1) {
         ctx->gpr[3] = p;
-        D3_CALL(M, ctx, 00953C58);
+        D3_CALL(M, ctx, 00953C58);   // its r3 is handed back as it is
         v = f(p + 0x5A4);
-    }
+    } else
+        ctx->gpr[3] = 0;             // the bit test's result
     ctx->gpr[1] = sp;
     d3_wf<M>(p + 0x1224, (float)v);
+    ctx->fpr[1] = v;
 }
 template void d3_PawnMoveRate<MemDirect>(ppu_context*);
 template void d3_PawnMoveRate<MemOverlay>(ppu_context*);
