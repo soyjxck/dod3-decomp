@@ -1,4 +1,4 @@
-// D3FN 000179BC NameInit ret=none unused=r3 depth=2
+// D3FN 000179BC NameInit ret=r3 depth=2
 // FName::Init(text, number, what to do, split): finds the name of a text. "Text_12" is the name "Text" with number 13,
 // unless told not to split. The text's bytes are hashed, upper case, and the list of that hash is searched without
 // regard to case. Done here: texts of up to 63 letters, all of them below 256, that are found, or not found with the
@@ -50,6 +50,7 @@ template <class M> void d3_NameInit(ppu_context* ctx)
     if (!n) {
         M::w32(self, 0);
         M::w32(self + 4, 0);
+        ctx->gpr[3] = 0;        // r3 as the original leaves it: 0 for no name, the index stored for a found one
         return;
     }
     if (n > 63) return D3_LIFTED(M, ctx, 000179BC);
@@ -77,11 +78,13 @@ template <class M> void d3_NameInit(ppu_context* ctx)
         if (find == 2) return D3_LIFTED(M, ctx, 000179BC);      // the entry's text is written anew
         M::w32(self + 4, number);
         M::w32(self, (uint32_t)((int32_t)index >> 1));
+        ctx->gpr[3] = (uint64_t)(int64_t)((int32_t)index >> 1);
         return;
     }
     if (find) return D3_LIFTED(M, ctx, 000179BC);               // a new name
     M::w32(self, 0);
     M::w32(self + 4, 0);
+    ctx->gpr[3] = 0;
 }
 template void d3_NameInit<MemDirect>(ppu_context*);
 template void d3_NameInit<MemOverlay>(ppu_context*);

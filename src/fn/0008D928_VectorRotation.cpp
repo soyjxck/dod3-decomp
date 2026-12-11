@@ -1,4 +1,4 @@
-// D3FN 0008D928 vector_rotation ret=none unused=r3,f1 depth=3
+// D3FN 0008D928 vector_rotation ret=f1 unused=r3 depth=3
 // FVector's Rotation: the pitch and yaw of a direction (r4), as 65536ths of a turn, in a rotator (r3); no roll.
 #include "d3/angle.h"
 
@@ -20,6 +20,9 @@ template <class M> void d3_vector_rotation(ppu_context* ctx)
                 M::w32(out + 8, 0);
                 M::w32(out, angle::to_int(pitch));
                 M::w32(out + 4, angle::to_int(yaw));
+                // f1 as the original leaves it: the pitch's fctiwz, the whole number sign-extended in the register's bits
+                const int64_t f1_bits = (int32_t)angle::to_int(pitch);
+                memcpy(&ctx->fpr[1], &f1_bits, 8);
                 return;
             }
         }

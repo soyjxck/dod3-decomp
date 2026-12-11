@@ -1,6 +1,7 @@
 // D3FN 0026D1D8 ConditionalUpdateComponents ret=none unused=r3 depth=3
 // AActor::ConditionalUpdateComponents(this, collision only): UpdateComponentsInternal, unless the actor is going away.
 // AActor's own one is written in directly.
+// r3 stays unused=, not proven: past the pending-kill exit it is 002E3748's leftover, which d3/actor_components.h does not track. Its callers are virtual; none is known to read it.
 #include "d3/actor_components.h"
 
 template <class M> void d3_ConditionalUpdateComponents(ppu_context* ctx)

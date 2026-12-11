@@ -1,4 +1,4 @@
-// D3FN 003B3808 BspLineCheck ret=r3 unused=f1 depth=1
+// D3FN 003B3808 BspLineCheck ret=r3,f1 depth=1
 // UWorld::BSPLineCheck: a line or a box against the BSP of every level. The levels of this game have none (no nodes):
 // then nothing is hit and nothing written. A call with any node goes to the lifted body.
 #include "d3/gcm.h"
@@ -17,6 +17,8 @@ template <class M> void d3_BspLineCheck(ppu_context* ctx)
         const uint32_t model = M::r32(M::r32(levels + (uint32_t)i * 4) + 0x90);
         if (__builtin_expect(M::r32(model + 0x44) != 0, 0)) return D3_LIFTED(M, ctx, 003B3808);
     }
+    // f1 as the original leaves it: the hit's time, still its start value (the float at 00089B94), when there was a level.
+    if (n > 0) ctx->fpr[1] = (double)d3_rf<M>(0x00089B94);
     ctx->gpr[3] = 1;
 }
 template void d3_BspLineCheck<MemDirect>(ppu_context*);

@@ -1,4 +1,6 @@
 // D3FN 000DA604 ScriptSwitch ret=none unused=r3 depth=1
+// r3 stays unused=, not proven: 1 on a matching case or the default marker's address, which the shared helper does not
+// say; its callers are the interpreter and natives' parameter steps, none known to read r3.
 // UObject::execSwitch (opcode 05). The script loop does the plain case itself (switch_small in d3/script_vm.h: values of
 // one or four bytes); this is the same for calls that come from elsewhere. Strings and the rest go to the lifted body,
 // before anything is written.

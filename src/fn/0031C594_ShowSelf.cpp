@@ -1,4 +1,4 @@
-// D3FN 0031C594 ShowSelf ret=none unused=r3 depth=3
+// D3FN 0031C594 ShowSelf ret=r3 depth=3
 // AController::ShowSelf(this): asks every other controller of the world whether it sees this one's pawn, and tells the
 // script of those that do (SeePlayer or SeeMonster). 0031C760 (is it worth asking?) is written in.
 #include "cpu/decomp.h"
@@ -41,7 +41,10 @@ template <class M> inline bool should_check(uint32_t c, uint32_t other)
 template <class M> void d3_ShowSelf(ppu_context* ctx)
 {
     const uint32_t self = (uint32_t)ctx->gpr[3];
-    if (!M::r32(self + kPawn)) return;
+    if (!M::r32(self + kPawn)) {
+        ctx->gpr[3] = 0;    // r3 as the original leaves it: the pawn it read, 0
+        return;
+    }
     const uint64_t sp = ctx->gpr[1];
     const uint32_t fp = (uint32_t)sp - 0xA0;
     ctx->gpr[1] = fp;
@@ -51,7 +54,10 @@ template <class M> void d3_ShowSelf(ppu_context* ctx)
         if (c == self) continue;
         const uint32_t code = M::r32(M::r32(M::r32(c) + 0x3C0));
         if (code == kShouldCheck) {
-            if (!should_check<M>(c, self)) continue;
+            if (!should_check<M>(c, self)) {
+                ctx->gpr[3] = 0;    // 0031C760's answer, as the original leaves it in r3
+                continue;
+            }
         } else {
             ctx->gpr[3] = c;
             ctx->gpr[4] = self;
@@ -65,7 +71,10 @@ template <class M> void d3_ShowSelf(ppu_context* ctx)
         if (!(uint32_t)ctx->gpr[3]) continue;
         const bool player = M::r32(self + kControllerBits) >> 31;
         if (const uint32_t state = M::r32(c + 0x14))
-            if (!(M::r32(state + 0x2C) & (player ? 0x00040000u : 0x00400000u))) continue;
+            if (!(M::r32(state + 0x2C) & (player ? 0x00040000u : 0x00400000u))) {
+                ctx->gpr[3] = 0;    // the state's bit it tested, as the original leaves it in r3
+                continue;
+            }
         const uint32_t name = player ? 0x01A1694C : 0x01A16944, params = fp + (player ? 116 : 112);
         M::w32(params, M::r32(self + kPawn));
         ctx->gpr[3] = c;

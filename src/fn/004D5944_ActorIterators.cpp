@@ -1,5 +1,5 @@
-// D3FN 004D5944 IterAllActors ret=none unused=r3 depth=2
-// D3FN 004D601C IterDynamicActors ret=none unused=r3 depth=2
+// D3FN 004D5944 IterAllActors ret=r3 depth=2
+// D3FN 004D601C IterDynamicActors ret=r3 depth=2
 // AActor's script loops `foreach AllActors(class, variable, interface)` and `foreach DynamicActors(...)`: every actor of
 // every level in order (DynamicActors: only those after the level's first dynamic one, and not those that cannot change).
 //
@@ -303,6 +303,7 @@ template <class M, bool Dynamic> inline void iterate(ppu_context* ctx)
         if (found) M::w32(out, found);
         if (!found) {                                    // after the loop
             M::w32(fr + fCode, M::r32(M::r32(fr + fNode) + sScript) + skip + 1);
+            ctx->gpr[3] = (uint64_t)M::r32(M::r32(fr + fNode) + sScript) + skip + 1;   // r3 as the original leaves it: that code place
             break;
         }
         uint32_t at, op;                                 // the body, to EX_IteratorNext or EX_IteratorPop
@@ -313,6 +314,7 @@ template <class M, bool Dynamic> inline void iterate(ppu_context* ctx)
             step<M>(ctx, fr, r1 + 0x80);
         }
         M::w32(fr + fCode, op == 0x31 ? code : at + 1);
+        if (op == 0x30) ctx->gpr[3] = op;              // r3 as the original leaves it: the EX_IteratorPop opcode it read
         if (op == 0x30) break;
         test.forget();
         if (next) w.refresh();

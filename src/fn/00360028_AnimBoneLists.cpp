@@ -1,7 +1,8 @@
-// D3FN 00360028 AnimBoneLists ret=none unused=r3,v2,f1 depth=3
+// D3FN 00360028 AnimBoneLists ret=f1 unused=r3,v2 depth=3
 // UAnimNodeSequence::GetAnimationPose: which bones of the animation have keys, and the reference pose for the others; then
 // the keys in one go (00167DA4). Animations that are not read in lists (a switch of the component, or no keys) go to the
 // lifted body.
+// f1 is the original's on every path: as it came in, or what the last call (00167DA4, 005505B8, the root's motion) left.
 #include "d3/v4.h"
 D3_LIFTED_DECL(00360028);
 

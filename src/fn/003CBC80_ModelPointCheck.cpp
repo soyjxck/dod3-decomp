@@ -1,6 +1,8 @@
 // D3FN 003CBC80 ModelPointCheck ret=r3 unused=f1 depth=2
 // UModel::PointCheck for a point without extent: which side of the BSP it is on (a volume's brush, as a rule). Each node's
 // plane is brought into the world with the owner's matrix, as the original does. With an extent: the lifted body.
+// f1 stays unused=, not proven: the original leaves the last node's distance there, which this body's fast path never
+// works out (matching it would cost a square root a call); its callers are virtual and none is known to read it.
 #include "d3/gcm.h"
 #include "d3/v4.h"
 #include <math.h>

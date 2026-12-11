@@ -1,4 +1,4 @@
-// D3FN 0052B010 ComposeSkeleton ret=none unused=r3,v2 depth=4
+// D3FN 0052B010 ComposeSkeleton ret=v2 unused=r3 depth=4
 // USkeletalMeshComponent::ComposeSkeleton: space bases = parent's space base * local atom, over the required bones; the
 // skeletal controls of a bone are applied after it (00529308, asked only for a bone that has one that is on). The bones
 // a second list does not mark visible get a zero scale.
@@ -105,6 +105,7 @@ template <class M> void d3_ComposeSkeleton(ppu_context* ctx)
             d3_atom_mul(k, v4_ld<M>(p), v4_ld<M>(p + 16), v4_ld<M>(locals + at), v4_ld<M>(locals + at + 16), &r, &t);
             v4_st<M>(bases + at, r);
             v4_st<M>(bases + at + 16, t);
+            M::rd((bases + at + 16) & ~15u, &ctx->vr[2], 16);   // v2 as the original leaves it: the quadword last stored
         } else {
             const uint32_t to = M::r32(self + kSpaceBases);
             uint8_t a[16];
@@ -112,6 +113,7 @@ template <class M> void d3_ComposeSkeleton(ppu_context* ctx)
             M::wr(to & ~15u, a, 16);
             M::rd((locals2 + 16) & ~15u, a, 16);
             M::wr((to + 16) & ~15u, a, 16);
+            memcpy(&ctx->vr[2], a, 16);                           // v2 as the original leaves it: the quadword last copied
         }
         if (controls && any_control<M>(self, b, no_physics, tree, all)) {
             ctx->gpr[3] = self;
@@ -141,9 +143,11 @@ template <class M> void d3_ComposeSkeleton(ppu_context* ctx)
             const V4 sr = v4_ld<M>(s + p), st = v4_ld<M>(s + p + 16);
             v4_st<M>(s + at, sr);
             v4_st<M>(s + at + 16, v4_andc(st, k.w));
+            M::rd((s + at + 16) & ~15u, &ctx->vr[2], 16);         // v2 as the original leaves it: the quadword last stored
         } else {
             v4_st<M>(l + 16, v4_andc(v4_ld<M>(l + 16), k.w));
             v4_st<M>(s + 16, v4_andc(v4_ld<M>(s + 16), k.w));
+            M::rd((s + 16) & ~15u, &ctx->vr[2], 16);              // v2 as the original leaves it: the quadword last stored
         }
     }
     ctx->gpr[1] = sp;

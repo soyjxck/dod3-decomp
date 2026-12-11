@@ -2,6 +2,7 @@
 // All values of a material's shaders for this frame: (cache, the material's expressions, context, force). Nothing to do
 // when the cache has this frame's and is not forced. See uniform_expr.h (the expressions) and uniform_cache.h (an array
 // of another size).
+// f1 stays unused=, not proven: the original leaves the last guest expression's f1; d3/uniform_expr.h evaluates them natively and does not track it. Its callers are virtual; none is known to read it.
 #include "d3/uniform_cache.h"
 #include "d3/gcm.h"
 

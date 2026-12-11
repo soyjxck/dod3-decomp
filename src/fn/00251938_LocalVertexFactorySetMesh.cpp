@@ -1,9 +1,10 @@
-// D3FN 00251938 LocalVertexFactorySetMesh ret=none unused=r3,f1 depth=2
+// D3FN 00251938 LocalVertexFactorySetMesh ret=r3,f1 depth=2
 // A mesh's vertex shader constants: (parameters, shader, mesh element, index, view). Its matrix moved by the view's
 // translation, the sign of its determinant, and the inverse matrix, each where the shader uses it. The three lots of words
 // go into the command buffer at once; the lifted body runs where there is not enough room or a size is odd.
 #include "d3/vec3_exact.h"
 #include "d3/vertex_constants.h"
+#include "d3/ppu_double.h"
 
 D3_LIFTED_DECL(00251938);
 
@@ -74,6 +75,17 @@ template <class M> void d3_LocalVertexFactorySetMesh(ppu_context* ctx)
 {
     if (!set_mesh<M>((uint32_t)ctx->gpr[3], (uint32_t)ctx->gpr[5], (uint32_t)ctx->gpr[6], (uint32_t)ctx->gpr[7]))
         D3_LIFTED(M, ctx, 00251938);
+    else {
+        // r3 and f1 as the original leaves them: r3 the GCM context (00E1EFD4's, after the inverse matrix) or else the
+        // shader's word at 0x2C; f1 the sign word it sent, or else the matrix's x moved by the view's (all read back).
+        const uint32_t params = (uint32_t)ctx->gpr[3], element = (uint32_t)ctx->gpr[5], view = (uint32_t)ctx->gpr[7];
+        ctx->gpr[3] = M::r16(params + 0xE) ? M::r32(gcm::kContext) : M::r32((uint32_t)ctx->gpr[4] + 0x2C);
+        if (M::r16(params + 0xA)) ctx->fpr[1] = (double)d3_rf<M>(vertex_constants::kBufferLast);
+        else {
+            const uint32_t many = M::r32(element + 0xB0), m = (many ? many : element) + (uint32_t)ctx->gpr[6] * 176;
+            ctx->fpr[1] = ppud::adds((double)d3_rf<M>(m + 0x30), (double)d3_rf<M>(view + 0x250));
+        }
+    }
 }
 template void d3_LocalVertexFactorySetMesh<MemDirect>(ppu_context*);
 template void d3_LocalVertexFactorySetMesh<MemOverlay>(ppu_context*);

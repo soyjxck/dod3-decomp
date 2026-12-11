@@ -1,4 +1,4 @@
-// D3FN 000D5048 ScriptArrayElement ret=none unused=r3 depth=1
+// D3FN 000D5048 ScriptArrayElement ret=r3 depth=1
 // UObject::execDynArrayElement (opcode 10): array[index]. The script loop does the plainest case itself (array_element in
 // d3/script_vm.h) and calls this for the others, as do native functions that work out their parameters.
 // Done here: an index and an array that are found by reading memory only (variables, also of other objects, numbers, a
@@ -128,8 +128,11 @@ template <class M> void d3_ScriptArrayElement(ppu_context* ctx)
     M::w32(kGProperty, prop);
     M::w32(kGPropObject, obj);
     M::w32(kGPropAddr, at);
+    // r3 as the original leaves it: 0x01980000, or what CopySingleValue leaves (the value; inner for a float; out for a struct)
+    ctx->gpr[3] = 0x01980000;
     if (!out) return;
     const uint32_t vt = M::r32(inner);
+    ctx->gpr[3] = vt == kVtFloat ? inner : vt == kVtByte ? (uint32_t)M::r8(at) : vt == kVtStruct ? out : M::r32(at);
     switch (vt) {
     case kVtInt: case kVtFloat: case kVtObject: case kVtClass: M::w32(out, M::r32(at)); return;
     case kVtByte: M::w8(out, M::r8(at)); return;
