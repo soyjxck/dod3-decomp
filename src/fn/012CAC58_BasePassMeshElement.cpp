@@ -1,5 +1,8 @@
 // D3FN 012CAC58 BasePassMeshElement ret=r3 unused=f1,v2 depth=3
-// unused=f1,v2: f1 is what the last draw callee left; the only slot-0x1C sites that read f1 are one-argument float getters of another hierarchy (00691FB0, 00CAD4A8); v2 is dead at all 1,598 slot-0x1C sites.
+// unused=f1,v2: f1 is what the last draw callee left; the only slot-0x1C sites that read f1 (3 of 2,038) call float getters of
+// other hierarchies (00691FB0, 006BB440, 00CAD4A8). v2: of 2,038 slot-0x1C sites 2,029 overwrite it; the other 9 hand it on (to an indirect
+// call or their caller) and all sit in physics code (006791D4/E0, 0080D278, 00813020, 00814008) calling slot 0x1C of its own
+// classes, not a drawing policy's.
 // The base pass's virtual function for a mesh that a scene proxy draws: (self, mesh), as 012CC104 is the depth pass's. A
 // see-through material, blend mode 6, and those that distort (material's slot 0x48) are left out. self: +8 view, +C depth group,
 // +14 scene info, +18 -, +1BC bits (31: no fog, 27: never twice, 30: something was drawn).
