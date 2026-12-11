@@ -963,3 +963,20 @@
 015751A0
 01575294
 8F002F00
+# Callees the check could not follow from bodies it never compared (Mac sweep, 2026-12-11): with their copies the
+# check reaches past them (TickActors, ControllerTick, the pawns' ticks, emitters, text and draw bodies).
+00127C78
+005133FC
+0056803C
+003FA928
+00EA210C
+00C76E1C
+013694C8
+007B29E4
+00794230
+00937B84
+0095B660
+0099011C
+00A54554
+004FF258
+00F9AAA0

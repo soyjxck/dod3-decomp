@@ -175,9 +175,9 @@ def overlay_copy(lift, addr, have):
 
     def hle(m):
         nid = int(m.group(1), 16)
-        return "ctx->gpr[3] = 0;" if nid in HARMLESS else 'dod3_ovl_give_up(0x%Xu, "the import");' % nid
+        return "ctx->gpr[3] = 0;" if nid in HARMLESS else "dod3_ovl_import(0x%Xu, ctx);" % nid
     t = re.sub(r"\bps3_hle_call\((0x[0-9A-Fa-f]+)[uU]?, *ctx\);", hle, t)
-    t = re.sub(r"\blv2_syscall\(ctx\)", 'dod3_ovl_give_up((uint32_t)ctx->gpr[11], "the system call")', t)
+    t = re.sub(r"\blv2_syscall\(ctx\)", "dod3_ovl_syscall(ctx)", t)
     t = t.replace("ppu_stwcx32(", "chk_stwcx32(").replace("ppu_stdcx64(", "chk_stdcx64(")
     t = re.sub(r"memcpy\(&(\w+), vm_base \+ \(uint32_t\)ea, (\d+)\)", r"MemOverlay::rd((uint32_t)ea, &\1, \2)", t)
     t = re.sub(r"memcpy\(vm_base \+ \(uint32_t\)ea, &(\w+), (\d+)\)", r"MemOverlay::wr((uint32_t)ea, &\1, \2)", t)
