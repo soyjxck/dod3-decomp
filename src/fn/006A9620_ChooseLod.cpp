@@ -1,4 +1,4 @@
-// D3FN 006A9620 ChooseLod ret=r3 depth=2
+// D3FN 006A9620 ChooseLod ret=r3,f1 depth=2
 // (component, view, -, -, r6) (the static mesh LOD pick): a forced LOD (0xB8) above 0 gives min(it, the mesh's LOD
 // count 0x40) - 1. Otherwise the bounds (component 4: origin 0x3C, extent 0x48) as a box built in the frame at 0x8C
 // (its valid byte 1, the other three bytes of that word r6's, as the original's insert leaves them) go through
@@ -6,6 +6,7 @@
 // scale (0x4F0) squared, is compared with each LOD's range from the last (count 0xB0) down: LOD i covers
 // [i, i + 1) * scale (0xBC) * the mesh's 0x54 / the LOD count, squared, the last one up to the constant at
 // 0016D1FC. Returns the first LOD whose range holds it, else -1. The box's corners are stored with PPC NaN steps.
+// f1 is left with the squared distance (before the scale), untouched with a forced LOD, as the original leaves it.
 // D3ALSO 00E9740C
 #include "d3/ppc_fp.h"
 
@@ -48,6 +49,7 @@ template <class M> void d3_ChooseLod(ppu_context* ctx)
     axis(vx, d3_rf<M>(sp + 0x70), d3_rf<M>(sp + 0x7C), true);
     axis(vy, d3_rf<M>(sp + 0x74), d3_rf<M>(sp + 0x80), false);
     axis(vz, d3_rf<M>(sp + 0x78), d3_rf<M>(sp + 0x84), false);
+    ctx->fpr[1] = d;
     const uint32_t mesh = M::r32(s + 0xA4);
     for (int32_t i = (int32_t)M::r32(s + 0xB0) - 1; i >= 0; i--) {
         const int32_t n = (int32_t)M::r32(mesh + 0x40);

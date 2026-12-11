@@ -1,9 +1,10 @@
-// D3FN 006A9F44 LightInteraction ret=none depth=1
+// D3FN 006A9F44 LightInteraction ret=f1 depth=1
 // A static mesh's light interaction for one light (the render thread's, vtable 016BF1D8 slot 0): a light without
 // static shadowing is uncached (5); else its light map holds the light (1), a vertex shadow map of the light's (2,
 // with that map), a texture shadow map of the light's (3 or 4, with its texture and four floats), the light is in
 // the mesh's irrelevant lights (0), or none of these (5). Lights are told apart by a 16-byte GUID: the light map's
 // list by the one at light+0x18, the rest by the one at light+0x8. Six words into r3: the kind, then the rest.
+// f1 is left as the original leaves it: the texture shadow map's float at 0x40 (kinds 3 and 4), else untouched.
 #include "cpu/decomp.h"
 
 namespace {
@@ -79,8 +80,10 @@ template <class M> void d3_LightInteraction(ppu_context* ctx)
                 M::r32(sm + 0x58) == M::r32(light + kGuid + 8) && M::r32(sm + 0x5C) == M::r32(light + kGuid + 12)) {
                 const uint32_t kind = M::r32(sm + 0x60) ? 3 : 4;
                 const uint32_t again = M::r32(slot);   // read again, and the rest from there
+                const float f40 = d3_rf<M>(again + 0x40);
                 put<M>(out, kind, M::r32(again + 0x3C), M::r32(again + 0x40), M::r32(again + 0x44), M::r32(again + 0x48),
                        M::r32(again + 0x4C));
+                ctx->fpr[1] = f40;
                 return;
             }
         }

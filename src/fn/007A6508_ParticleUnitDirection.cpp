@@ -1,10 +1,12 @@
-// D3FN 007A6508 ParticleUnitDirection ret=none
+// D3FN 007A6508 ParticleUnitDirection ret=r3,f1
 // UParticleModuleLocationPrimitiveBase slot 0x198 (5 classes) (module, -, out, stream or 0): three appSRand values
 // (seed = seed * 0x0BB38435 + 0x3619636B, as floats in [1, 2), less their fctidz truncation) from the global seed
 // (019BD6A0) or the stream's, the last seed stored back; each axis (x, y, z from the first, second, third) by the
 // module's flags (0x44: positive 0x80000000 / 0x40000000 / 0x20000000, negative 0x10000000 / 0x08000000 /
 // 0x04000000): both r * 2 - 1 (the constants at 007A64FC / 007A64F8, fmsubs), positive r, negative -r, neither the
 // constant at 007A6500.
+// r3 is left with the flag word read for z when its positive bit is set, else its negative bit, and f1 with the third
+// value, as the original leaves them.
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
 #include <string.h>
@@ -32,7 +34,9 @@ template <class M> void d3_ParticleUnitDirection(ppu_context* ctx)
         const double v = r[k];
         const double o = pos && neg ? msubs(v, two, one) : pos ? v : neg ? -v : none;
         d3_wf<M>(out + k * 4, (float)o);
+        if (k == 2) ctx->gpr[3] = pos ? w : (uint32_t)neg;
     }
+    ctx->fpr[1] = r[2];
 }
 template void d3_ParticleUnitDirection<MemDirect>(ppu_context*);
 template void d3_ParticleUnitDirection<MemOverlay>(ppu_context*);

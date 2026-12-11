@@ -1,9 +1,10 @@
-// D3FN 0071F740 TrailFillVertices ret=r3 depth=1
+// D3FN 0071F740 TrailFillVertices ret=r3,f1 depth=1
 // A trail emitter's vertices: (emitter data, vertex buffer description). Each trail is walked from its head particle
 // along the chain (the low 14 bits of a payload's first word: the next particle, 0x3FFF none). A particle of one step
 // writes its two edge points as they are; one of N > 1 steps writes N pairs along a cubic Hermite curve from the
 // previous particle to it (the two points with their tangents), colour, size, the V coordinate and the extra colour
 // moving linearly. Vertices are 76 bytes, or 92 with the extra colour; U grows by 1 / (vertices / 2) a pair. Returns 0.
+// f1 is left as the original leaves it: the U step once a particle has been written, else the 1 at 0071F728.
 #include "d3/vec3_exact.h"
 
 namespace {
@@ -23,6 +24,7 @@ template <class M> void d3_TrailFillVertices(ppu_context* ctx)
     const uint32_t base = M::r32(self + 0xA8);
     const uint32_t k1 = 0x3F800000u;
 
+    bool wrote = false;
     for (int32_t i = 0; i < (int32_t)M::r32(self + 0xA0); i++) {
         const uint32_t list = M::r32(self + 0xB4), each = M::r32(self + 0xA4), at = M::r32(self + 0x148);
         uint32_t part = each * M::r16(list + 2u * (uint32_t)i) + base;
@@ -40,6 +42,7 @@ template <class M> void d3_TrailFillVertices(ppu_context* ctx)
         float u = zero;
         uint32_t prev_pay = 0, prev_part = 0, ex_cur = 0, ex_prev = 0;
         while (pay) {
+            wrote = true;
             const float scale = d3_rf<M>(self + 0xC8);
             const float size = d3_rf<M>(part + 0x50) * scale;
             const int32_t n = (int32_t)M::r32(pay + 0x1C);
@@ -167,6 +170,7 @@ template <class M> void d3_TrailFillVertices(ppu_context* ctx)
         }
     }
     ctx->gpr[3] = 0;
+    ctx->fpr[1] = wrote ? step : one;
 }
 template void d3_TrailFillVertices<MemDirect>(ppu_context*);
 template void d3_TrailFillVertices<MemOverlay>(ppu_context*);

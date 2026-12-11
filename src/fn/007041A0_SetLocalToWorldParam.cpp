@@ -1,9 +1,11 @@
-// D3FN 007041A0 SetLocalToWorldParam ret=none depth=2
+// D3FN 007041A0 SetLocalToWorldParam ret=r3,f1 depth=2
 // (slot 0x14 of vtable 016CFE50) (parameter, shader, object, index, view): the object's 176-byte entry `index` (at
 // 0xB0, or inline at the object), its matrix with the view's origin (0x250) added to the translation (PPC NaN steps),
 // built in the frame at 0x70 and set as a vertex shader parameter through 008B4D64 on the shader's 0x2C (register: the
 // parameter's halfword 0x14; count: its 0x16, at most 64, nothing when 0). First 00018EF0 (shader) unless the top bit
 // of its 0x10 is set.
+// r3 and f1 are left as the original leaves them: the shader's 0x2C and the new x of the translation, as 008B4D64
+// leaves them when it is called (they are its first arguments).
 // D3ALSO 008B4D64
 #include "d3/ppc_fp.h"
 
@@ -20,12 +22,17 @@ template <class M> void d3_SetLocalToWorldParam(ppu_context* ctx)
     const uint32_t e = base + idx * 176u;
     const uint32_t target = M::r32(sh + 0x2C);
     for (uint32_t k = 0; k < 0x30; k += 4) M::w32(sp + 0x70 + k, M::r32(e + k));
-    for (uint32_t k = 0; k < 12; k += 4)
-        d3_wf<M>(sp + 0xA0 + k, fp::Ppc::add(d3_rf<M>(e + 0x30 + k), d3_rf<M>(view + 0x250 + k)));
+    float x = 0;
+    for (uint32_t k = 0; k < 12; k += 4) {
+        const float v = fp::Ppc::add(d3_rf<M>(e + 0x30 + k), d3_rf<M>(view + 0x250 + k));
+        if (!k) x = v;
+        d3_wf<M>(sp + 0xA0 + k, v);
+    }
     M::w32(sp + 0xAC, M::r32(e + 0x3C));
     const uint32_t n = M::r16(p + 0x16);
+    ctx->gpr[3] = target;
+    ctx->fpr[1] = x;
     if (n) {
-        ctx->gpr[3] = target;
         ctx->gpr[4] = 0;
         ctx->gpr[5] = M::r16(p + 0x14);
         ctx->gpr[6] = n < 64 ? n : 64;

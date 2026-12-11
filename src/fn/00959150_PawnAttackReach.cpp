@@ -1,4 +1,4 @@
-// D3FN 00959150 PawnAttackReach ret=f1 depth=2
+// D3FN 00959150 PawnAttackReach ret=r3,f1 depth=2
 // ASqex03GamePawn slot 0x83C (pawn) (21 classes): the larger of 0093003C (pawn)'s 0x34 and the form entry's 0x8
 // (009370CC (pawn, form's 0x11C); the larger asked again), times the 104-byte entry 0x4 of 0x460 -> 0x3A8 -> 0xF8 at
 // slot 0x888's index, times slots 0x854 and 0x840 (fmuls, in the original's order).
@@ -39,7 +39,7 @@ template <class M> void d3_PawnAttackReach(ppu_context* ctx)
     code = M::r32(M::r32(M::r32(p) + 0x840));
     ctx->gpr[3] = p;
     ctx->gpr[4] = code;
-    d3_icall<M>(ctx, code);
+    d3_icall<M>(ctx, code);   // its r3 is handed back as it is
     ctx->gpr[1] = sp;
     ctx->fpr[1] = muls(muls(muls(big, e), s1), ctx->fpr[1]);
 }

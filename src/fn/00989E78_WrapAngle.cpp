@@ -1,4 +1,4 @@
-// D3FN 00989E78 WrapAngle ret=f1
+// D3FN 00989E78 WrapAngle ret=r3,f1
 // ASqex03GamePawn slot 0xBCC (angle): brought into [-pi, pi] by steps of 2 pi (the doubles at 00989E60), each step
 // done in double and rounded to float, in the original's loop of two steps per test (which a NaN leaves after two).
 // An angle already in range comes back as it came.
@@ -34,6 +34,7 @@ template <class M> void d3_WrapAngle(ppu_context* ctx)
             if (!(x <= lo)) break;
         }
     ctx->fpr[1] = x;
+    ctx->gpr[3] = 0x00989E60;   // r3 = the constants' address, as the original leaves it
 }
 template void d3_WrapAngle<MemDirect>(ppu_context*);
 template void d3_WrapAngle<MemOverlay>(ppu_context*);

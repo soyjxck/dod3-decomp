@@ -1,8 +1,9 @@
-// D3FN 006091C0 PrimitiveSnapshot ret=none depth=2
+// D3FN 006091C0 PrimitiveSnapshot ret=r3,f1 depth=2
 // (out, primitive component): the render thread's copy of a primitive's state: itself, its words at 0x148, 0xD0,
 // 0xA0..0xA8, a fade value (vtable slot 0x14, asked again when the first answer is above the constant at 0016D1F8, else
 // the constant at 0016D1FC), its four floats at 0xC0, and six flag bits of its word at 0x144 moved into the top bits of
 // out's word at 0x30.
+// r3 is left with that word and f1 with the float at 0xCC, as the original leaves them.
 #include "cpu/decomp.h"
 
 namespace {
@@ -41,6 +42,8 @@ template <class M> void d3_PrimitiveSnapshot(ppu_context* ctx)
     w |= rotl(s, 29) & 0x08000000u;
     w |= rotl(s, 31) & 0x04000000u;
     M::w32(out + 0x30, w);
+    ctx->gpr[3] = w;
+    ctx->fpr[1] = (double)d3_rf<M>(prim + 0xCC);
 }
 template void d3_PrimitiveSnapshot<MemDirect>(ppu_context*);
 template void d3_PrimitiveSnapshot<MemOverlay>(ppu_context*);

@@ -1,4 +1,4 @@
-// D3FN 0094FC3C PawnStateTick ret=none depth=2
+// D3FN 0094FC3C PawnStateTick ret=r3 depth=2
 // ASqex03GamePawn slot 0x778 (pawn, a) (21 classes): with a form (0x5EC): flag 0x08000000 of 0xFF0 cleared; unless
 // slot 0xB48 (a) or 0094F918 (pawn, a) takes over: without 0x10DC the form kind's handler (table 016118D4,
 // { function, this adjust }, an odd function a virtual slot + 1; kind = byte 0x1033 when above 0, else the form's
@@ -11,7 +11,11 @@ template <class M> void d3_PawnStateTick(ppu_context* ctx)
 {
     const uint32_t p = (uint32_t)ctx->gpr[3];
     const uint64_t a = ctx->gpr[4];
-    if (!M::r32(p + 0x5EC)) return;
+    // r3 = 0 (the missing form) without a form, else what slot 0x534 leaves (as the original)
+    if (!M::r32(p + 0x5EC)) {
+        ctx->gpr[3] = 0;
+        return;
+    }
     const uint64_t sp = ctx->gpr[1];
     ctx->gpr[1] = sp - 0x80;
     const auto vcall = [&](uint32_t slot) {

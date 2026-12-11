@@ -1,4 +1,4 @@
-// D3FN 0095B400 PawnKindAmount ret=r3 depth=2
+// D3FN 0095B400 PawnKindAmount ret=r3,f1 depth=2
 // ASqex03GamePawn slot 0x8D8 (pawn, kind) (21 classes): an amount by kind, rounded (fctiwz of it plus the constant at
 // 0095B3F8): kind 0 the value at 0xD4 of the owner's (0x460 -> 0x438) entry (0x148 -> 0x218, 256 bytes by its 0x40)
 // for form 189 (byte 0x453), else 0091BBC8's 0 times 00931EA4's 0 times 0x2A80; kinds 1..5 likewise with their
@@ -49,7 +49,9 @@ template <class M> void d3_PawnKindAmount(ppu_context* ctx)
     default: break;
     }
     ctx->gpr[1] = sp;
-    ctx->gpr[3] = (uint64_t)(int64_t)f2i32(adds(v, f(0x0095B3F8)));
+    const int64_t n = f2i32(adds(v, f(0x0095B3F8)));
+    ctx->gpr[3] = (uint64_t)n;
+    memcpy(&ctx->fpr[1], &n, 8);   // f1: fctiwz's word as the lifted code holds it (sign-extended, raw bits)
 }
 template void d3_PawnKindAmount<MemDirect>(ppu_context*);
 template void d3_PawnKindAmount<MemOverlay>(ppu_context*);

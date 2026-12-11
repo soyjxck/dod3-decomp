@@ -1,4 +1,4 @@
-// D3FN 00994358 PawnBroadcastEvent ret=none depth=2
+// D3FN 00994358 PawnBroadcastEvent ret=r3 depth=2
 // ASqex03GamePawn slot 0xD0C (pawn) (21 classes): each actor of the list at 0x2B80 (count 0x2B84) gets the event
 // named at 01A838C8 (000C8ED4 (actor, name, 0), then ProcessEvent: slot 0x100 (function, no parameters)).
 // D3ALSO 000C8ED4
@@ -10,9 +10,15 @@ template <class M> void d3_PawnBroadcastEvent(ppu_context* ctx)
     const uint64_t sp = ctx->gpr[1];
     const uint32_t fr = (uint32_t)(sp - 0xA0);
     ctx->gpr[1] = fr;
+    // r3 is left as the original leaves it: the pawn with no actors, else from the last entry, its address when it is
+    // empty, or what ProcessEvent hands back
     for (uint32_t i = 0; (int32_t)i < (int32_t)M::r32(p + 0x2B84); i++) {
-        const uint32_t a = M::r32(M::r32(p + 0x2B80) + i * 4u);
-        if (!a) continue;
+        const uint64_t at = (uint64_t)M::r32(p + 0x2B80) + (uint64_t)i * 4u;
+        const uint32_t a = M::r32((uint32_t)at);
+        if (!a) {
+            ctx->gpr[3] = at;
+            continue;
+        }
         const uint32_t hi = M::r32(0x01A838C8), lo = M::r32(0x01A838CC);
         M::w32(fr + 0x38, hi);
         M::w32(fr + 0x3C, lo);

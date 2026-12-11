@@ -1,8 +1,9 @@
-// D3FN 006C0D28 InputAccumulateTime ret=f1 depth=2
+// D3FN 006C0D28 InputAccumulateTime ret=r3,f1 depth=2
 // UPlayerInput slot 0x150 (input, &time, f1 = step): unless the step equals the constant at 006C0D18: its slot 0x15C
 // asked about the name at 0x11C (one 64-bit register, its second word in r5 too); yes sets the top bit of 0x118, no
 // clears it unless the name is the one at 006C0D20. Always: the time gains the step (fadds), 0x11C = 84, 0x120 = 0.
 // f1 is left with the new time, as the original leaves it (a virtual slot: its callers are not all known).
+// r3 is left with 84, the word put at 0x11C, as the original leaves it.
 #include "cpu/decomp.h"
 #include "d3/ppu_double.h"
 
@@ -28,6 +29,7 @@ template <class M> void d3_InputAccumulateTime(ppu_context* ctx)
     M::w32(s + 0x120, 0);
     d3_wf<M>(acc, (float)t);
     ctx->fpr[1] = t;
+    ctx->gpr[3] = 84;
 }
 template void d3_InputAccumulateTime<MemDirect>(ppu_context*);
 template void d3_InputAccumulateTime<MemOverlay>(ppu_context*);

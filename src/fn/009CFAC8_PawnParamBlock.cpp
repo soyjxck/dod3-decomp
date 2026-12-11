@@ -1,4 +1,4 @@
-// D3FN 009CFAC8 PawnParamBlock ret=none depth=2
+// D3FN 009CFAC8 PawnParamBlock ret=r3 depth=2
 // vt_01731088 slot 0x65C (&out, pawn): a 264-byte parameter block copied to out (as words; raw copies here): with flag
 // 0x80000000 of the form's (0x5E8) 0x104, or the pawn's slot 0xB50 (2) saying so, the owner's (0x460) 0x3DC -> 0x170
 // table entry at the form's byte 0x108 plus 0x2A60 (when above 0); else with byte 0x2E50 above 0 that entry of 0x3C8's
@@ -45,6 +45,7 @@ template <class M> void d3_PawnParamBlock(ppu_context* ctx)
     }
     M::move(out, src, 264);
     ctx->gpr[1] = sp;
+    ctx->gpr[3] = M::r32(out + 0x104);   // r3 = the block's last word, the last one the original's copy loop moves
 }
 template void d3_PawnParamBlock<MemDirect>(ppu_context*);
 template void d3_PawnParamBlock<MemOverlay>(ppu_context*);

@@ -1,4 +1,4 @@
-// D3FN 0094821C PawnFootPosition ret=none
+// D3FN 0094821C PawnFootPosition ret=f1
 // ASqex03GamePawn slot 0x718 (out, pawn, lowered): its location (0x54) with z lowered by its base's height (0x388,
 // 0x1D8) and, when `lowered`, by the current form's offset (0x460 -> 0x398 -> 0xC8, entry byte 0x455 of 196 bytes, 0x6C).
 #include "cpu/decomp.h"
@@ -16,6 +16,7 @@ template <class M> void d3_PawnFootPosition(ppu_context* ctx)
     d3_wf<M>(out, x);
     d3_wf<M>(out + 4, y);
     d3_wf<M>(out + 8, z);
+    ctx->fpr[1] = (double)z;   // f1: the z stored, as the original leaves it
 }
 template void d3_PawnFootPosition<MemDirect>(ppu_context*);
 template void d3_PawnFootPosition<MemOverlay>(ppu_context*);

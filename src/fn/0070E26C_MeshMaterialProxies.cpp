@@ -1,19 +1,29 @@
-// D3FN 0070E26C MeshMaterialProxies ret=none depth=2
+// D3FN 0070E26C MeshMaterialProxies ret=r3 depth=2
 // vt_016D0328 slot 0x20 (scene proxy, -, -, -, frame) (render thread): with flag 0x40000000 of 0x4 and a frame not yet
 // done (0x148), and no 0xEC: for each element of the mesh's LOD (0x14C -> 0x3C -> 0: count 0xE8, 64-byte sections at
 // 0xE4) two 172-byte entries, from the arrays at 0x170 and 0x17C (counts 0x174/0x180, max 0x178/0x184; a missing one
 // added: slack through 00010390, APP_REALLOC, then 0x8 and 0x30 -1, 0x4..0x58 0 and vtable 016D0278), get at 0x58 the
 // render proxies of the element's material (0x150, count 0x154; else the section's at 0): slot 0x174 (material, 0, 0)
 // and, unless 019BD6DC is set (then the same), (material, 1, 0). Then 0x148 = the frame.
+// r3 is left as the original leaves it: 0 without the flag, else the word read last (0x148, 0xEC or the count).
 // D3ALSO 00010390 0001028C
 #include "cpu/decomp.h"
 
 template <class M> void d3_MeshMaterialProxies(ppu_context* ctx)
 {
     const uint32_t p = (uint32_t)ctx->gpr[3], frame = (uint32_t)ctx->gpr[7];
-    if (!(M::r32(p + 4) >> 30 & 1) || M::r32(p + 0x148) == frame) return;
-    if (M::r32(p + 0xEC)) {
+    if (!(M::r32(p + 4) >> 30 & 1)) {
+        ctx->gpr[3] = 0;
+        return;
+    }
+    const uint32_t done = M::r32(p + 0x148);
+    if (done == frame) {
+        ctx->gpr[3] = done;
+        return;
+    }
+    if (const uint32_t ec = M::r32(p + 0xEC)) {
         M::w32(p + 0x148, frame);
+        ctx->gpr[3] = ec;
         return;
     }
     const uint64_t sp = ctx->gpr[1];
@@ -59,7 +69,8 @@ template <class M> void d3_MeshMaterialProxies(ppu_context* ctx)
         d3_icall<M>(ctx, code);
         return (uint32_t)ctx->gpr[3];
     };
-    for (uint32_t i = 0; (int32_t)i < (int32_t)M::r32(lod + 0xE8); i++) {
+    uint32_t count = 0;
+    for (uint32_t i = 0; (int32_t)i < (int32_t)(count = M::r32(lod + 0xE8)); i++) {
         const uint32_t a = entry(p + 0x170, i), b = entry(p + 0x17C, i);
         M::w32(a + 0x58, 0);
         M::w32(b + 0x58, 0);
@@ -79,6 +90,7 @@ template <class M> void d3_MeshMaterialProxies(ppu_context* ctx)
     }
     ctx->gpr[1] = sp;
     M::w32(p + 0x148, frame);
+    ctx->gpr[3] = count;
 }
 template void d3_MeshMaterialProxies<MemDirect>(ppu_context*);
 template void d3_MeshMaterialProxies<MemOverlay>(ppu_context*);

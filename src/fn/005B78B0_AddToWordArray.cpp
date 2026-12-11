@@ -1,7 +1,8 @@
-// D3FN 005B78B0 AddToWordArray ret=none depth=2
+// D3FN 005B78B0 AddToWordArray ret=r3 depth=2
 // USkelControlHandlebars slot 0x13C (10 classes) (-, value, -, array): TArray<4-byte>::AddItem: the count raised; past
 // the capacity the new one from 00010390 (count, capacity, 4) and the data resized (APP_REALLOC) unless both are 0;
 // the value stored at the old count.
+// r3 is left with the old count times 4, as the original leaves it (a virtual slot: its callers are not all known).
 // D3ALSO 00010390 0001028C
 #include "cpu/decomp.h"
 
@@ -33,6 +34,7 @@ template <class M> void d3_AddToWordArray(ppu_context* ctx)
     }
     const uint32_t at = d + (i << 2);
     if (at) M::w32(at, v);
+    ctx->gpr[3] = i << 2;
 }
 template void d3_AddToWordArray<MemDirect>(ppu_context*);
 template void d3_AddToWordArray<MemOverlay>(ppu_context*);

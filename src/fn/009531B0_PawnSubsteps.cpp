@@ -1,4 +1,4 @@
-// D3FN 009531B0 PawnSubsteps ret=none depth=2
+// D3FN 009531B0 PawnSubsteps ret=r3,f1 depth=2
 // ASqex03GamePawn slot 0x79C (pawn): when its slot 0xA10 allows: 0x574..0x57C cleared; slot 0xCA0 (step, the constant
 // at 009531A8) asked twice for the time to cover; its whole steps (fctiwz) each run slots 0x7A0 and 0x7B8 (step),
 // counted in 0x12C8 (from 0); the rest (the second answer less fctidz of the first, as float) above the constant at
@@ -20,6 +20,7 @@ template <class M> void d3_PawnSubsteps(ppu_context* ctx)
         return (uint32_t)ctx->gpr[3];
     };
     ctx->gpr[1] = sp - 0xB0;
+    // r3 and f1 as slot 0xA10 leaves them when it says no; else r3 as slot 0x7BC leaves it, f1 = 0x1164 as stored
     if (!vcall(p, 0xA10)) {
         ctx->gpr[1] = sp;
         return;
@@ -56,8 +57,11 @@ template <class M> void d3_PawnSubsteps(ppu_context* ctx)
     }
     vcall(p, 0x7BC);
     ctx->gpr[1] = sp;
-    for (uint32_t k = 0; k < 12; k += 4)
-        d3_wf<M>(p + 0x1164 + k, (float)subs((double)d3_rf<M>(p + 0x54 + k), (double)d3_rf<M>(p + 0x1170 + k)));
+    for (uint32_t k = 0; k < 12; k += 4) {
+        const double d = subs((double)d3_rf<M>(p + 0x54 + k), (double)d3_rf<M>(p + 0x1170 + k));
+        d3_wf<M>(p + 0x1164 + k, (float)d);
+        if (!k) ctx->fpr[1] = d;
+    }
 }
 template void d3_PawnSubsteps<MemDirect>(ppu_context*);
 template void d3_PawnSubsteps<MemOverlay>(ppu_context*);

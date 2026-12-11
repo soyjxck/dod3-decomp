@@ -1,4 +1,4 @@
-// D3FN 0097FD48 PawnPointAhead ret=r3 depth=2
+// D3FN 0097FD48 PawnPointAhead ret=r3,f1 depth=2
 // ASqex03GamePawn slot 0xAA0 (pawn, out, f1 = distance): 0 unless the distance is above the constant at 003AFC70 and
 // the pawn has a body (0x13C8); then out = the body's location (0x54) + its facing (0x1164, or the class data's 0x414
 // -> 0x84C in forms 1/2/3/6 when bit 0x8 of its 0x47C is set) normalised (frsqrte and three Newton steps; with no
@@ -61,10 +61,12 @@ template <class M> void d3_PawnPointAhead(ppu_context* ctx)
             pz = f(out + 8);
         }
     }
-    d3_wf<M>(out, (float)madds(x, dist, px));
+    const double ox = madds(x, dist, px);
+    d3_wf<M>(out, (float)ox);
     d3_wf<M>(out + 4, (float)madds(y, dist, py));
     d3_wf<M>(out + 8, (float)madds(z, dist, pz));
     ctx->gpr[3] = 1;
+    ctx->fpr[1] = ox;   // f1 = the point's x (on the early exits, the distance as it came in)
 }
 template void d3_PawnPointAhead<MemDirect>(ppu_context*);
 template void d3_PawnPointAhead<MemOverlay>(ppu_context*);
