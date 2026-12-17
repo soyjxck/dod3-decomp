@@ -14,6 +14,7 @@
 // A float is copied as it is; the lifted code makes a signalling NaN quiet on the way.
 #pragma once
 #include "cpu/decomp.h"
+#include "d3/count_step.h"
 #include "d3/locked_malloc.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -1438,12 +1439,27 @@ template <class M> inline uint32_t reference(ppu_context* ctx, uint32_t f, uint3
     const uint32_t at = M::r32(kGPropAddr);
     return at ? at : buffer;
 }
+// The port sets this when a cheat should keep a counted-down int (Infinite
+// Items' upgrade materials). Null: every count changes, as the game does.
+// One definition across the bodies that include this file.
+extern "C" {
+#ifdef _MSC_VER
+__declspec(selectany)
+#else
+__attribute__((weak))
+#endif
+int (*dod3_undo_int_decrement)(uint32_t prop, uint32_t at) = nullptr;
+}
 // ++x, --x, x++, x--
 template <class M, class S> inline uint32_t op_count(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t code, S& out, uint32_t by, bool before)
 {
     const uint32_t f = sp - 0x90, at = reference<M>(ctx, f, fr, code, f + 0x70), v = M::r32(at);
-    M::w32(at, v + by);
-    out.template w32<M>(before ? v + by : v);
+    int undo = 0;
+    if (__builtin_expect(by == 0xFFFFFFFFu && dod3_undo_int_decrement != nullptr, 0))
+        undo = dod3_undo_int_decrement(M::r32(kGProperty), at);
+    const D3CountStep s = d3_count_step(v, by, before, undo);
+    M::w32(at, s.stored);
+    out.template w32<M>(s.result);
     return code + 1;
 }
 // x += y and the like, four bytes
