@@ -19,6 +19,10 @@
 #include <stdlib.h>
 #include <thread>
 
+#ifdef DOD3_SCRIPT_POST_DEC
+extern bool dod3_keep_post_dec(uint32_t property);
+#endif
+
 namespace d3vm {
 
 enum : uint32_t {
@@ -1442,6 +1446,13 @@ template <class M> inline uint32_t reference(ppu_context* ctx, uint32_t f, uint3
 template <class M, class S> inline uint32_t op_count(ppu_context* ctx, uint32_t sp, uint32_t fr, uint32_t code, S& out, uint32_t by, bool before)
 {
     const uint32_t f = sp - 0x90, at = reference<M>(ctx, f, fr, code, f + 0x70), v = M::r32(at);
+#ifdef DOD3_SCRIPT_POST_DEC
+    // Postfix still returns the old value. Never suppress the scratch fallback.
+    if (!before && by == 0xFFFFFFFFu && at != f + 0x70 && dod3_keep_post_dec(M::r32(kGProperty))) {
+        out.template w32<M>(v);
+        return code + 1;
+    }
+#endif
     M::w32(at, v + by);
     out.template w32<M>(before ? v + by : v);
     return code + 1;
