@@ -20,6 +20,8 @@
 #include <thread>
 
 #ifdef DOD3_SCRIPT_POST_DEC
+#include <atomic>
+extern std::atomic<uint32_t> dod3_gc_epoch;
 extern bool dod3_keep_post_dec(uint32_t property);
 #endif
 
@@ -414,7 +416,7 @@ struct alignas(64) Kept {
 };
 static_assert(sizeof(Kept) == 64, "a line");
 struct KeptFunctions {
-    uint32_t visited = 0, destroyed = 0, era = 1;
+    uint32_t visited = 0, destroyed = 0, collection = 0, era = 1;
     Kept e[2048] = {};
 };
 inline KeptFunctions g_kept;
@@ -516,7 +518,13 @@ template <class M> inline bool may_keep()
     if (__builtin_expect(g_kept_check, 0)) check_kept_thread();
     const uint32_t visited = M::r32(kGcVisited), destroyed = M::r32(kGcDestroyed);
     KeptFunctions& t = g_kept;
-    if (__builtin_expect(t.visited != visited || t.destroyed != destroyed, 0)) {
+#ifdef DOD3_SCRIPT_POST_DEC
+    const uint32_t collection = dod3_gc_epoch.load(std::memory_order_acquire);
+#else
+    const uint32_t collection = 0;
+#endif
+    if (__builtin_expect(t.collection != collection || t.visited != visited || t.destroyed != destroyed, 0)) {
+        t.collection = collection;
         t.visited = visited;
         t.destroyed = destroyed;
         if (!++t.era) {
@@ -1448,7 +1456,7 @@ template <class M, class S> inline uint32_t op_count(ppu_context* ctx, uint32_t 
     const uint32_t f = sp - 0x90, at = reference<M>(ctx, f, fr, code, f + 0x70), v = M::r32(at);
 #ifdef DOD3_SCRIPT_POST_DEC
     // Postfix still returns the old value. Never suppress the scratch fallback.
-    if (!before && by == 0xFFFFFFFFu && at != f + 0x70 && dod3_keep_post_dec(M::r32(kGProperty))) {
+    if (!M::overlay && !before && by == 0xFFFFFFFFu && at != f + 0x70 && dod3_keep_post_dec(M::r32(kGProperty))) {
         out.template w32<M>(v);
         return code + 1;
     }

@@ -22,8 +22,19 @@ RX_DEF = re.compile(rb"^void func_([0-9A-F]{8})(?:_lifted)?\(ppu_context\* ctx\)
 class Lift:
     def __init__(self):
         p = os.path.join(config.DB, "lift_index.json")
-        d = json.load(open(p)) if os.path.exists(p) else {}
-        if d.get("lift") == os.path.abspath(PRISTINE) and d.get("size") == os.path.getsize(self.path(0)):
+        import hashlib
+        digest = hashlib.sha256()
+        for u in range(14):
+            with open(self.path(u), "rb") as f:
+                digest.update(os.fstat(f.fileno()).st_size.to_bytes(8, "little"))
+                for block in iter(lambda: f.read(1 << 20), b""):
+                    digest.update(block)
+        try:
+            with open(p) as f:
+                d = json.load(f)
+        except (FileNotFoundError, json.JSONDecodeError):
+            d = {}
+        if d.get("lift") == os.path.abspath(PRISTINE) and d.get("sha256") == digest.hexdigest():
             self.where = {k: tuple(v) for k, v in d["where"].items()}
             self.pre_len = d["pre_len"]
         else:
@@ -37,7 +48,7 @@ class Lift:
                     e = t.index(b"\n}", m.start()) + 2
                     self.where.setdefault(m.group(1).decode(), (u, m.start(), e - m.start()))
             os.makedirs(os.path.dirname(p), exist_ok=True)
-            json.dump({"lift": os.path.abspath(PRISTINE), "size": os.path.getsize(self.path(0)),
+            json.dump({"lift": os.path.abspath(PRISTINE), "sha256": digest.hexdigest(),
                        "where": self.where, "pre_len": self.pre_len}, open(p, "w"))
         self.cache = {}
 
